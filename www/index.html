@@ -829,6 +829,39 @@ function callAndroidBridge(method, ...args) {
       }
       closeModal();
     }
+    function editOrderItem(seatId, uid) {
+      const table = getActiveTable();
+      const seat = table.seats.find(s => s.id === seatId);
+      const order = seat?.orders.find(o => o.uid === uid);
+      if (!seat || !order) return;
+      openModal(`Edit Order — ${order.name}`, `
+        <div class="space-y-3">
+          <div class="text-xs text-muted">${escapeHtml(table.name)} • ${escapeHtml(seat.label)} — ${escapeHtml(seat.guestName)}</div>
+          <div class="p-3 rounded-xl bg-parchment border border-brass/25">
+            <div class="text-sm font-extrabold text-ink">${escapeHtml(order.name)}</div>
+            <div class="text-[11px] text-muted mt-1">Add cooking instructions, preferences, or special requests below.</div>
+          </div>
+          <label for="editOrderNoteInput" class="block text-xs font-bold text-brassSoft">Item Notes / Customization</label>
+          <textarea id="editOrderNoteInput" rows="4" class="w-full px-3.5 py-3 rounded-xl bg-parchment border border-brass/35 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-brass" placeholder="Example: Well done, no parmesan, sauce on the side, allergy note...">${escapeHtml(order.note || '')}</textarea>
+          <div class="flex flex-wrap justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-card border border-white/15 text-xs font-semibold cursor-pointer">Cancel</button>
+            <button type="button" onclick="saveOrderItemNote('${escapeHtml(seatId)}','${escapeHtml(uid)}')" class="px-5 py-2.5 rounded-xl bg-brass text-slateNavy text-xs font-extrabold cursor-pointer">Save Changes</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveOrderItemNote(seatId, uid) {
+      const table = getActiveTable();
+      const seat = table.seats.find(s => s.id === seatId);
+      const order = seat?.orders.find(o => o.uid === uid);
+      if (!order) return;
+      order.note = (document.getElementById('editOrderNoteInput')?.value || '').trim();
+      saveAppState();
+      renderSummary();
+      closeModal();
+      showToast('Order notes updated');
+    }
+
     function adjustItemQty(menuId, delta) {
       const seat = getActiveSeat(getActiveTable());
       if (delta > 0) return addOrderItem(menuId, 1);
@@ -1319,7 +1352,7 @@ document.addEventListener('fullscreenchange', () => {
 
       const list = document.getElementById('summaryList');
       if (list) {
-        list.innerHTML = table.seats.map(s => `<div class="p-2.5 rounded-xl bg-parchment border border-white/10 space-y-1.5"><div class="flex items-center justify-between text-xs font-bold text-brassSoft"><span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${s.orders.length}</span></div>${s.orders.length ? s.orders.map(o => `<div class="flex items-center justify-between gap-2 text-xs text-ink py-0.5 border-t border-white/5"><div class="min-w-0"><span class="${o.servedAtGuest ? 'line-through text-muted' : ''}">${escapeHtml(o.name)}</span>${o.note ? `<div class="text-[11px] text-amber-200">${escapeHtml(o.note)}</div>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',-1)" class="w-5 h-5 rounded bg-card border border-white/10 font-bold cursor-pointer">-</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',1)" class="w-5 h-5 rounded bg-card border border-white/10 font-bold cursor-pointer">+</button></div></div>`).join('') : '<div class="text-[11px] text-muted">No items</div>'}</div>`).join('');
+        list.innerHTML = table.seats.map(s => `<div class="p-2.5 rounded-xl bg-parchment border border-white/10 space-y-1.5"><div class="flex items-center justify-between text-xs font-bold text-brassSoft"><span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${s.orders.length}</span></div>${s.orders.length ? s.orders.map(o => `<div class="flex items-center justify-between gap-2 text-xs text-ink py-1 border-t border-white/5"><div class="min-w-0 flex-1"><span class="${o.servedAtGuest ? 'line-through text-muted' : ''}">${escapeHtml(o.name)}</span>${o.note ? `<div class="text-[11px] text-amber-200 break-words">${escapeHtml(o.note)}</div>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="editOrderItem('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" class="px-2 min-h-8 rounded-lg bg-brass/15 border border-brass/40 text-brassSoft text-[11px] font-bold cursor-pointer">Edit</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',-1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">-</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">+</button></div></div>`).join('') : '<div class="text-[11px] text-muted">No items</div>'}</div>`).join('');
       }
       const totals = computeTableTotals(table);
       const discSelect = document.getElementById('tableDiscountSelect');
