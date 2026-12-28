@@ -1,4 +1,4 @@
- - name: Setup Node.js
+- name: Setup Node.js
     uses: actions/setup-node@v4
     with:
       node-version: 24
@@ -107,14 +107,14 @@
           }
           """
           code = re.sub(
-              r"(super\.onCreate\([^;]*\);)",
-              r"\1" + attach_code,
+              r"(super\\.onCreate\\([^;]*\\);)",
+              r"\\1" + attach_code,
               code,
               count=1,
           )
           last_brace = code.rfind("}")
           if last_brace != -1:
-              code = code[:last_brace] + bridge_cls + "\n}\n"
+              code = code[:last_brace] + bridge_cls + "\\n}\\n"
 
       with open(path, "w", encoding="utf-8") as f:
           f.write(code)
