@@ -1030,48 +1030,112 @@ function callAndroidBridge(method, ...args) {
       closeModal(); renderSummary(); showToast(applyToAll ? `Saved ${val}% default gratuity for all tables` : `Saved ${val}% default gratuity`);
     }
 
-    function minimizeAppWindow() {
-      saveAppState();
-      if (callAndroidBridge('minimizeApp') || callAndroidBridge('moveTaskToBack')) return;
-      document.getElementById('appWorkspace')?.classList.add('hidden');
-      document.getElementById('closedScreen')?.classList.add('hidden');
-      document.getElementById('minimizedBar')?.classList.remove('hidden');
-      syncFloatingSummaryButton();
-      showToast('Minimized workspace');
-    }
-    function exitAppWindow() {
-      saveAppState(); saveMenu(); saveHistory(); closeModal();
-      document.getElementById('appWorkspace')?.classList.add('hidden');
-      document.getElementById('minimizedBar')?.classList.add('hidden');
-      document.getElementById('closedScreen')?.classList.remove('hidden');
-      syncFloatingSummaryButton();
-      if (callAndroidBridge('exitApp')) return;
-      try { window.close(); } catch {}
-    }
-    function reopenAppWindow() {
-      document.getElementById('closedScreen')?.classList.add('hidden');
-      document.getElementById('minimizedBar')?.classList.add('hidden');
-      document.getElementById('appWorkspace')?.classList.remove('hidden');
-      renderAll();
-    }
-    function restoreAppWindow() { reopenAppWindow(); }
+    
+function minimizeAppWindow() {
+  saveAppState();
+  saveMenu();
+  saveHistory();
 
-    function applyMaximizeState(maximized) {
-      isMaximizedFallback = Boolean(maximized);
-      const container = document.querySelector('body > div.max-w-7xl');
-      const btn = document.getElementById('maximizeBtn');
-      if (container) { container.classList.toggle('max-w-7xl', !isMaximizedFallback); container.classList.toggle('max-w-none', isMaximizedFallback); }
-      if (btn) btn.textContent = isMaximizedFallback ? '🗗' : '⛶';
+  if (callAndroidBridge('minimizeApp')) {
+    return;
+  }
+
+  document.getElementById('appWorkspace')?.classList.add('hidden');
+  document.getElementById('closedScreen')?.classList.add('hidden');
+  document.getElementById('minimizedBar')?.classList.remove('hidden');
+
+  syncFloatingSummaryButton();
+  showToast('Minimized workspace');
+}
+
+function exitAppWindow() {
+  saveAppState();
+  saveMenu();
+  saveHistory();
+  closeModal();
+
+  if (callAndroidBridge('exitApp')) {
+    return;
+  }
+
+  document.getElementById('appWorkspace')?.classList.add('hidden');
+  document.getElementById('minimizedBar')?.classList.add('hidden');
+  document.getElementById('closedScreen')?.classList.remove('hidden');
+
+  syncFloatingSummaryButton();
+  showToast('Order Pad closed');
+}
+
+function reopenAppWindow() {
+  document.getElementById('closedScreen')?.classList.add('hidden');
+  document.getElementById('minimizedBar')?.classList.add('hidden');
+  document.getElementById('appWorkspace')?.classList.remove('hidden');
+
+  renderAll();
+}
+
+function restoreAppWindow() {
+  reopenAppWindow();
+}
+
+function applyMaximizeState(maximized) {
+  isMaximizedFallback = Boolean(maximized);
+
+  const container = document.querySelector('body > div.max-w-7xl');
+  const btn = document.getElementById('maximizeBtn');
+
+  if (container) {
+    container.classList.toggle('max-w-7xl', !isMaximizedFallback);
+    container.classList.toggle('max-w-none', isMaximizedFallback);
+  }
+
+  if (btn) {
+    btn.textContent = isMaximizedFallback ? '🗗' : '⛶';
+  }
+}
+
+function toggleMaximizeWindow() {
+  const nextMaximized = !isMaximizedFallback;
+
+  applyMaximizeState(nextMaximized);
+
+  const nativeHandled = callAndroidBridge(
+    'setFullscreen',
+    nextMaximized
+  );
+
+  if (!nativeHandled) {
+    try {
+      if (
+        nextMaximized &&
+        !document.fullscreenElement &&
+        document.documentElement.requestFullscreen
+      ) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (
+        !nextMaximized &&
+        document.fullscreenElement &&
+        document.exitFullscreen
+      ) {
+        document.exitFullscreen().catch(() => {});
+      }
+    } catch (error) {
+      console.warn('Fullscreen unavailable:', error);
     }
-    function toggleMaximizeWindow() {
-      const nextMaximized = !isMaximizedFallback; applyMaximizeState(nextMaximized);
-      try {
-        if (nextMaximized && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
-        else if (!nextMaximized && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-      } catch {}
-      showToast(nextMaximized ? 'Maximized workspace' : 'Restored workspace size');
-    }
-    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isMaximizedFallback) applyMaximizeState(false); });
+  }
+
+  showToast(
+    nextMaximized
+      ? 'Maximized workspace'
+      : 'Restored workspace size'
+  );
+}
+
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && isMaximizedFallback) {
+    applyMaximizeState(false);
+  }
+});
 
     function renderTableTabsOnly() {
       const container = document.getElementById('tableTabs'); if (!container) return;
