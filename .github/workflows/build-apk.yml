@@ -26,21 +26,39 @@ jobs:
 
       - name: Prepare Web Assets (www/index.html)
         run: |
+          set -e
           mkdir -p www
+          echo "Branch: ${GITHUB_REF_NAME:-unknown} | PWD: $(pwd)"
+          ls -la
+
           HTML_SRC=""
-          for f in index.html orderpad.html orderpad-clean.html individual_delete_in_history_4.html individual_delete_in_history.html; do
+          for f in \
+            index.html \
+            orderpad.html \
+            orderpad-clean.html \
+            individual_delete_in_history_4.html \
+            individual_delete_in_history.html \
+            cruise-order-pad/index.html \
+            cruise-order-pad/individual_delete_in_history.html \
+            src/index.html \
+            public/index.html; do
             if [ -f "$f" ]; then
               HTML_SRC="$f"
               break
             fi
           done
+
           if [ -z "$HTML_SRC" ]; then
-            HTML_SRC="$(find . -maxdepth 2 -name '*.html' ! -path './www/*' ! -path './android/*' ! -path './node_modules/*' | head -n 1)"
+            HTML_SRC="$(find . -maxdepth 5 -type f \( -iname '*.html' -o -iname '*.htm' \) ! -path './www/*' ! -path './android/*' ! -path './node_modules/*' ! -path './.git/*' | head -n 1)"
           fi
+
           if [ -z "$HTML_SRC" ]; then
             echo "ERROR: No HTML file found in repository."
+            echo "Files in repo:"
+            find . -maxdepth 4 -not -path './.git*' -not -path './node_modules*'
             exit 1
           fi
+
           echo "Using HTML source: $HTML_SRC"
           cp "$HTML_SRC" www/index.html
 
