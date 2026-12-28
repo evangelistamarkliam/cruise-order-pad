@@ -27,7 +27,7 @@ jobs:
       - name: Install Capacitor and Sync Android
         run: |
           npm install
-          npx cap init "Order Pad" "com.dining.orderpad" --web-dir www
+          npx cap init "Order Pad by John Mark Evangelista" "com.dining.orderpad" --web-dir www
           npx cap add android
           npx cap sync android
 
