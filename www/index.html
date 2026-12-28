@@ -28,16 +28,6 @@
     };
   </script>
   <style>
-    <button type="button" onclick="exitApp()" class="fixed bottom-5 right-5 z-40 px-3.5 py-2 rounded-xl bg-rose-950/90 border border-rose-400/50 text-xs font-bold text-rose-100 shadow-xl cursor-pointer">
-  Exit App
-</button>
-<script>
-  async function exitApp() {
-    const app = window.Capacitor?.Plugins?.App || window.Capacitor?.registerPlugin?.('App');
-    if (app?.exitApp) return app.exitApp();
-    window.close();
-  }
-</script>
     body {
       background: radial-gradient(circle at top, #152b49 0%, #07111f 62%);
       color: #f5f7fa;
@@ -2159,18 +2149,7 @@
       if (e.target.id === 'modalBackdrop') closeModal();
     });
 
-   
-    const appPlugin =
-      cap?.Plugins?.App ||
-      (cap?.registerPlugin ? cap.registerPlugin('App') : null);
-
-    if (appPlugin && typeof appPlugin.exitApp === 'function') {
-      await appPlugin.exitApp();
-      return;
-    }
-  } catch (_) {}
-
-  try {
-    window.close();
-  } catch (_) {}
-}
+    renderAll();
+  </script>
+</body>
+</html>
