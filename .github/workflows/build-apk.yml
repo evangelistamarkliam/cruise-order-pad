@@ -24,11 +24,14 @@ jobs:
           java-version: '17'
 
       - name: Install Capacitor and Sync Android
-        run: |
-          npm install
-          npx cap init "Order Pad" "com.dining.orderpad" --web-dir www --non-interactive || npx cap init "Order Pad" "com.dining.orderpad" --web-dir www
-          npx cap add android
-          npx cap sync android
+     run: |
+      npm install
+      npm install -D @capacitor/assets
+      npx cap init "Order Pad" "com.dining.orderpad" --web-dir www
+      npx cap add android
+      npx capacitor-assets generate --android --iconBackgroundColor '#0f172a' --iconBackgroundColorDark '#0f172a'
+      ls -la android/app/src/main/res/mipmap-xxxhdpi/
+      npx cap sync android
 
       - name: Verify Capacitor Gradle files
         run: ls -la android/capacitor.settings.gradle
