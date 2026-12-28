@@ -217,7 +217,7 @@ jobs:
               public class AndroidBridge {
                   @JavascriptInterface
                   public void minimizeApp() {
-                      runOnUiThread(() -> moveTaskToBack(true));
+                      runOnUiThread(() -> moveTaskToBack());
                   }
                   @JavascriptInterface
                   public void moveTaskToBack() {
@@ -260,7 +260,7 @@ jobs:
               inner class AndroidBridge {
                   @JavascriptInterface
                   fun minimizeApp() {
-                      runOnUiThread { moveTaskToBack(true) }
+                      runOnUiThread { moveTaskToBack() }
                   }
                   @JavascriptInterface
                   fun moveTaskToBack() = minimizeApp()
