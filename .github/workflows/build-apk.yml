@@ -31,6 +31,8 @@ jobs:
           npx cap add android
           npx cap sync android
 
+          python3 -m pip install --break-system-packages pillow || pip install pillow
+
           python3 - <<'EOF'
           import glob, os
           from PIL import Image
