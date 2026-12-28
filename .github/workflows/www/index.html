@@ -624,6 +624,7 @@
     let editingMenuId = null;
     let draftMenuPhoto = '';
     let isMaximizedFallback = false;
+
     function loadAppState() {
       const defGrat = loadDefaultGratuity();
       try {
@@ -1775,30 +1776,43 @@
       try { saveHistory(); } catch {}
       try { closeModal(); } catch {}
 
-      // Native Android WebView / APK bridge hooks (safe no-op in standard browsers)
-      try {
-        if (window.AndroidBridge && typeof window.AndroidBridge.exitApp === 'function') {
-          window.AndroidBridge.exitApp();
-          return;
-        }
-      } catch {}
+      const finishNativeExit = () => {
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.exitApp === 'function') {
+            window.AndroidBridge.exitApp();
+            return true;
+          }
+        } catch {}
+        try {
+          if (navigator.app && typeof navigator.app.exitApp === 'function') {
+            navigator.app.exitApp();
+            return true;
+          }
+        } catch {}
+        return false;
+      };
 
+      // Capacitor 6 App plugin (with fallback if rejected/unavailable in WebView)
       try {
         const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
         if (capApp && typeof capApp.exitApp === 'function') {
-          capApp.exitApp();
+          const res = capApp.exitApp();
+          if (res && typeof res.catch === 'function') {
+            res.catch(() => {
+              if (!finishNativeExit()) showClosedFallback();
+            });
+          }
           return;
         }
       } catch {}
 
-      try {
-        if (navigator.app && typeof navigator.app.exitApp === 'function') {
-          navigator.app.exitApp();
-          return;
-        }
-      } catch {}
+      if (finishNativeExit()) return;
 
       // Fallback: show Exit / Left Workspace screen while keeping data saved
+      showClosedFallback();
+    }
+
+    function showClosedFallback() {
       try {
         document.getElementById('appWorkspace')?.classList.add('hidden');
         document.getElementById('minimizedBar')?.classList.add('hidden');
@@ -1907,30 +1921,44 @@
       try { saveHistory(); } catch {}
       try { closeModal(); } catch {}
 
-      // Native Android WebView / APK background-minimize hooks (keeps app in Recents)
-      try {
-        if (window.AndroidBridge && typeof window.AndroidBridge.minimizeApp === 'function') {
-          window.AndroidBridge.minimizeApp();
-          return;
-        }
-      } catch {}
+      const finishNativeMinimize = () => {
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.minimizeApp === 'function') {
+            window.AndroidBridge.minimizeApp();
+            return true;
+          }
+        } catch {}
 
-      try {
-        if (window.AndroidBridge && typeof window.AndroidBridge.moveTaskToBack === 'function') {
-          window.AndroidBridge.moveTaskToBack();
-          return;
-        }
-      } catch {}
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.moveTaskToBack === 'function') {
+            window.AndroidBridge.moveTaskToBack();
+            return true;
+          }
+        } catch {}
+        return false;
+      };
 
+      // Capacitor 6 App plugin (with fallback if rejected/unavailable in WebView)
       try {
         const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
         if (capApp && typeof capApp.minimizeApp === 'function') {
-          capApp.minimizeApp();
+          const res = capApp.minimizeApp();
+          if (res && typeof res.catch === 'function') {
+            res.catch(() => {
+              if (!finishNativeMinimize()) showMinimizedFallback();
+            });
+          }
           return;
         }
       } catch {}
 
+      if (finishNativeMinimize()) return;
+
       // Browser / Preview fallback: hide workspace and show restore bar
+      showMinimizedFallback();
+    }
+
+    function showMinimizedFallback() {
       try {
         document.getElementById('appWorkspace')?.classList.add('hidden');
         document.getElementById('closedScreen')?.classList.add('hidden');
@@ -2148,6 +2176,7 @@
       if (allTotalEl) allTotalEl.textContent = String(allTablesTotalQty);
       if (floatingBadge) floatingBadge.textContent = String(allTableOrders.length);
       syncFloatingSummaryButton();
+
       const occBanner = document.getElementById('summaryOccasionBanner');
       if (occBanner) {
         if (table.occasion) {
