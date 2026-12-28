@@ -534,20 +534,23 @@
     let draftMenuPhoto = '';
     let isMaximizedFallback = false;
 
-    function callAndroidBridge(method) {
-      try {
-        if (window.AndroidBridge && typeof window.AndroidBridge[method] === 'function') {
-          window.AndroidBridge[method]();
-          return true;
-        }
-        const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-        if (capApp && typeof capApp[method] === 'function') {
-          capApp[method]();
-          return true;
-        }
-      } catch {}
-      return false;
+   
+function callAndroidBridge(method, ...args) {
+  try {
+    if (
+      window.AndroidBridge &&
+      typeof window.AndroidBridge[method] === 'function'
+    ) {
+      window.AndroidBridge[method](...args);
+      return true;
     }
+  } catch (error) {
+    console.error('AndroidBridge error:', method, error);
+  }
+
+  return false;
+}
+
 
     function loadAppState() {
       const defGrat = loadDefaultGratuity();
