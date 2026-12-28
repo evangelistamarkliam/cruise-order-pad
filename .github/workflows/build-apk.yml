@@ -1,3 +1,4 @@
+
 name: Build Android Debug APK
 
 on:
@@ -27,45 +28,25 @@ jobs:
       - name: Prepare Web Assets (www/index.html)
         run: |
           set -e
-          mkdir -p www
-          echo "Branch: ${GITHUB_REF_NAME:-unknown} | PWD: $(pwd)"
-          ls -la
 
-          HTML_SRC=""
-          for f in \
-            index.html \
-            orderpad.html \
-            orderpad-clean.html \
-            individual_delete_in_history_4.html \
-            individual_delete_in_history.html \
-            cruise-order-pad/index.html \
-            cruise-order-pad/individual_delete_in_history.html \
-            src/index.html \
-            public/index.html; do
-            if [ -f "$f" ]; then
-              HTML_SRC="$f"
-              break
-            fi
-          done
+          HTML_SRC="www/index.html"
 
-          if [ -z "$HTML_SRC" ]; then
-            HTML_SRC="$(find . -maxdepth 5 -type f \( -iname '*.html' -o -iname '*.htm' \) ! -path './www/*' ! -path './android/*' ! -path './node_modules/*' ! -path './.git/*' | head -n 1)"
-          fi
-
-          if [ -z "$HTML_SRC" ]; then
-            echo "ERROR: No HTML file found in repository."
-            echo "Files in repo:"
+          if [ ! -f "$HTML_SRC" ]; then
+            echo "ERROR: www/index.html not found!"
+            echo "Repository files:"
             find . -maxdepth 4 -not -path './.git*' -not -path './node_modules*'
             exit 1
           fi
 
           echo "Using HTML source: $HTML_SRC"
-          cp "$HTML_SRC" www/index.html
+          mkdir -p www
+          ls -lh "$HTML_SRC"
 
           python3 - <<'EOF'
           import re
 
           path = "www/index.html"
+
           with open(path, "r", encoding="utf-8") as f:
               html = f.read()
 
@@ -94,6 +75,7 @@ jobs:
             }
           </style>
           """
+
           if "cap-safe-fallback" not in html:
               if "</head>" in html:
                   html = html.replace("</head>", patch_css + "\n</head>", 1)
@@ -102,9 +84,11 @@ jobs:
 
           with open(path, "w", encoding="utf-8") as f:
               f.write(html)
-          print("Patched www/index.html")
+
+          print("Prepared www/index.html successfully.")
           EOF
-          ls -la www/
+
+          ls -lh www/
 
       - name: Install Capacitor and Sync Android
         run: |
@@ -131,11 +115,13 @@ jobs:
           if [ ! -d "android" ]; then
             npx cap add android
           fi
+
           npx cap sync android
 
       - name: Generate Android Launcher Icons (if PNG exists)
         run: |
           python3 -m pip install --break-system-packages pillow || pip install pillow
+
           python3 - <<'EOF'
           import glob, os
           from PIL import Image
@@ -147,12 +133,14 @@ jobs:
           ] + sorted(glob.glob("*.png")) + sorted(glob.glob("assets/*.png"))
 
           src = next((p for p in candidates if os.path.isfile(p)), None)
+
           if not src:
               print("No PNG logo found; keeping default Capacitor icons.")
               raise SystemExit(0)
 
           img = Image.open(src).convert("RGBA")
           side = max(img.size)
+
           square = Image.new("RGBA", (side, side), (13, 27, 46, 255))
           square.paste(img, ((side - img.width) // 2, (side - img.height) // 2), img)
 
@@ -165,10 +153,13 @@ jobs:
           }
 
           res_dir = "android/app/src/main/res"
+
           for folder, px in sizes.items():
               out_dir = os.path.join(res_dir, folder)
               os.makedirs(out_dir, exist_ok=True)
+
               resized = square.resize((px, px), Image.Resampling.LANCZOS)
+
               for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
                   resized.save(os.path.join(out_dir, fname), format="PNG")
 
@@ -184,6 +175,7 @@ jobs:
           import os, re
 
           candidates = []
+
           for root, _, files in os.walk("android/app/src/main/java"):
               for fn in files:
                   if fn in ("MainActivity.java", "MainActivity.kt"):
@@ -194,6 +186,7 @@ jobs:
 
           path = candidates[0]
           print("Patching:", path)
+
           with open(path, "r", encoding="utf-8") as f:
               code = f.read()
 
@@ -204,12 +197,20 @@ jobs:
           def insert_after_package(src, import_lines):
               m = re.search(r"^package\s+[^\n]+\n", src, flags=re.M)
               block = "\n".join(import_lines) + "\n"
+
               if m:
                   return src[:m.end()] + block + src[m.end():]
+
               return block + src
 
           if path.endswith(".java"):
-              needed = [imp for imp in ("import android.os.Bundle;", "import android.webkit.JavascriptInterface;") if imp not in code]
+              needed = [
+                  imp for imp in (
+                      "import android.os.Bundle;",
+                      "import android.webkit.JavascriptInterface;"
+                  ) if imp not in code
+              ]
+
               if needed:
                   code = insert_after_package(code, needed)
 
@@ -229,13 +230,22 @@ jobs:
                   }
               }
               """
+
               attach_code = """
               if (getBridge() != null && getBridge().getWebView() != null) {
                   getBridge().getWebView().addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
               }
               """
-              code, n = re.subn(r"(super\.onCreate\([^;]*\);)", r"\1" + attach_code, code, count=1)
+
+              code, n = re.subn(
+                  r"(super\.onCreate\([^;]*\);)",
+                  r"\1" + attach_code,
+                  code,
+                  count=1
+              )
+
               last_brace = code.rfind("}")
+
               if last_brace != -1:
                   if n == 0:
                       on_create_java = """
@@ -247,12 +257,19 @@ jobs:
                           }
                       }
                       """
+
                       code = code[:last_brace] + on_create_java + bridge_cls + "\n}\n"
                   else:
                       code = code[:last_brace] + bridge_cls + "\n}\n"
 
           elif path.endswith(".kt"):
-              needed = [imp for imp in ("import android.os.Bundle", "import android.webkit.JavascriptInterface") if imp not in code]
+              needed = [
+                  imp for imp in (
+                      "import android.os.Bundle",
+                      "import android.webkit.JavascriptInterface"
+                  ) if imp not in code
+              ]
+
               if needed:
                   code = insert_after_package(code, needed)
 
@@ -270,11 +287,19 @@ jobs:
                   }
               }
               """
+
               attach_code = "\nbridge?.webView?.addJavascriptInterface(AndroidBridge(), \"AndroidBridge\")\n"
               last_brace = code.rfind("}")
+
               if last_brace != -1:
                   if "override fun onCreate(" in code:
-                      code = re.sub(r"(super\.onCreate\([^\n]*\))", r"\1" + attach_code, code, count=1)
+                      code = re.sub(
+                          r"(super\.onCreate\([^\n]*\))",
+                          r"\1" + attach_code,
+                          code,
+                          count=1
+                      )
+
                       code = code[:last_brace] + bridge_cls + "\n}\n"
                   else:
                       on_create_kt = """
@@ -283,10 +308,13 @@ jobs:
                           bridge?.webView?.addJavascriptInterface(AndroidBridge(), "AndroidBridge")
                       }
                       """
+
                       code = code[:last_brace] + on_create_kt + bridge_cls + "\n}\n"
 
           with open(path, "w", encoding="utf-8") as f:
               f.write(code)
+
+          print("AndroidBridge patch completed.")
           EOF
 
       - name: Build Debug APK
