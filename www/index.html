@@ -1729,18 +1729,6 @@
           </div>
         </div>
       `);
-    }
-
-    function exitAppWindow() {
-      saveAppState();
-      saveMenu();
-      saveHistory();
-      closeModal();
-      document.getElementById('appWorkspace')?.classList.add('hidden');
-      document.getElementById('minimizedBar')?.classList.add('hidden');
-      document.getElementById('closedScreen')?.classList.remove('hidden');
-      try { window.close(); } catch {}
-    }
 
     function reopenAppWindow() {
       document.getElementById('closedScreen')?.classList.add('hidden');
