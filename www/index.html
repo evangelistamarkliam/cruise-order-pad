@@ -227,13 +227,24 @@
           <div class="border-t border-white/10 pt-3 space-y-2 text-sm">
             <div class="flex justify-between text-xs text-muted"><span>Total Items (Active Table)</span><span id="summaryTotalItems" class="font-bold text-ink">0</span></div>
             <div class="flex justify-between text-xs text-brassSoft"><span>Total Qty (All Tables)</span><span id="summaryAllTablesTotalItems" class="font-extrabold">0</span></div>
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="text-muted">Discount</span>
-              <select id="tableDiscountSelect" onchange="updateTableDiscount(this.value)" class="px-2 py-1 rounded-lg bg-parchment border border-white/15 text-ink font-semibold cursor-pointer">
-                <option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option>
-              </select>
+            <div class="space-y-2 rounded-xl bg-parchment/70 border border-brass/20 p-2.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="text-muted font-semibold">Discount Preset</span>
+                <select id="tableDiscountSelect" onchange="updateTableDiscount(this.value)" class="px-2 py-1 rounded-lg bg-card border border-white/15 text-ink font-semibold cursor-pointer">
+                  <option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <label for="tableDiscountManual" class="text-brassSoft font-bold">Manual Discount (%)</label>
+                <div class="flex items-center gap-1">
+                  <input id="tableDiscountManual" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0" onchange="updateTableDiscount(this.value)" class="w-20 px-2 py-1 rounded-lg bg-card border border-brass/35 text-right text-ink font-extrabold" />
+                  <span class="text-muted">%</span>
+                </div>
+              </div>
+              <p class="text-[10px] text-muted leading-snug">Enter any discount percentage from 0% to 100%. Manual entry overrides the preset.</p>
             </div>
             <div class="flex justify-between text-muted"><span>Active Seat Subtotal</span><span id="seatSubtotal" class="font-semibold text-ink">$0.00</span></div>
+            <div class="flex justify-between text-xs text-amber-200"><span>Discount Amount</span><span id="discountAmount">-$0.00</span></div>
             <div class="flex justify-between text-base font-extrabold text-brassSoft"><span>Table Total</span><span id="tableTotal">$0.00</span></div>
             <div class="p-2.5 rounded-xl bg-parchment/90 border border-brass/25 space-y-1.5 text-xs">
               <div class="flex items-center justify-between gap-2">
@@ -247,6 +258,7 @@
                 </div>
               </div>
               <div class="flex justify-between text-muted"><span>Est. Gratuity</span><span id="gratuityAmount" class="font-semibold text-ink">$0.00</span></div>
+              <div class="flex justify-between items-center pt-2 mt-1 border-t border-brass/30 text-base font-extrabold text-emerald-300"><span>Grand Total (Including Gratuity)</span><span id="grandTotal">$0.00</span></div>
               <p class="text-[10px] text-muted leading-snug">
                 Standard cruise dining reference is 18% gratuity (adjustable per table or via Policy if sailing rules change).
               </p>
@@ -703,7 +715,7 @@
     }
     function updateCustomTableOccasion(val) { getActiveTable().occasion = (val || '').trim(); saveAppState(); renderTableTabsOnly(); renderSummary(); }
     function updateTableNotes(notes) { getActiveTable().notes = notes; saveAppState(); renderSummary(); }
-    function updateTableDiscount(val) { getActiveTable().discountPercent = Math.max(0, Math.min(100, Number(val) || 0)); saveAppState(); renderSummary(); }
+    function updateTableDiscount(val) { const n = Number(val); getActiveTable().discountPercent = Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 0; saveAppState(); renderSummary(); }
     function setTableGratuityPercent(val) { getActiveTable().gratuityPercent = Math.max(0, Math.min(50, Number(val) || 0)); saveAppState(); renderSummary(); }
 
     function addOrderItem(menuId, qty = 1) {
@@ -949,7 +961,8 @@
       const discountedTotal = Math.max(0, subtotal - discountAmount);
       const gratPct = Number.isFinite(Number(table.gratuityPercent)) ? Number(table.gratuityPercent) : loadDefaultGratuity();
       const gratuityAmount = discountedTotal * (gratPct / 100);
-      return { subtotal, discPct, discountAmount, discountedTotal, gratPct, gratuityAmount };
+      const grandTotal = discountedTotal + gratuityAmount;
+      return { subtotal, discPct, discountAmount, discountedTotal, gratPct, gratuityAmount, grandTotal };
     }
     function renderHistoryCount() { const el = document.getElementById('historyCount'); if (el) el.textContent = String(orderHistory.length); }
     function renderPickupCount() {
@@ -966,7 +979,7 @@
       const seatsSnapshot = table.seats.map(s => ({ label: s.label, guestName: s.guestName, orders: s.orders.map(o => ({ name: o.name, price: Number(o.price) || 0, note: o.note || '' })) }));
       const itemCount = seatsSnapshot.reduce((sum, s) => sum + s.orders.length, 0);
       if (!itemCount) return showToast('No items on this table to send.');
-      orderHistory.unshift({ id: 'h_' + Date.now(), timestamp: new Date().toLocaleString(), night: activeNight, tableName: table.name, occasion: table.occasion || '', notes: table.notes || '', itemCount, subtotal: totals.subtotal, discountPercent: totals.discPct, total: totals.discountedTotal, gratuityPercent: totals.gratPct, gratuityAmount: totals.gratuityAmount, seats: seatsSnapshot });
+      orderHistory.unshift({ id: 'h_' + Date.now(), timestamp: new Date().toLocaleString(), night: activeNight, tableName: table.name, occasion: table.occasion || '', notes: table.notes || '', itemCount, subtotal: totals.subtotal, discountPercent: totals.discPct, total: totals.discountedTotal, gratuityPercent: totals.gratPct, gratuityAmount: totals.gratuityAmount, grandTotal: totals.grandTotal, seats: seatsSnapshot });
       saveHistory(); renderHistoryCount(); showToast(`Sent ${itemCount} items for ${table.name}`);
     }
     function openPosModal() {
@@ -975,14 +988,14 @@
         const sub = s.orders.reduce((a, o) => a + (Number(o.price) || 0), 0);
         return `<div class="p-3 rounded-xl bg-parchment border border-white/10 space-y-1.5"><div class="flex justify-between font-bold text-brassSoft"><span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${formatMoney(sub)}</span></div>${s.orders.length ? s.orders.map(o => `<div class="flex justify-between text-xs text-ink"><span>${escapeHtml(o.name)}${o.note ? ` <em class="text-amber-200">(${escapeHtml(o.note)})</em>` : ''}</span><span>${formatMoney(o.price)}</span></div>`).join('') : '<div class="text-xs text-muted">No items</div>'}</div>`;
       }).join('');
-      openModal(`POS Summary — ${table.name}`, `<div class="space-y-4"><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${rows}</div><div class="p-4 rounded-2xl bg-card border border-brass/30 space-y-1.5 text-sm"><div class="flex justify-between text-muted"><span>Subtotal</span><span>${formatMoney(totals.subtotal)}</span></div><div class="flex justify-between text-muted"><span>Discount (${totals.discPct}%)</span><span>-${formatMoney(totals.discountAmount)}</span></div><div class="flex justify-between text-base font-extrabold text-brassSoft"><span>Table Total</span><span>${formatMoney(totals.discountedTotal)}</span></div><div class="flex justify-between text-xs text-muted"><span>Est. Gratuity (${totals.gratPct}%)</span><span>${formatMoney(totals.gratuityAmount)}</span></div></div></div>`);
+      openModal(`POS Summary — ${table.name}`, `<div class="space-y-4"><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${rows}</div><div class="p-4 rounded-2xl bg-card border border-brass/30 space-y-1.5 text-sm"><div class="flex justify-between text-muted"><span>Subtotal</span><span>${formatMoney(totals.subtotal)}</span></div><div class="flex justify-between text-muted"><span>Discount (${totals.discPct}%)</span><span>-${formatMoney(totals.discountAmount)}</span></div><div class="flex justify-between text-base font-extrabold text-brassSoft"><span>Table Total</span><span>${formatMoney(totals.discountedTotal)}</span></div><div class="flex justify-between text-xs text-muted"><span>Est. Gratuity (${totals.gratPct}%)</span><span>${formatMoney(totals.gratuityAmount)}</span></div><div class="flex justify-between items-center pt-2 mt-1 border-t border-brass/30 text-lg font-extrabold text-emerald-300"><span>Grand Total (Including Gratuity)</span><span>${formatMoney(totals.grandTotal)}</span></div></div></div>`);
     }
     function openHistoryModal() {
       const listHtml = orderHistory.length ? orderHistory.map((h, idx) => `
         <div class="p-3.5 rounded-2xl bg-parchment border border-white/10 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <button type="button" onclick="toggleHistoryDetails(${idx})" class="flex-1 min-w-0 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer">
-              <div><div class="font-extrabold text-brassSoft">${escapeHtml(h.tableName)} • ${h.itemCount} items • ${formatMoney(h.total)}</div><div class="text-xs text-muted">${escapeHtml(h.timestamp)} • ${escapeHtml(h.night || '')}</div></div>
+              <div><div class="font-extrabold text-brassSoft">${escapeHtml(h.tableName)} • ${h.itemCount} items • ${formatMoney(h.grandTotal ?? h.total)}</div><div class="text-xs text-muted">${escapeHtml(h.timestamp)} • ${escapeHtml(h.night || '')}</div></div>
               <span class="px-2.5 py-1 rounded-lg bg-card border border-white/15 text-xs font-bold text-ink">Details</span>
             </button>
             <button type="button" onclick="event.stopPropagation(); deleteHistoryEntry(${idx});" class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-400/35 text-xs font-bold text-rose-200 hover:bg-rose-500/30 cursor-pointer shrink-0">Delete</button>
@@ -990,7 +1003,7 @@
           <div id="historyDetails_${idx}" class="hidden pt-2 border-t border-white/10 space-y-2 text-xs">
             ${h.occasion ? `<div class="text-brassSoft">Occasion: ${escapeHtml(h.occasion)}</div>` : ''}
             ${h.notes ? `<div class="text-amber-200">Notes: ${escapeHtml(h.notes)}</div>` : ''}
-            <div class="text-muted">Subtotal: ${formatMoney(h.subtotal)} • Discount: ${h.discountPercent || 0}% • Gratuity (${h.gratuityPercent || 18}%): ${formatMoney(h.gratuityAmount || 0)}</div>
+            <div class="text-muted">Subtotal: ${formatMoney(h.subtotal)} • Discount: ${h.discountPercent || 0}% • Gratuity (${h.gratuityPercent ?? 18}%): ${formatMoney(h.gratuityAmount || 0)} • Grand Total: <strong class="text-emerald-300">${formatMoney(h.grandTotal ?? ((h.total || 0) + (h.gratuityAmount || 0)))}</strong></div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${(h.seats || []).map(s => `<div class="p-2.5 rounded-xl bg-card border border-white/10"><div class="font-bold text-ink mb-1">${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</div>${(s.orders || []).map(o => `<div class="text-muted">• ${escapeHtml(o.name)}${o.note ? ` <span class="text-amber-200">(${escapeHtml(o.note)})</span>` : ''}</div>`).join('') || '<div class="text-muted">No items</div>'}</div>`).join('')}</div>
           </div>
         </div>`).join('') : '<div class="p-6 rounded-2xl bg-parchment border border-white/10 text-center text-muted">No sent orders yet.</div>';
@@ -1137,14 +1150,19 @@
       if (list) {
         list.innerHTML = table.seats.map(s => `<div class="p-2.5 rounded-xl bg-parchment border border-white/10 space-y-1.5"><div class="flex items-center justify-between text-xs font-bold text-brassSoft"><span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${s.orders.length}</span></div>${s.orders.length ? s.orders.map(o => `<div class="flex items-center justify-between gap-2 text-xs text-ink py-0.5 border-t border-white/5"><div class="min-w-0"><span class="${o.servedAtGuest ? 'line-through text-muted' : ''}">${escapeHtml(o.name)}</span>${o.note ? `<div class="text-[11px] text-amber-200">${escapeHtml(o.note)}</div>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',-1)" class="w-5 h-5 rounded bg-card border border-white/10 font-bold cursor-pointer">-</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',1)" class="w-5 h-5 rounded bg-card border border-white/10 font-bold cursor-pointer">+</button></div></div>`).join('') : '<div class="text-[11px] text-muted">No items</div>'}</div>`).join('');
       }
-      const discSelect = document.getElementById('tableDiscountSelect'); if (discSelect) discSelect.value = String(table.discountPercent || 0);
       const totals = computeTableTotals(table);
+      const discSelect = document.getElementById('tableDiscountSelect');
+      if (discSelect) discSelect.value = ['0','5','10','15','20','30'].includes(String(totals.discPct)) ? String(totals.discPct) : '0';
+      const discManual = document.getElementById('tableDiscountManual');
+      if (discManual && document.activeElement !== discManual) discManual.value = String(totals.discPct);
       const seatSub = seat.orders.reduce((a, o) => a + (Number(o.price) || 0), 0);
       const gratInput = document.getElementById('gratuityPercentInput');
       setText('seatSubtotal', formatMoney(seatSub));
+      setText('discountAmount', '-' + formatMoney(totals.discountAmount));
       setText('tableTotal', formatMoney(totals.discountedTotal));
       if (gratInput && document.activeElement !== gratInput) gratInput.value = String(totals.gratPct);
       setText('gratuityAmount', formatMoney(totals.gratuityAmount));
+      setText('grandTotal', formatMoney(totals.grandTotal));
     }
     function renderAll() { renderTableTabsOnly(); renderSeats(); renderMenu(); renderSummary(); renderHistoryCount(); renderPickupCount(); syncFloatingSummaryButton(); }
     function getSummaryAsideElement() { return document.getElementById('summaryList')?.closest('aside') || null; }
