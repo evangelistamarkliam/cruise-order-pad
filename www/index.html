@@ -2367,18 +2367,100 @@
         document.head.appendChild(link);
       } catch {}
     })();
+(function registerRuntimeManifest() {
+      ...
+    })();
 
-   renderAll();
+    // <-- DITO ILAGAY (bago ang renderAll())
+    function persistAllOrderPadData() {
+      const fns = ['saveAppState', 'saveState', 'saveMenu', 'saveHistory'];
+      for (const name of fns) {
+        try {
+          if (typeof window[name] === 'function') {
+            window[name]();
+          }
+        } catch (_) {}
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        persistAllOrderPadData();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      persistAllOrderPadData();
+    });
+
+    (function bindCapacitorAppSave() {
+      const capApp = window?.Capacitor?.Plugins?.App;
+      if (capApp && typeof capApp.addListener === 'function') {
+        capApp.addListener('appStateChange', ({ isActive }) => {
+          if (!isActive) persistAllOrderPadData();
+        });
+      }
+    })();
+
+    renderAll();
 
     async function exitAppWindow() {
+      ...
+    }
+  </script>
+   renderAll();
+
+    (function registerRuntimeManifest() {
+      ...
+    })();
+
+    function persistAllOrderPadData() {
+      const fns = ['saveAppState', 'saveState', 'saveMenu', 'saveHistory'];
+      for (const name of fns) {
+        try {
+          if (typeof window[name] === 'function') {
+            window[name]();
+          }
+        } catch (_) {}
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        persistAllOrderPadData();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      persistAllOrderPadData();
+    });
+
+    (function bindCapacitorAppSave() {
+      const capApp = window?.Capacitor?.Plugins?.App;
+      if (capApp && typeof capApp.addListener === 'function') {
+        capApp.addListener('appStateChange', ({ isActive }) => {
+          if (!isActive) persistAllOrderPadData();
+        });
+      }
+    })();
+
+    renderAll();
+
+    async function exitAppWindow() {
+      persistAllOrderPadData();
+
       try {
-        if (typeof saveState === 'function') saveState();
+        if (typeof closeModal === 'function') closeModal();
       } catch (_) {}
+
+      await new Promise((resolve) => setTimeout(resolve, 60));
 
       const capApp = window?.Capacitor?.Plugins?.App;
       if (capApp && typeof capApp.exitApp === 'function') {
-        await capApp.exitApp();
-        return;
+        try {
+          await capApp.exitApp();
+          return;
+        } catch (_) {}
       }
 
       const workspace = document.getElementById('appWorkspace');
@@ -2390,9 +2472,10 @@
         minimizedBar?.classList.add('hidden');
         closedScreen.classList.remove('hidden');
       } else {
-        window.close();
+        try { window.close(); } catch (_) {}
       }
     }
   </script>
 </body>
 </html>
+ 
