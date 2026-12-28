@@ -2380,30 +2380,31 @@
       } catch {}
     })();
 
-    renderAll();
+   renderAll();
+
+    async function exitAppWindow() {
+      try {
+        if (typeof saveState === 'function') saveState();
+      } catch (_) {}
+
+      const capApp = window?.Capacitor?.Plugins?.App;
+      if (capApp && typeof capApp.exitApp === 'function') {
+        await capApp.exitApp();
+        return;
+      }
+
+      const workspace = document.getElementById('appWorkspace');
+      const minimizedBar = document.getElementById('minimizedBar');
+      const closedScreen = document.getElementById('closedScreen');
+
+      if (workspace && closedScreen) {
+        workspace.classList.add('hidden');
+        minimizedBar?.classList.add('hidden');
+        closedScreen.classList.remove('hidden');
+      } else {
+        window.close();
+      }
+    }
   </script>
-  async function exitAppWindow() {
-  try {
-    if (typeof saveState === 'function') saveState();
-  } catch (_) {}
-
-  const capApp = window?.Capacitor?.Plugins?.App;
-  if (capApp && typeof capApp.exitApp === 'function') {
-    await capApp.exitApp();
-    return;
-  }
-
-  const workspace = document.getElementById('appWorkspace');
-  const minimizedBar = document.getElementById('minimizedBar');
-  const closedScreen = document.getElementById('closedScreen');
-
-  if (workspace && closedScreen) {
-    workspace.classList.add('hidden');
-    minimizedBar?.classList.add('hidden');
-    closedScreen.classList.remove('hidden');
-  } else {
-    window.close();
-  }
-}
 </body>
 </html>
