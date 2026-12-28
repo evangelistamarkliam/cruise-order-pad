@@ -169,153 +169,108 @@ jobs:
           print("Generated icons from:", src)
           EOF
 
+      
       - name: Patch MainActivity with AndroidBridge
         run: |
           python3 - <<'EOF'
-          import os, re
+          import os
+          import re
 
-          candidates = []
+          java_files = []
 
           for root, _, files in os.walk("android/app/src/main/java"):
-              for fn in files:
-                  if fn in ("MainActivity.java", "MainActivity.kt"):
-                      candidates.append(os.path.join(root, fn))
+              for filename in files:
+                  if filename == "MainActivity.java":
+                      java_files.append(os.path.join(root, filename))
 
-          if not candidates:
-              raise SystemExit("ERROR: MainActivity not found under android/app/src/main/java")
+          if not java_files:
+              raise SystemExit("ERROR: MainActivity.java not found")
 
-          path = candidates[0]
-          print("Patching:", path)
+          path = java_files[0]
 
           with open(path, "r", encoding="utf-8") as f:
-              code = f.read()
+              original = f.read()
 
-          if "AndroidBridge" in code:
-              print("AndroidBridge already present, skipping.")
-              raise SystemExit(0)
+          package_match = re.search(
+              r"^\s*package\s+[\w.]+\s*;",
+              original,
+              re.MULTILINE
+          )
 
-          def insert_after_package(src, import_lines):
-              m = re.search(r"^package\s+[^\n]+\n", src, flags=re.M)
-              block = "\n".join(import_lines) + "\n"
+          if not package_match:
+              raise SystemExit("ERROR: Android package declaration not found")
 
-              if m:
-                  return src[:m.end()] + block + src[m.end():]
+          package_line = package_match.group(0)
 
-              return block + src
+          code = package_line + """
 
-          if path.endswith(".java"):
-              needed = [
-                  imp for imp in (
-                      "import android.os.Bundle;",
-                      "import android.webkit.JavascriptInterface;"
-                  ) if imp not in code
-              ]
+          import android.os.Bundle;
+          import android.view.View;
+          import android.webkit.JavascriptInterface;
+          import com.getcapacitor.BridgeActivity;
 
-              if needed:
-                  code = insert_after_package(code, needed)
+          public class MainActivity extends BridgeActivity {
 
-              bridge_cls = """
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+
+                  if (getBridge() != null && getBridge().getWebView() != null) {
+                      getBridge().getWebView().addJavascriptInterface(
+                          new AndroidBridge(),
+                          "AndroidBridge"
+                      );
+                  }
+              }
+
               public class AndroidBridge {
+
                   @JavascriptInterface
                   public void minimizeApp() {
-                      runOnUiThread(() -> moveTaskToBack());
+                      runOnUiThread(() ->
+                          MainActivity.this.moveTaskToBack(true)
+                      );
                   }
-                  @JavascriptInterface
-                  public void moveTaskToBack() {
-                      minimizeApp();
-                  }
+
                   @JavascriptInterface
                   public void exitApp() {
-                      runOnUiThread(() -> finishAffinity());
+                      runOnUiThread(() ->
+                          MainActivity.this.finishAndRemoveTask()
+                      );
                   }
-              }
-              """
 
-              attach_code = """
-              if (getBridge() != null && getBridge().getWebView() != null) {
-                  getBridge().getWebView().addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
-              }
-              """
+                  @JavascriptInterface
+                  public void setFullscreen(boolean enabled) {
+                      runOnUiThread(() -> {
+                          View decor = getWindow().getDecorView();
 
-              code, n = re.subn(
-                  r"(super\.onCreate\([^;]*\);)",
-                  r"\1" + attach_code,
-                  code,
-                  count=1
-              )
+                          int flags;
 
-              last_brace = code.rfind("}")
-
-              if last_brace != -1:
-                  if n == 0:
-                      on_create_java = """
-                      @Override
-                      public void onCreate(Bundle savedInstanceState) {
-                          super.onCreate(savedInstanceState);
-                          if (getBridge() != null && getBridge().getWebView() != null) {
-                              getBridge().getWebView().addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
+                          if (enabled) {
+                              flags =
+                                  View.SYSTEM_UI_FLAG_FULLSCREEN
+                                  | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                                  | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                                  | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                                  | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                                  | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+                          } else {
+                              flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
                           }
-                      }
-                      """
 
-                      code = code[:last_brace] + on_create_java + bridge_cls + "\n}\n"
-                  else:
-                      code = code[:last_brace] + bridge_cls + "\n}\n"
-
-          elif path.endswith(".kt"):
-              needed = [
-                  imp for imp in (
-                      "import android.os.Bundle",
-                      "import android.webkit.JavascriptInterface"
-                  ) if imp not in code
-              ]
-
-              if needed:
-                  code = insert_after_package(code, needed)
-
-              bridge_cls = """
-              inner class AndroidBridge {
-                  @JavascriptInterface
-                  fun minimizeApp() {
-                      runOnUiThread { moveTaskToBack() }
-                  }
-                  @JavascriptInterface
-                  fun moveTaskToBack() = minimizeApp()
-                  @JavascriptInterface
-                  fun exitApp() {
-                      runOnUiThread { finishAffinity() }
+                          decor.setSystemUiVisibility(flags);
+                      });
                   }
               }
-              """
-
-              attach_code = "\nbridge?.webView?.addJavascriptInterface(AndroidBridge(), \"AndroidBridge\")\n"
-              last_brace = code.rfind("}")
-
-              if last_brace != -1:
-                  if "override fun onCreate(" in code:
-                      code = re.sub(
-                          r"(super\.onCreate\([^\n]*\))",
-                          r"\1" + attach_code,
-                          code,
-                          count=1
-                      )
-
-                      code = code[:last_brace] + bridge_cls + "\n}\n"
-                  else:
-                      on_create_kt = """
-                      override fun onCreate(savedInstanceState: Bundle?) {
-                          super.onCreate(savedInstanceState)
-                          bridge?.webView?.addJavascriptInterface(AndroidBridge(), "AndroidBridge")
-                      }
-                      """
-
-                      code = code[:last_brace] + on_create_kt + bridge_cls + "\n}\n"
+          }
+          """
 
           with open(path, "w", encoding="utf-8") as f:
               f.write(code)
 
-          print("AndroidBridge patch completed.")
+          print("AndroidBridge installed successfully:", path)
           EOF
+
 
       - name: Build Debug APK
         working-directory: android
