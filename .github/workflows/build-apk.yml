@@ -1,131 +1,2386 @@
-- name: Setup Node.js
-    uses: actions/setup-node@v4
-    with:
-      node-version: 24
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1b2e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Main Dining Room Order Pad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            slateNavy: '#07111f',
+            panel: '#0d1b2e',
+            card: '#12243c',
+            parchment: '#0a1626',
+            brass: '#d4af37',
+            brassSoft: '#f0d77f',
+            ink: '#f5f7fa',
+            muted: '#9fb0c7'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #152b49 0%, #07111f 62%);
+      color: #f5f7fa;
+      min-height: 100vh;
+    }
+    .glass-panel {
+      background: rgba(13, 27, 46, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .seat-pill {
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .seat-pill:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brass/30 selection:text-brassSoft">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+    <!-- Top Header -->
+    <header class="glass-panel rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-brass"></span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-brassSoft font-semibold">Cruise Dining Service</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-ink">Main Dining Room Order Pad</h1>
+        </div>
+        <div id="tableTabs" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
 
-  - name: Setup Java 17
-    uses: actions/setup-java@v5
-    with:
-      distribution: 'temurin'
-      java-version: '17'
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="renameActiveTable()" class="px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs font-semibold text-ink hover:border-brass transition cursor-pointer">
+          Rename
+        </button>
+        <button type="button" onclick="removeActiveTable()" class="px-3 py-2 rounded-xl bg-parchment border border-rose-400/30 text-xs font-semibold text-rose-200 hover:border-rose-400 transition cursor-pointer">
+          - Table
+        </button>
+        <button type="button" onclick="addTable()" class="px-3 py-2 rounded-xl bg-parchment border border-brass/35 text-xs font-bold text-brassSoft hover:border-brass transition cursor-pointer">
+          + Table
+        </button>
+        <button type="button" onclick="openMenuModal()" class="px-3 py-2 rounded-xl bg-card border border-brass/35 text-xs font-semibold text-brassSoft hover:border-brass transition cursor-pointer">
+          Manage Menu
+        </button>
+        <button type="button" onclick="openOrderReviewModal()" class="px-3 py-2 rounded-xl bg-card border border-brass/45 text-xs font-bold text-brassSoft hover:border-brass transition cursor-pointer">
+          Order Review (<span id="reviewCount">0</span>)
+        </button>
+        <button type="button" onclick="openPosModal()" class="px-3 py-2 rounded-xl bg-card border border-white/15 text-xs font-semibold text-ink hover:border-brass/60 transition cursor-pointer">
+          POS Summary
+        </button>
+        <button type="button" onclick="openKitchenPickupModal()" class="px-3 py-2 rounded-xl bg-parchment border border-brass/50 text-xs font-extrabold text-brassSoft hover:border-brass transition cursor-pointer">
+          Kitchen Pickup (<span id="pickupCount">0</span>)
+        </button>
+        <button type="button" onclick="openServeModal()" class="px-3 py-2 rounded-xl bg-parchment border border-brass/35 text-xs font-semibold text-brassSoft hover:border-brass transition cursor-pointer">
+          Serve Seat (<span id="servedCount">0</span>)
+        </button>
+        <button type="button" onclick="openHistoryModal()" class="px-3 py-2 rounded-xl bg-card border border-white/15 text-xs font-semibold text-ink hover:border-brass/60 transition cursor-pointer">
+          History (<span id="historyCount">0</span>)
+        </button>
+        <button type="button" onclick="openPolicyModal()" class="px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs font-semibold text-ink hover:border-brass/60 transition cursor-pointer">
+          Policy
+        </button>
+        <button type="button" onclick="submitOrder()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs font-extrabold hover:bg-brassSoft transition cursor-pointer">
+          Send Order
+        </button>
+        <div class="flex items-center gap-1 pl-1 border-l border-white/15">
+          <button type="button" onclick="minimizeAppWindow()" title="Minimize workspace" class="px-2.5 py-2 rounded-xl bg-parchment border border-white/15 text-xs font-bold text-ink hover:border-brass transition cursor-pointer">
+            −
+          </button>
+          <button type="button" id="maximizeBtn" onclick="toggleMaximizeWindow()" title="Maximize / Fullscreen" class="px-2.5 py-2 rounded-xl bg-parchment border border-white/15 text-xs font-bold text-brassSoft hover:border-brass transition cursor-pointer">
+            ⛶
+          </button>
+          <button type="button" onclick="exitAppWindow()" title="Exit app" class="px-2.5 py-2 rounded-xl bg-parchment border border-rose-400/35 text-xs font-bold text-rose-200 hover:border-rose-400 transition cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+    </header>
 
-  - name: Install Capacitor and Sync Android
-    run: |
-      npm install
-      npx cap init "Order Pad by John Mark Evangelista" "com.dining.orderpad" --web-dir www
-      npx cap add android
-      npx cap sync android
+    <!-- Minimized Restore Bar -->
+    <div id="minimizedBar" class="hidden glass-panel rounded-2xl p-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-brassSoft">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-brass"></span>
+        <span>Main Dining Room Order Pad is minimized</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="restoreAppWindow()" class="px-3.5 py-1.5 rounded-xl bg-brass text-slateNavy text-xs font-extrabold hover:bg-brassSoft transition cursor-pointer">
+          Restore
+        </button>
+        <button type="button" onclick="exitAppWindow()" class="px-3 py-1.5 rounded-xl bg-parchment border border-rose-400/40 text-xs font-bold text-rose-200 hover:border-rose-400 transition cursor-pointer">
+          Exit
+        </button>
+      </div>
+    </div>
 
-      python3 -m pip install --break-system-packages pillow || pip install pillow
+    <!-- Closed / Exited Screen -->
+    <div id="closedScreen" class="hidden glass-panel rounded-2xl p-8 sm:p-12 text-center space-y-4 max-w-xl mx-auto my-8">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-parchment border border-brass/40 text-brassSoft text-xl font-extrabold mx-auto">
+        ✕
+      </div>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-ink">Order Pad Closed</h2>
+      <p class="text-xs sm:text-sm text-muted">
+        All tables, seats, menu edits, and order history have been saved to this browser.
+      </p>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button type="button" onclick="reopenAppWindow()" class="px-5 py-2.5 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold hover:bg-brassSoft transition cursor-pointer">
+          Reopen App
+        </button>
+      </div>
+    </div>
 
-      python3 - <<'EOF'
-      import glob, os
-      from PIL import Image
+    <!-- Main Workspace -->
+    <main id="appWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Seats, Table Notes & Menu -->
+      <div class="lg:col-span-8 space-y-4">
+        <section class="glass-panel rounded-2xl p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="activeTableTitle" class="text-base sm:text-lg font-bold text-ink">Table 1</h2>
+              <input
+                id="activeTableNameInput"
+                type="text"
+                oninput="updateActiveTableName(this.value)"
+                placeholder="Table name / #"
+                aria-label="Table name"
+                class="w-36 sm:w-44 px-2.5 py-1 rounded-xl bg-parchment border border-brass/35 text-xs font-bold text-brassSoft placeholder:text-muted focus:outline-none focus:border-brass"
+              />
+              <p id="activeSeatSubtitle" class="text-xs text-muted">Active Seat: Seat 1</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <select id="tableOccasionSelect" onchange="updateTableOccasion(this.value)" class="px-2.5 py-1.5 rounded-xl bg-parchment border border-brass/35 text-xs font-semibold text-brassSoft focus:outline-none focus:border-brass cursor-pointer">
+                <option value="">Special Occasion: None</option>
+                <option value="Birthday">Birthday</option>
+                <option value="Anniversary">Anniversary</option>
+                <option value="Honeymoon">Honeymoon</option>
+                <option value="Celebration">Celebration</option>
+                <option value="__custom__">Other (Custom)...</option>
+              </select>
+              <input
+                id="tableOccasionCustomInput"
+                type="text"
+                oninput="updateCustomTableOccasion(this.value)"
+                placeholder="Type custom occasion..."
+                class="hidden px-2.5 py-1.5 rounded-xl bg-parchment border border-brass/40 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brass"
+              />
+              <button type="button" onclick="openServeModal()" class="px-3 py-1.5 rounded-xl bg-parchment border border-brass/30 text-xs font-semibold text-ink hover:border-brass transition cursor-pointer">
+                Serve View
+              </button>
+              <div class="inline-flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="removeSeat()" class="px-2.5 py-1.5 rounded-xl bg-parchment border border-rose-400/30 text-xs font-semibold text-rose-200 hover:border-rose-400 transition cursor-pointer">
+                  - Seat
+                </button>
+                <button type="button" onclick="addSeat()" class="px-2.5 py-1.5 rounded-xl bg-transparent border border-brass/60 text-xs font-bold text-brassSoft hover:border-brass transition cursor-pointer">
+                  + Seat
+                </button>
+              </div>
+            </div>
+          </div>
 
-      candidates = [
-          "assets/icon.png",
-          "icon.png",
-      ] + sorted(glob.glob("*.png")) + sorted(glob.glob("assets/*.png"))
+          <!-- Table Notes / Allergies -->
+          <div class="mb-3 p-2.5 rounded-xl bg-parchment/90 border border-brass/25">
+            <label for="tableNotesInput" class="block text-[11px] font-bold uppercase tracking-wider text-brassSoft mb-1">
+              Table Notes / Allergies (<span id="tableNotesLabel">Table 1</span>)
+            </label>
+            <textarea
+              id="tableNotesInput"
+              rows="2"
+              oninput="updateTableNotes(this.value)"
+              placeholder="e.g., Celebrating anniversary, Serve appetizers together, Severe shellfish allergy..."
+              class="w-full px-2.5 py-1.5 rounded-lg bg-card border border-white/15 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brass resize-none"
+            ></textarea>
+          </div>
 
-      src = next((p for p in candidates if os.path.isfile(p)), None)
-      if not src:
-          raise SystemExit("ERROR: Walang nahanap na PNG logo sa repo.")
+          <div id="seatGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
+        </section>
 
-      img = Image.open(src).convert("RGBA")
-      side = max(img.size)
-      square = Image.new("RGBA", (side, side), (15, 23, 42, 255))
-      square.paste(img, ((side - img.width) // 2, (side - img.height) // 2), img)
+        <!-- Menu Cards -->
+        <section class="glass-panel rounded-2xl p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base sm:text-lg font-bold text-ink">Dining Menu</h2>
+              <select id="activeNightSelect" onchange="switchMenuNight(this.value)" class="px-2.5 py-1 rounded-xl bg-parchment border border-brass/35 text-xs font-bold text-brassSoft focus:outline-none focus:border-brass cursor-pointer"></select>
+            </div>
+            <div id="categoryTabs" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <p class="mb-3 px-3 py-2 rounded-xl bg-parchment/80 border border-brass/25 text-[11px] text-muted leading-snug">
+            <span class="font-bold text-brassSoft">Premium Selections Note:</span> Available for an additional charge. Prices may vary depending on the ship and sailing. Please check the current onboard menu before confirming the price.
+          </p>
+          <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        </section>
+      </div>
 
-      sizes = {
-          "mipmap-mdpi": 48,
-          "mipmap-hdpi": 72,
-          "mipmap-xhdpi": 96,
-          "mipmap-xxhdpi": 144,
-          "mipmap-xxxhdpi": 192,
+      <!-- Order Summary -->
+      <aside class="lg:col-span-4">
+        <section class="glass-panel rounded-2xl p-4 sticky top-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <div>
+              <h2 class="text-base font-bold text-ink">Order Summary</h2>
+              <p id="summaryMeta" class="text-xs text-muted">0 items</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-parchment border border-brass/35 text-[11px] font-extrabold text-brassSoft">
+                Total Qty: <span id="summaryHeaderQty">0</span> <span class="text-muted font-semibold">(All: <span id="summaryAllTablesQty">0</span>)</span>
+              </span>
+              <button type="button" onclick="clearActiveTableOrders()" class="px-2.5 py-1 rounded-lg bg-parchment border border-white/15 text-xs text-muted hover:text-ink hover:border-brass/40 transition cursor-pointer">
+                Clear Table
+              </button>
+            </div>
+          </div>
+
+          <div id="summaryOccasionBanner" class="hidden p-2 rounded-xl bg-parchment border border-brass/35 text-xs font-semibold text-brassSoft"></div>
+          <div id="summaryNotesBanner" class="hidden p-2 rounded-xl bg-parchment border border-amber-400/35 text-xs text-ink"></div>
+
+          <div id="summaryItemTotalsSection" class="hidden p-2.5 rounded-xl bg-parchment/90 border border-brass/25 space-y-1.5">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-brassSoft">Item Totals & Preferences</div>
+            <div id="summaryCategoryTotals" class="flex flex-wrap gap-1.5 pb-1.5 border-b border-white/10"></div>
+            <div id="summaryItemTotals" class="space-y-1 text-xs"></div>
+          </div>
+
+          <div id="summaryList" class="space-y-2 max-h-[50vh] overflow-y-auto pr-1"></div>
+
+          <div class="border-t border-white/10 pt-3 space-y-2 text-sm">
+            <div class="flex justify-between text-xs text-muted">
+              <span>Total Items (Active Table)</span>
+              <span id="summaryTotalItems" class="font-bold text-ink">0</span>
+            </div>
+            <div class="flex justify-between text-xs text-brassSoft">
+              <span>Total Qty (All Tables)</span>
+              <span id="summaryAllTablesTotalItems" class="font-extrabold">0</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-muted">Discount</span>
+              <select id="tableDiscountSelect" onchange="updateTableDiscount(this.value)" class="px-2 py-1 rounded-lg bg-parchment border border-white/15 text-ink font-semibold cursor-pointer">
+                <option value="0">0%</option>
+                <option value="5">5%</option>
+                <option value="10">10%</option>
+                <option value="15">15%</option>
+                <option value="20">20%</option>
+                <option value="30">30%</option>
+              </select>
+            </div>
+            <div class="flex justify-between text-muted">
+              <span>Active Seat Subtotal</span>
+              <span id="seatSubtotal" class="font-semibold text-ink">$0.00</span>
+            </div>
+            <div class="flex justify-between text-base font-extrabold text-brassSoft">
+              <span>Table Total</span>
+              <span id="tableTotal">$0.00</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-parchment/90 border border-brass/25 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-brassSoft font-semibold">Gratuity (Ref)</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="setTableGratuityPercent(15)" class="px-1.5 py-0.5 rounded bg-card border border-white/10 text-[10px] hover:border-brass cursor-pointer">15%</button>
+                  <button type="button" onclick="setTableGratuityPercent(18)" class="px-1.5 py-0.5 rounded bg-card border border-white/10 text-[10px] hover:border-brass cursor-pointer">18%</button>
+                  <button type="button" onclick="setTableGratuityPercent(20)" class="px-1.5 py-0.5 rounded bg-card border border-white/10 text-[10px] hover:border-brass cursor-pointer">20%</button>
+                  <input id="gratuityPercentInput" type="number" min="0" max="50" step="1" onchange="setTableGratuityPercent(this.value)" class="w-14 px-1.5 py-0.5 rounded bg-card border border-brass/35 text-right font-bold text-brassSoft" />
+                  <span class="text-muted">%</span>
+                </div>
+              </div>
+              <div class="flex justify-between text-muted">
+                <span>Est. Gratuity</span>
+                <span id="gratuityAmount" class="font-semibold text-ink">$0.00</span>
+              </div>
+              <p class="text-[10px] text-muted leading-snug">
+                Standard cruise dining reference is 18% gratuity (adjustable per table or via Policy if sailing rules change).
+              </p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Reusable Large Modal -->
+  <div id="modalBackdrop" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-2 sm:p-4">
+    <div class="glass-panel rounded-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3">
+        <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-brassSoft">Modal</h3>
+        <button type="button" onclick="closeModal()" class="px-3.5 py-1.5 rounded-xl bg-parchment border border-white/15 text-xs sm:text-sm font-bold text-ink hover:border-brass cursor-pointer">
+          Close
+        </button>
+      </div>
+      <div id="modalBody" class="p-4 sm:p-6 overflow-y-auto space-y-4 text-sm sm:text-base"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-bold shadow-xl"></div>
+
+  <!-- Quick Jump to Order Summary (Mobile/Tablet) -->
+  <button
+    id="floatingSummaryBtn"
+    type="button"
+    onclick="scrollToOrderSummary()"
+    class="fixed bottom-5 left-4 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-brass text-slateNavy border border-brassSoft/70 text-xs sm:text-sm font-extrabold shadow-2xl active:scale-95 transition cursor-pointer"
+  >
+    <span id="floatingSummaryLabel">Order Summary</span>
+    <span id="floatingSummaryBadge" class="px-2 py-0.5 rounded-lg bg-slateNavy text-brassSoft text-xs font-extrabold">0</span>
+  </button>
+
+  <script>
+    const STORAGE_STATE_KEY = 'cruise_orderpad_state_v1';
+    const STORAGE_MENU_KEY = 'cruise_orderpad_menu_v1';
+    const STORAGE_MENU_NIGHTS_KEY = 'cruise_orderpad_menu_nights_v1';
+    const STORAGE_ACTIVE_NIGHT_KEY = 'cruise_orderpad_active_night_v1';
+    const STORAGE_HISTORY_KEY = 'cruise_orderpad_history_v1';
+    const STORAGE_DEFAULT_GRAT_KEY = 'cruise_orderpad_default_grat_v1';
+
+    function makeComplimentaryItem(id, name, category, description, photo = '') {
+      return { id, name, category, price: 0, isPremium: false, description, photo };
+    }
+
+    function makePremiumItem(id, name, category, price, description, photo = '') {
+      return { id, name, category, price: Number(price) || 0, isPremium: true, description, photo };
+    }
+
+    const PREMIUM_SELECTIONS = [
+      (nightKey) => makePremiumItem(`${nightKey}_p1`, 'Maine Lobster Tail', 'Premium', 16.99, 'Broiled lobster tail served with melted butter, seasonal vegetables and your choice of mashed potatoes or rice.'),
+      (nightKey) => makePremiumItem(`${nightKey}_p2`, 'Chops Grille Filet Mignon', 'Premium', 19.99, 'Grilled beef tenderloin served with your choice of sauce, seasonal vegetables and your choice of baked potato, mashed potatoes or rice.'),
+      (nightKey) => makePremiumItem(`${nightKey}_p3`, 'Surf & Turf', 'Premium', 34.99, 'A combination of Maine lobster tail and filet mignon, served with your choice of sauce, seasonal vegetables and your choice of potato or rice.')
+    ];
+
+    function withPremiumSelections(nightKey, items) {
+      const drinks = [
+        makeComplimentaryItem(`${nightKey}_dr1`, 'Iced Tea', 'Drinks', 'Chilled freshly brewed tea served over ice.'),
+        makeComplimentaryItem(`${nightKey}_dr2`, 'Freshly Brewed Coffee', 'Drinks', 'Hot freshly brewed regular or decaffeinated coffee.'),
+        makeComplimentaryItem(`${nightKey}_dr3`, 'Hot Tea Selection', 'Drinks', 'Assorted black, green, or herbal teas served hot.'),
+        makeComplimentaryItem(`${nightKey}_dr4`, 'Lemonade', 'Drinks', 'Refreshing sweet and tart lemon beverage served chilled.'),
+        makeComplimentaryItem(`${nightKey}_dr5`, 'Ice Water / Sparkling Water', 'Drinks', 'Chilled dining room water served with lemon upon request.'),
+        makeComplimentaryItem(`${nightKey}_dr6`, 'Milk / Chocolate Milk', 'Drinks', 'Chilled regular or chocolate milk.')
+      ];
+      return [...items, ...drinks, ...PREMIUM_SELECTIONS.map(fn => fn(nightKey))];
+    }
+
+    const DEFAULT_MENU_NIGHTS = {
+      '1. Welcome Aboard': withPremiumSelections('n1', [
+        makeComplimentaryItem('n1_a1', 'Spinach and Artichoke Dip', 'Appetizers', 'A creamy blend of spinach, artichokes, and cheese, served warm with bread or crispy chips for dipping.'),
+        makeComplimentaryItem('n1_a2', 'Chilled Shrimp Cocktail', 'Appetizers', 'Chilled, tender shrimp served with a tangy cocktail sauce.'),
+        makeComplimentaryItem('n1_a3', 'Roasted Tomato Soup', 'Appetizers', 'A smooth and comforting soup made from roasted tomatoes.'),
+        makeComplimentaryItem('n1_a4', 'Caesar Salad', 'Appetizers', 'Crisp romaine lettuce tossed with creamy Caesar dressing, Parmesan cheese, and croutons.'),
+        makeComplimentaryItem('n1_a5', 'Escargots à la Bourguignonne', 'Appetizers', 'French-style snails baked in garlic butter, parsley, and herbs.'),
+        makeComplimentaryItem('n1_a6', 'Crispy Crab Cake', 'Appetizers', 'Seasoned crab meat pan-fried until golden and crispy.'),
+        makeComplimentaryItem('n1_m1', 'Pan-Roasted Fish Fillet', 'Main Courses', 'Tender fish fillet served with vegetables and savory sauce.'),
+        makeComplimentaryItem('n1_m2', 'Southern Fried Chicken', 'Main Courses', 'Crispy golden fried chicken.'),
+        makeComplimentaryItem('n1_m3', 'New York Strip Steak', 'Main Courses', 'Grilled strip steak cooked to guest preference.'),
+        makeComplimentaryItem('n1_m4', 'Slow Roasted Prime Rib', 'Main Courses', 'Slow-roasted prime rib served with au jus.'),
+        makeComplimentaryItem('n1_m5', 'Spaghetti Bolognese', 'Main Courses', 'Spaghetti with hearty meat tomato sauce.'),
+        makeComplimentaryItem('n1_m6', 'Herb-Crusted Stuffed Portobello', 'Main Courses', 'Herb-crusted stuffed Portobello mushroom.'),
+        makeComplimentaryItem('n1_m7', 'Grilled Chicken Breast', 'Main Courses', 'Tender grilled chicken breast with seasonal sides.'),
+        makeComplimentaryItem('n1_m8', 'Aromatic Chicken Saag', 'Main Courses', 'Chicken cooked in spiced spinach sauce.'),
+        makeComplimentaryItem('n1_d1', 'Key Lime Pie', 'Desserts', 'Tart Key lime pie on a sweet biscuit crust.'),
+        makeComplimentaryItem('n1_d2', 'Royal Cheesecake', 'Desserts', 'Creamy cheesecake with fruit topping.'),
+        makeComplimentaryItem('n1_d3', 'Boston Cream Pie', 'Desserts', 'Sponge cake layered with vanilla custard and chocolate glaze.'),
+        makeComplimentaryItem('n1_d4', 'Dark Chocolate Custard', 'Desserts', 'Rich dark chocolate custard.'),
+        makeComplimentaryItem('n1_d5', 'Peanut-Caramel Bar', 'Desserts', 'Peanut and caramel dessert bar.'),
+        makeComplimentaryItem('n1_d6', 'Ice Cream', 'Desserts', 'Frozen dessert in selected flavors.'),
+        makeComplimentaryItem('n1_d7', 'Artisan Cheese Plate', 'Desserts', 'Assorted cheeses with crackers and preserves.')
+      ]),
+      '2. A Taste of France': withPremiumSelections('n2', [
+        makeComplimentaryItem('n2_a1', 'Iceberg Wedge Salad', 'Appetizers', 'Crisp iceberg wedge with dressing.'),
+        makeComplimentaryItem('n2_a2', 'Classic Caesar Salad', 'Appetizers', 'Romaine, Caesar dressing, Parmesan, croutons.'),
+        makeComplimentaryItem('n2_a3', 'Creamy Butternut Squash Soup', 'Appetizers', 'Smooth roasted butternut squash soup.'),
+        makeComplimentaryItem('n2_a4', 'Baked French Onion Soup', 'Appetizers', 'Caramelized onion broth topped with melted cheese.'),
+        makeComplimentaryItem('n2_a5', 'Escargots à la Bourguignonne', 'Appetizers', 'Snails baked in garlic herb butter.'),
+        makeComplimentaryItem('n2_a6', 'Crispy Buttermilk Calamari', 'Appetizers', 'Golden fried buttermilk calamari.'),
+        makeComplimentaryItem('n2_m1', 'Fragrant Herb-Crusted Salmon', 'Main Courses', 'Herb-crusted baked salmon fillet.'),
+        makeComplimentaryItem('n2_m2', 'Chicken Cordon Bleu', 'Main Courses', 'Ham and cheese stuffed breaded chicken.'),
+        makeComplimentaryItem('n2_m3', 'Classic Beef Bourguignon', 'Main Courses', 'Red wine braised beef stew.'),
+        makeComplimentaryItem('n2_m4', 'Roasted Beef Tenderloin', 'Main Courses', 'Tender roasted beef tenderloin.'),
+        makeComplimentaryItem('n2_m5', 'Seafood Linguine', 'Main Courses', 'Linguine tossed with seafood.'),
+        makeComplimentaryItem('n2_m6', 'Spring Pea and Asparagus Risotto', 'Main Courses', 'Creamy pea and asparagus risotto.'),
+        makeComplimentaryItem('n2_m7', 'Curried Lamb Rogan Josh', 'Main Courses', 'Aromatic spiced lamb curry.'),
+        makeComplimentaryItem('n2_d1', 'Warm Apple Crumble', 'Desserts', 'Warm baked apples with oat crumble.'),
+        makeComplimentaryItem('n2_d2', 'Crème Brûlée', 'Desserts', 'Vanilla custard with caramelized sugar crust.'),
+        makeComplimentaryItem('n2_d3', 'Toasted Almond Cream Puffs', 'Desserts', 'Cream puffs with toasted almonds.'),
+        makeComplimentaryItem('n2_d4', 'Cappuccino Chocolate Cake', 'Desserts', 'Coffee and chocolate layer cake.'),
+        makeComplimentaryItem('n2_d5', 'Dark Chocolate Chip Cookies', 'Desserts', 'Warm dark chocolate chip cookies.'),
+        makeComplimentaryItem('n2_d6', 'Ice Cream', 'Desserts', 'Frozen dessert in selected flavors.'),
+        makeComplimentaryItem('n2_d7', 'Artisan Cheese Plate', 'Desserts', 'Assorted cheeses with crackers.')
+      ]),
+      '3. A Taste of Mexico': withPremiumSelections('n3', [
+        makeComplimentaryItem('n3_a1', 'Caesar Salad', 'Appetizers', 'Romaine lettuce with Caesar dressing.'),
+        makeComplimentaryItem('n3_a2', 'Chilled Shrimp Cocktail', 'Appetizers', 'Chilled shrimp with cocktail sauce.'),
+        makeComplimentaryItem('n3_a3', 'Roasted Poblano Pepper Soup', 'Appetizers', 'Mild smoky poblano soup.'),
+        makeComplimentaryItem('n3_a4', 'Tortilla Soup', 'Appetizers', 'Tomato broth with crispy tortilla strips.'),
+        makeComplimentaryItem('n3_a5', 'Grilled Sweet Corn Cakes', 'Appetizers', 'Golden grilled sweet corn cakes.'),
+        makeComplimentaryItem('n3_a6', 'Escargots à la Bourguignonne', 'Appetizers', 'Garlic butter baked snails.'),
+        makeComplimentaryItem('n3_m1', 'Chili-Lime Crusted Salmon', 'Main Courses', 'Citrus and chili crusted salmon.'),
+        makeComplimentaryItem('n3_m2', 'Grilled Chicken Breast', 'Main Courses', 'Seasoned grilled chicken breast.'),
+        makeComplimentaryItem('n3_m3', 'Pulled Pork Enchilada', 'Main Courses', 'Shredded pork enchiladas with sauce.'),
+        makeComplimentaryItem('n3_m4', 'Carne Asada', 'Main Courses', 'Grilled marinated beef slices.'),
+        makeComplimentaryItem('n3_m5', 'Spaghetti Bolognese', 'Main Courses', 'Spaghetti with meat sauce.'),
+        makeComplimentaryItem('n3_m6', 'Crunchy Chili-Crusted Tofu Tacos', 'Main Courses', 'Crispy chili tofu tacos.'),
+        makeComplimentaryItem('n3_m7', 'Butter Chicken', 'Main Courses', 'Creamy spiced tomato chicken.'),
+        makeComplimentaryItem('n3_d1', 'Caramel Flan', 'Desserts', 'Baked caramel custard.'),
+        makeComplimentaryItem('n3_d2', 'Tres Leches', 'Desserts', 'Three-milk soaked sponge cake.'),
+        makeComplimentaryItem('n3_d3', 'Warm Apple Cobbler', 'Desserts', 'Warm baked apple cobbler.'),
+        makeComplimentaryItem('n3_d4', 'Coconut Layer Cake', 'Desserts', 'Coconut cream layer cake.'),
+        makeComplimentaryItem('n3_d5', 'Vegan Toffee Cheesecake', 'Desserts', 'Plant-based toffee cheesecake.'),
+        makeComplimentaryItem('n3_d6', 'Ice Cream', 'Desserts', 'Frozen dessert in selected flavors.'),
+        makeComplimentaryItem('n3_d7', 'Artisan Cheese Plate', 'Desserts', 'Assorted cheeses with crackers.')
+      ]),
+      '4. A Taste of Italy': withPremiumSelections('n4', [
+        makeComplimentaryItem('n4_a1', 'Beef Carpaccio', 'Appetizers', 'Thinly sliced chilled beef with Parmesan and lemon.'),
+        makeComplimentaryItem('n4_a2', 'Italian Minestrone', 'Appetizers', 'Vegetable and bean soup.'),
+        makeComplimentaryItem('n4_a3', 'Garden Salad', 'Appetizers', 'Mixed greens and vegetables.'),
+        makeComplimentaryItem('n4_a4', 'Caesar Salad', 'Appetizers', 'Classic Caesar salad.'),
+        makeComplimentaryItem('n4_a5', 'Crispy Parmesan Arancini', 'Appetizers', 'Fried risotto balls with Parmesan.'),
+        makeComplimentaryItem('n4_a6', 'Golden Polenta Fries', 'Appetizers', 'Crispy polenta fries.'),
+        makeComplimentaryItem('n4_m1', 'Pan-Seared Fillet of Sole', 'Main Courses', 'Delicate pan-seared sole.'),
+        makeComplimentaryItem('n4_m2', 'Chicken Parmesan', 'Main Courses', 'Breaded chicken with marinara and melted cheese.'),
+        makeComplimentaryItem('n4_m3', 'Lasagna al Forno', 'Main Courses', 'Baked layered Italian lasagna.'),
+        makeComplimentaryItem('n4_m4', 'New York Strip Steak', 'Main Courses', 'Grilled strip steak.'),
+        makeComplimentaryItem('n4_m5', 'Creamy Mushroom Risotto', 'Main Courses', 'Mushroom risotto.'),
+        makeComplimentaryItem('n4_m6', 'Meatless Spaghetti Bolognese', 'Main Courses', 'Plant-based Bolognese pasta.'),
+        makeComplimentaryItem('n4_m7', 'Grilled Chicken Breast', 'Main Courses', 'Grilled chicken breast.'),
+        makeComplimentaryItem('n4_m8', 'Spiced Lamb Kofta', 'Main Courses', 'Grilled spiced lamb kofta.'),
+        makeComplimentaryItem('n4_d1', 'Lemon Curd Tartlet', 'Desserts', 'Citrus lemon curd tartlet.'),
+        makeComplimentaryItem('n4_d2', 'Italian Chocolate-Hazelnut Cake', 'Desserts', 'Chocolate hazelnut cake.'),
+        makeComplimentaryItem('n4_d3', 'Tiramisu', 'Desserts', 'Coffee-soaked ladyfingers and mascarpone.'),
+        makeComplimentaryItem('n4_d4', 'Coffee Pot de Crème', 'Desserts', 'Silky coffee custard.'),
+        makeComplimentaryItem('n4_d5', 'Crumbly Oat and Berry Bar', 'Desserts', 'Oat and berry bar.'),
+        makeComplimentaryItem('n4_d6', 'Ice Cream', 'Desserts', 'Frozen dessert in selected flavors.'),
+        makeComplimentaryItem('n4_d7', 'Artisan Cheese Plate', 'Desserts', 'Assorted cheeses with crackers.')
+      ]),
+      '5. A Taste of the Caribbean': withPremiumSelections('n5', [
+        makeComplimentaryItem('n5_a1', 'Tofu and Avocado Salad', 'Appetizers', 'Chilled tofu and avocado salad.'),
+        makeComplimentaryItem('n5_a2', 'Green Lentil Soup', 'Appetizers', 'Hearty green lentil soup.'),
+        makeComplimentaryItem('n5_a3', 'Baked French Onion Soup', 'Appetizers', 'French onion soup with melted cheese.'),
+        makeComplimentaryItem('n5_a4', 'Caesar Salad', 'Appetizers', 'Classic Caesar salad.'),
+        makeComplimentaryItem('n5_a5', 'Asian-Style Pork Bao Tacos', 'Appetizers', 'Soft bao tacos with pork.'),
+        makeComplimentaryItem('n5_a6', 'Crispy Coconut Jumbo Shrimp', 'Appetizers', 'Coconut-crusted jumbo shrimp.'),
+        makeComplimentaryItem('n5_m1', 'Garlic-Herb Buttered Tiger Shrimp', 'Main Courses', 'Garlic herb butter tiger shrimp.'),
+        makeComplimentaryItem('n5_m2', 'Caribbean-Style Chicken', 'Main Courses', 'Island-spiced chicken.'),
+        makeComplimentaryItem('n5_m3', 'Jerk Seasoned Pork Chop', 'Main Courses', 'Jamaican jerk pork chop.'),
+        makeComplimentaryItem('n5_m4', 'New York Strip Steak', 'Main Courses', 'Grilled strip steak.'),
+        makeComplimentaryItem('n5_m5', 'Pesto Tagliatelle', 'Main Courses', 'Basil pesto tagliatelle.'),
+        makeComplimentaryItem('n5_m6', 'Stuffed Grilled Eggplant', 'Main Courses', 'Stuffed grilled eggplant.'),
+        makeComplimentaryItem('n5_m7', 'Rustic Chicken Korma', 'Main Courses', 'Mildly spiced cream chicken korma.'),
+        makeComplimentaryItem('n5_d1', 'Pineapple Sunshine Cake', 'Desserts', 'Tropical pineapple cake.'),
+        makeComplimentaryItem('n5_d2', 'Carrot Cake', 'Desserts', 'Spiced carrot cake with frosting.'),
+        makeComplimentaryItem('n5_d3', 'Royal Chocolate Cake', 'Desserts', 'Rich chocolate cake.'),
+        makeComplimentaryItem('n5_d4', 'Warm Blueberry Cobbler', 'Desserts', 'Warm blueberry cobbler.'),
+        makeComplimentaryItem('n5_d5', 'Chocolate Brownie', 'Desserts', 'Dense chocolate brownie.'),
+        makeComplimentaryItem('n5_d6', 'Ice Cream', 'Desserts', 'Frozen dessert in selected flavors.'),
+        makeComplimentaryItem('n5_d7', 'Artisan Cheese Plate', 'Desserts', 'Assorted cheeses with crackers.')
+      ]),
+      '6. A Taste of Asia': withPremiumSelections('n6', [
+        makeComplimentaryItem('n6_a1', 'Salmon Gravlax', 'Appetizers', 'Chilled dill-cured salmon slices.'),
+        makeComplimentaryItem('n6_a2', 'Chilled Shrimp Cocktail', 'Appetizers', 'Chilled shrimp with cocktail sauce.'),
+        makeComplimentaryItem('n6_a3', 'Tom Yum Soup', 'Appetizers', 'Hot and sour Thai soup.'),
+        makeComplimentaryItem('n6_a4', 'Caesar Salad', 'Appetizers', 'Classic Caesar salad.'),
+        makeComplimentaryItem('n6_a5', 'Spring Rolls', 'Appetizers', 'Crisp vegetable spring rolls.'),
+        makeComplimentaryItem('n6_a6', 'Pan-Seared Dumplings', 'Appetizers', 'Golden pan-seared dumplings.'),
+        makeComplimentaryItem('n6_m1', 'Salmon Teriyaki', 'Main Courses', 'Glazed teriyaki salmon.'),
+        makeComplimentaryItem('n6_m2', 'Kung Pao Chicken', 'Main Courses', 'Stir-fried chicken with peanuts.'),
+        makeComplimentaryItem('n6_m3', 'New York Strip Steak', 'Main Courses', 'Grilled strip steak.'),
+        makeComplimentaryItem('n6_m4', 'Sweet and Sour Pork', 'Main Courses', 'Sweet and sour pork with pineapple.'),
+        makeComplimentaryItem('n6_m5', 'Shrimp Pad Thai', 'Main Courses', 'Stir-fried rice noodles with shrimp.'),
+        makeComplimentaryItem('n6_m6', 'Stir-Fried Vegetables', 'Main Courses', 'Wok-tossed seasonal vegetables.'),
+        makeComplimentaryItem('n6_m7', 'Grilled Chicken Breast', 'Main Courses', 'Grilled chicken breast.'),
+        makeComplimentaryItem('n6_m8', 'Chicken Biryani', 'Main Courses', 'Spiced chicken rice biryani.'),
+        makeComplimentaryItem('n6_d1', 'Matcha Passion Fruit Cake', 'Desserts', 'Green tea and passion fruit cake.'),
+        makeComplimentaryItem('n6_d2', 'Royal Chocolate Cake', 'Desserts', 'Rich chocolate cake.'),
+        makeComplimentaryItem('n6_d3', 'Banh Flan', 'Desserts', 'Vietnamese caramel custard.'),
+        makeComplimentaryItem('n6_d4', 'Mango Tapioca Pearl', 'Desserts', 'Mango and coconut tapioca.'),
+        makeComplimentaryItem('n6_d5', 'Lychee Tart', 'Desserts', 'Sweet lychee pastry tart.'),
+        makeComplimentaryItem('n6_d6', 'Ice Cream', 'Desserts', 'Frozen dessert in selected flavors.'),
+        makeComplimentaryItem('n6_d7', 'Artisan Cheese Plate', 'Desserts', 'Assorted cheeses with crackers.')
+      ]),
+      '7. The Royal Night': withPremiumSelections('n7', [
+        makeComplimentaryItem('n7_a1', 'Avocado and Melon Salad', 'Appetizers', 'Chilled avocado and melon salad.'),
+        makeComplimentaryItem('n7_a2', 'Caesar Salad', 'Appetizers', 'Classic Caesar salad.'),
+        makeComplimentaryItem('n7_a3', 'Chilled Shrimp Cocktail', 'Appetizers', 'Chilled shrimp with cocktail sauce.'),
+        makeComplimentaryItem('n7_a4', 'Escargots à la Bourguignonne', 'Appetizers', 'Garlic herb butter snails.'),
+        makeComplimentaryItem('n7_a5', 'Baked French Onion Soup', 'Appetizers', 'French onion soup with melted cheese.'),
+        makeComplimentaryItem('n7_a6', 'Vidalia Onion Tart', 'Appetizers', 'Savory Vidalia onion tart.'),
+        makeComplimentaryItem('n7_m1', 'Lemon-Butter Baked Cod', 'Main Courses', 'Baked cod with lemon butter.'),
+        makeComplimentaryItem('n7_m2', 'Cheese Tortellini', 'Main Courses', 'Cheese-filled tortellini.'),
+        makeComplimentaryItem('n7_m3', 'Chicken Marsala', 'Main Courses', 'Chicken in Marsala mushroom sauce.'),
+        makeComplimentaryItem('n7_m4', 'Stuffed Red Bell Pepper', 'Main Courses', 'Savory stuffed bell pepper.'),
+        makeComplimentaryItem('n7_m5', 'New York Strip Steak', 'Main Courses', 'Grilled strip steak.'),
+        makeComplimentaryItem('n7_m6', 'Grilled Chicken Breast', 'Main Courses', 'Grilled chicken breast.'),
+        makeComplimentaryItem('n7_m7', 'Maine Lobster Tail', 'Main Courses', 'Steamed or broiled lobster tail.'),
+        makeComplimentaryItem('n7_m8', 'Spicy Shrimp Jalfrezi', 'Main Courses', 'Spiced shrimp with peppers.'),
+        makeComplimentaryItem('n7_d1', 'Baked Alaska', 'Desserts', 'Ice cream and cake under toasted meringue.'),
+        makeComplimentaryItem('n7_d2', 'Warm Chocolate Cake', 'Desserts', 'Warm molten chocolate cake.'),
+        makeComplimentaryItem('n7_d3', 'Strawberry Shortcake', 'Desserts', 'Strawberries, cake, and whipped cream.'),
+        makeComplimentaryItem('n7_d4', 'Red Velvet Cake', 'Desserts', 'Red velvet cake with cream cheese frosting.'),
+        makeComplimentaryItem('n7_d5', 'Banana-Cocoa Custard', 'Desserts', 'Banana and chocolate custard.'),
+        makeComplimentaryItem('n7_d6', 'Ice Cream', 'Desserts', 'Frozen dessert in selected flavors.'),
+        makeComplimentaryItem('n7_d7', 'Artisan Cheese Plate', 'Desserts', 'Assorted cheeses with crackers.')
+      ]),
+      '8. Bon Voyage': withPremiumSelections('n8', [
+        makeComplimentaryItem('n8_a1', 'Mediterranean Tapas Medley', 'Appetizers', 'Olives, cheeses, and Mediterranean bites.'),
+        makeComplimentaryItem('n8_a2', 'Pan-Seared Asparagus', 'Appetizers', 'Garlic pan-seared asparagus.'),
+        makeComplimentaryItem('n8_a3', 'Chilled Shrimp Cocktail', 'Appetizers', 'Chilled shrimp with cocktail sauce.'),
+        makeComplimentaryItem('n8_a4', 'Baked French Onion Soup', 'Appetizers', 'French onion soup with cheese.'),
+        makeComplimentaryItem('n8_a5', 'Caesar Salad', 'Appetizers', 'Classic Caesar salad.'),
+        makeComplimentaryItem('n8_a6', 'Seafood Cake', 'Appetizers', 'Golden pan-seared seafood cake.'),
+        makeComplimentaryItem('n8_m1', 'Pecan Crusted Salmon', 'Main Courses', 'Pecan-crusted baked salmon.'),
+        makeComplimentaryItem('n8_m2', 'Autumn Turkey Dinner', 'Main Courses', 'Roasted turkey with seasonal sides.'),
+        makeComplimentaryItem('n8_m3', 'Braised Lamb', 'Main Courses', 'Tender braised lamb.'),
+        makeComplimentaryItem('n8_m4', 'Grilled Steak', 'Main Courses', 'Grilled steak to order.'),
+        makeComplimentaryItem('n8_m5', 'Spaghetti Bolognese', 'Main Courses', 'Spaghetti with meat sauce.'),
+        makeComplimentaryItem('n8_m6', 'Vegetable and Greek Moussaka', 'Main Courses', 'Baked eggplant and vegetable moussaka.'),
+        makeComplimentaryItem('n8_m7', 'Grilled Chicken Breast', 'Main Courses', 'Grilled chicken breast.'),
+        makeComplimentaryItem('n8_m8', 'Chicken Chettinad', 'Main Courses', 'Bold South Indian chicken curry.'),
+        makeComplimentaryItem('n8_d1', 'Warm Apple Cobbler', 'Desserts', 'Warm apple cobbler.'),
+        makeComplimentaryItem('n8_d2', 'Crema Catalana', 'Desserts', 'Citrus custard with caramelized sugar.'),
+        makeComplimentaryItem('n8_d3', 'Dark Chocolate Brownie', 'Desserts', 'Rich chocolate brownie.'),
+        makeComplimentaryItem('n8_d4', 'Layered Peach Trifle', 'Desserts', 'Peach, cake, and cream trifle.'),
+        makeComplimentaryItem('n8_d5', 'Black Forest Tart', 'Desserts', 'Chocolate, cherry, and cream tart.'),
+        makeComplimentaryItem('n8_d6', 'Ice Cream', 'Desserts', 'Frozen dessert in selected flavors.'),
+        makeComplimentaryItem('n8_d7', 'Artisan Cheese Plate', 'Desserts', 'Assorted cheeses with crackers.')
+      ])
+    };
+
+    function loadDefaultGratuity() {
+      try {
+        const v = parseFloat(localStorage.getItem(STORAGE_DEFAULT_GRAT_KEY) || '18');
+        return Number.isFinite(v) && v >= 0 && v <= 50 ? v : 18;
+      } catch {
+        return 18;
+      }
+    }
+
+    function createDefaultState() {
+      const defGrat = loadDefaultGratuity();
+      return {
+        activeTableId: 't1',
+        activeCategory: 'All',
+        tables: [
+          {
+            id: 't1',
+            name: 'Table 1',
+            occasion: '',
+            notes: '',
+            discountPercent: 0,
+            gratuityPercent: defGrat,
+            activeSeatId: 's1',
+            seats: [
+              { id: 's1', label: 'Seat 1', guestName: 'Guest 1', orders: [] },
+              { id: 's2', label: 'Seat 2', guestName: 'Guest 2', orders: [] }
+            ]
+          }
+        ]
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatMoney(num) {
+      return '$' + (Number(num) || 0).toFixed(2);
+    }
+
+    let appState = loadAppState();
+    let menuNights = loadMenuNights();
+    let activeNight = loadActiveNight();
+    let menuItems = menuNights[activeNight] || [];
+    let orderHistory = loadHistory();
+    let editingMenuId = null;
+    let draftMenuPhoto = '';
+    let isMaximizedFallback = false;
+    function loadAppState() {
+      const defGrat = loadDefaultGratuity();
+      try {
+        const raw = localStorage.getItem(STORAGE_STATE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.tables) || !parsed.tables.length) return createDefaultState();
+        parsed.tables.forEach((t, idx) => {
+          t.name = t.name || `Table ${idx + 1}`;
+          t.occasion = t.occasion || '';
+          t.notes = t.notes || '';
+          t.discountPercent = Number(t.discountPercent) || 0;
+          t.gratuityPercent = Number.isFinite(Number(t.gratuityPercent)) ? Number(t.gratuityPercent) : defGrat;
+          if (!Array.isArray(t.seats) || !t.seats.length) {
+            t.seats = [{ id: 's1', label: 'Seat 1', guestName: 'Guest 1', orders: [] }];
+          }
+          t.seats.forEach((s, sIdx) => {
+            s.label = s.label || `Seat ${sIdx + 1}`;
+            s.guestName = s.guestName || `Guest ${sIdx + 1}`;
+            s.orders = Array.isArray(s.orders) ? s.orders : [];
+          });
+          if (!t.seats.some(s => s.id === t.activeSeatId)) t.activeSeatId = t.seats[0].id;
+        });
+        if (!parsed.tables.some(t => t.id === parsed.activeTableId)) parsed.activeTableId = parsed.tables[0].id;
+        parsed.activeCategory = parsed.activeCategory || 'All';
+        return parsed;
+      } catch {
+        return createDefaultState();
+      }
+    }
+
+    function saveAppState() {
+      try { localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(appState)); } catch {}
+    }
+
+    function loadMenuNights() {
+      try {
+        const raw = localStorage.getItem(STORAGE_MENU_NIGHTS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && Object.keys(parsed).length >= 8 && parsed['1. Welcome Aboard']) return parsed;
+        }
+      } catch {}
+      return JSON.parse(JSON.stringify(DEFAULT_MENU_NIGHTS));
+    }
+
+    function loadActiveNight() {
+      try {
+        const saved = localStorage.getItem(STORAGE_ACTIVE_NIGHT_KEY);
+        if (saved && menuNights[saved]) return saved;
+      } catch {}
+      return Object.keys(menuNights)[0] || '1. Welcome Aboard';
+    }
+
+    function saveMenu() {
+      menuNights[activeNight] = menuItems;
+      try {
+        localStorage.setItem(STORAGE_MENU_NIGHTS_KEY, JSON.stringify(menuNights));
+        localStorage.setItem(STORAGE_ACTIVE_NIGHT_KEY, activeNight);
+        localStorage.setItem(STORAGE_MENU_KEY, JSON.stringify(menuItems));
+      } catch {}
+    }
+
+    function switchMenuNight(nightName) {
+      if (!nightName || !menuNights[nightName]) return;
+      activeNight = nightName;
+      menuItems = menuNights[activeNight];
+      appState.activeCategory = 'All';
+      saveMenu();
+      saveAppState();
+      renderMenu();
+      showToast(`Switched menu to ${activeNight}`);
+    }
+
+    function addMenuNight() {
+      const input = document.getElementById('newNightName');
+      const name = (input?.value || '').trim();
+      if (!name) return showToast('Enter a theme night name.');
+      if (!menuNights[name]) menuNights[name] = [];
+      if (input) input.value = '';
+      switchMenuNight(name);
+      renderMenuModalContent();
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_HISTORY_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistory() {
+      try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(orderHistory)); } catch {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function getActiveTable() {
+      return appState.tables.find(t => t.id === appState.activeTableId) || appState.tables[0];
+    }
+
+    function getActiveSeat(table = getActiveTable()) {
+      return table.seats.find(s => s.id === table.activeSeatId) || table.seats[0];
+    }
+
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function addTable() {
+      const id = 't' + Date.now();
+      const num = appState.tables.length + 1;
+      const defGrat = loadDefaultGratuity();
+      appState.tables.push({
+        id,
+        name: `Table ${num}`,
+        occasion: '',
+        notes: '',
+        discountPercent: 0,
+        gratuityPercent: defGrat,
+        activeSeatId: 's1',
+        seats: [
+          { id: 's1', label: 'Seat 1', guestName: 'Guest 1', orders: [] },
+          { id: 's2', label: 'Seat 2', guestName: 'Guest 2', orders: [] }
+        ]
+      });
+      appState.activeTableId = id;
+      saveAppState();
+      renderAll();
+      showToast(`Added Table ${num}`);
+    }
+
+    function removeActiveTable() {
+      if (appState.tables.length <= 1) return showToast('At least one table must remain.');
+      const idx = appState.tables.findIndex(t => t.id === appState.activeTableId);
+      const removed = appState.tables[idx];
+      appState.tables.splice(idx, 1);
+      appState.activeTableId = appState.tables[Math.max(0, idx - 1)].id;
+      saveAppState();
+      renderAll();
+      showToast(`Removed ${removed.name}`);
+    }
+
+    function renameActiveTable() {
+      const table = getActiveTable();
+      openModal('Rename Table', `
+        <div class="space-y-3">
+          <input id="renameTableInput" type="text" value="${escapeHtml(table.name)}" onkeydown="if(event.key==='Enter')confirmRenameTable()" class="w-full px-3 py-2 rounded-xl bg-parchment border border-brass/35 text-ink focus:outline-none focus:border-brass" />
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-3 py-2 rounded-xl bg-card border border-white/15 text-xs">Cancel</button>
+            <button type="button" onclick="confirmRenameTable()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy font-bold text-xs cursor-pointer">Save</button>
+          </div>
+        </div>
+      `);
+      setTimeout(() => document.getElementById('renameTableInput')?.focus(), 50);
+    }
+
+    function confirmRenameTable() {
+      const val = (document.getElementById('renameTableInput')?.value || '').trim();
+      if (!val) return;
+      const table = getActiveTable();
+      table.name = val;
+      saveAppState();
+      closeModal();
+      renderAll();
+      showToast(`Renamed to ${val}`);
+    }
+
+    function updateActiveTableName(val) {
+      const table = getActiveTable();
+      table.name = val;
+      saveAppState();
+      const displayName = (table.name || '').trim() || 'Untitled Table';
+      const titleEl = document.getElementById('activeTableTitle');
+      const labelEl = document.getElementById('tableNotesLabel');
+      if (titleEl) titleEl.textContent = displayName;
+      if (labelEl) labelEl.textContent = displayName;
+      renderTableTabsOnly();
+      renderSummary();
+    }
+
+    function selectTable(id) {
+      appState.activeTableId = id;
+      saveAppState();
+      renderAll();
+    }
+
+    function addSeat() {
+      const table = getActiveTable();
+      const num = table.seats.length + 1;
+      const id = 's' + Date.now();
+      table.seats.push({ id, label: `Seat ${num}`, guestName: `Guest ${num}`, orders: [] });
+      table.activeSeatId = id;
+      saveAppState();
+      renderAll();
+    }
+
+    function removeSeat(seatId) {
+      const table = getActiveTable();
+      if (table.seats.length <= 1) return showToast('At least one seat must remain.');
+      const targetId = seatId || table.activeSeatId;
+      const idx = table.seats.findIndex(s => s.id === targetId);
+      if (idx === -1) return;
+      const removed = table.seats[idx];
+      table.seats.splice(idx, 1);
+      if (table.activeSeatId === targetId) table.activeSeatId = table.seats[Math.max(0, idx - 1)].id;
+      saveAppState();
+      renderAll();
+      showToast(`Removed ${removed.label}`);
+    }
+
+    function selectSeat(seatId) {
+      const table = getActiveTable();
+      table.activeSeatId = seatId;
+      saveAppState();
+      renderSeats();
+      renderSummary();
+    }
+
+    function updateGuestName(seatId, guestName) {
+      const seat = getActiveTable().seats.find(s => s.id === seatId);
+      if (!seat) return;
+      seat.guestName = guestName;
+      saveAppState();
+      renderSummary();
+    }
+
+    function updateSeatLabel(seatId, label) {
+      const table = getActiveTable();
+      const seat = table.seats.find(s => s.id === seatId);
+      if (!seat) return;
+      seat.label = label;
+      saveAppState();
+      const sub = document.getElementById('activeSeatSubtitle');
+      if (sub && table.activeSeatId === seatId) {
+        sub.textContent = `Active Seat: ${(seat.label || '').trim() || 'Seat'} (${seat.guestName || 'Guest'})`;
+      }
+      renderSummary();
+    }
+
+    function updateTableOccasion(occasion) {
+      const table = getActiveTable();
+      const customInput = document.getElementById('tableOccasionCustomInput');
+      if (occasion === '__custom__') {
+        if (customInput) {
+          customInput.classList.remove('hidden');
+          customInput.value = table.occasion && !['Birthday', 'Anniversary', 'Honeymoon', 'Celebration'].includes(table.occasion) ? table.occasion : '';
+          customInput.focus();
+          table.occasion = customInput.value.trim();
+        }
+      } else {
+        if (customInput) {
+          customInput.classList.add('hidden');
+          customInput.value = '';
+        }
+        table.occasion = occasion || '';
+      }
+      saveAppState();
+      renderTableTabsOnly();
+      renderSummary();
+    }
+
+    function updateCustomTableOccasion(val) {
+      getActiveTable().occasion = (val || '').trim();
+      saveAppState();
+      renderTableTabsOnly();
+      renderSummary();
+    }
+
+    function updateTableNotes(notes) {
+      getActiveTable().notes = notes;
+      saveAppState();
+      renderSummary();
+    }
+
+    function updateTableDiscount(val) {
+      getActiveTable().discountPercent = Math.max(0, Math.min(100, Number(val) || 0));
+      saveAppState();
+      renderSummary();
+    }
+
+    function setTableGratuityPercent(val) {
+      getActiveTable().gratuityPercent = Math.max(0, Math.min(50, Number(val) || 0));
+      saveAppState();
+      renderSummary();
+    }
+
+    function addOrderItem(menuId, qty = 1) {
+      const item = menuItems.find(m => m.id === menuId);
+      if (!item) return;
+      const table = getActiveTable();
+      const seat = getActiveSeat(table);
+      const safeQty = Math.max(1, Math.min(50, Number(qty) || 1));
+      const createdUids = [];
+      for (let i = 0; i < safeQty; i++) {
+        const uid = 'o_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 6);
+        seat.orders.push({
+          uid,
+          menuId: item.id,
+          name: item.name,
+          price: Number(item.price) || 0,
+          note: '',
+          served: false,
+          servedAtGuest: false
+        });
+        createdUids.push(uid);
+      }
+      saveAppState();
+      renderSeats();
+      renderMenu();
+      renderSummary();
+      renderPickupCount();
+      showToast(`Added ${safeQty}x ${item.name} to ${seat.label}`);
+
+      const uidsAttr = encodeURIComponent(JSON.stringify(createdUids));
+      openModal(`Quantity & Note — ${item.name}`, `
+        <div class="space-y-4">
+          <div class="text-xs sm:text-sm text-muted">
+            Added to <strong class="text-brassSoft">${escapeHtml(table.name)} • ${escapeHtml(seat.label)} (${escapeHtml(seat.guestName)})</strong>
+          </div>
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-parchment border border-white/10">
+            <span class="text-sm font-bold text-ink">Quantity</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="adjustQuickNoteQty('${escapeHtml(item.id)}', '${uidsAttr}', -1)" class="w-9 h-9 rounded-xl bg-card border border-white/15 text-base font-extrabold cursor-pointer">-</button>
+              <input
+                id="quickNoteQtyInput"
+                type="number"
+                min="1"
+                max="50"
+                step="1"
+                value="${safeQty}"
+                onchange="setQuickNoteQty('${escapeHtml(item.id)}', '${uidsAttr}', this.value)"
+                class="w-20 px-2 py-1.5 text-center rounded-xl bg-card border border-brass/40 text-base font-extrabold text-brassSoft focus:outline-none focus:border-brass"
+              />
+              <button type="button" onclick="adjustQuickNoteQty('${escapeHtml(item.id)}', '${uidsAttr}', 1)" class="w-9 h-9 rounded-xl bg-card border border-white/15 text-base font-extrabold cursor-pointer">+</button>
+            </div>
+          </div>
+          <input
+            id="quickNoteInput"
+            type="text"
+            onkeydown="if(event.key==='Enter')saveQuickNoteBatch(document.querySelector('#modalBody [data-uids]')?.dataset.uids || '')"
+            placeholder="e.g., No onions, medium rare, sauce on side, allergy..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-brass/35 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-brass"
+          />
+          <div class="flex flex-wrap justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-card border border-white/15 text-xs sm:text-sm font-semibold cursor-pointer">Skip</button>
+            <button type="button" data-uids="${uidsAttr}" onclick="saveQuickNoteBatch(this.dataset.uids)" class="px-5 py-2 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">Save Qty & Note</button>
+          </div>
+        </div>
+      `);
+      setTimeout(() => document.getElementById('quickNoteInput')?.focus(), 50);
+    }
+
+    function adjustQuickNoteQty(menuId, encodedUids, delta) {
+      let uids = [];
+      try { uids = JSON.parse(decodeURIComponent(encodedUids)); } catch { uids = []; }
+      const seat = getActiveSeat(getActiveTable());
+      const item = menuItems.find(m => m.id === menuId);
+      if (!item) return;
+
+      if (delta > 0) {
+        const uid = 'o_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        seat.orders.push({ uid, menuId: item.id, name: item.name, price: Number(item.price) || 0, note: '', served: false, servedAtGuest: false });
+        uids.push(uid);
+      } else if (uids.length > 1) {
+        const removed = uids.pop();
+        seat.orders = seat.orders.filter(o => o.uid !== removed);
+      }
+      saveAppState();
+      renderSeats();
+      renderMenu();
+      renderSummary();
+      renderPickupCount();
+
+      const inputEl = document.getElementById('quickNoteQtyInput');
+      if (inputEl && document.activeElement !== inputEl) inputEl.value = String(uids.length);
+      const nextAttr = encodeURIComponent(JSON.stringify(uids));
+      document.querySelectorAll('#modalBody [data-uids]').forEach(btn => { btn.dataset.uids = nextAttr; });
+    }
+
+    function setQuickNoteQty(menuId, encodedUids, nextQtyRaw) {
+      let uids = [];
+      try { uids = JSON.parse(decodeURIComponent(encodedUids)); } catch { uids = []; }
+      const targetQty = Math.max(1, Math.min(50, Math.floor(Number(nextQtyRaw) || 1)));
+      const seat = getActiveSeat(getActiveTable());
+      const item = menuItems.find(m => m.id === menuId);
+      if (!item) return;
+
+      while (uids.length < targetQty) {
+        const uid = 'o_' + Date.now() + '_' + uids.length + '_' + Math.random().toString(36).slice(2, 6);
+        seat.orders.push({ uid, menuId: item.id, name: item.name, price: Number(item.price) || 0, note: '', served: false, servedAtGuest: false });
+        uids.push(uid);
+      }
+      while (uids.length > targetQty) {
+        const removed = uids.pop();
+        seat.orders = seat.orders.filter(o => o.uid !== removed);
+      }
+      saveAppState();
+      renderSeats();
+      renderMenu();
+      renderSummary();
+      renderPickupCount();
+
+      const inputEl = document.getElementById('quickNoteQtyInput');
+      if (inputEl) inputEl.value = String(uids.length);
+      const nextAttr = encodeURIComponent(JSON.stringify(uids));
+      document.querySelectorAll('#modalBody [data-uids]').forEach(btn => { btn.dataset.uids = nextAttr; });
+    }
+
+    function saveQuickNoteBatch(encodedUids) {
+      let uids = [];
+      try { uids = JSON.parse(decodeURIComponent(encodedUids)); } catch { uids = []; }
+      const note = (document.getElementById('quickNoteInput')?.value || '').trim();
+      if (note && uids.length) {
+        const table = getActiveTable();
+        for (const s of table.seats) {
+          for (const o of s.orders) {
+            if (uids.includes(o.uid)) o.note = note;
+          }
+        }
+        saveAppState();
+        renderSummary();
+        showToast(`Saved note for ${uids.length} item${uids.length === 1 ? '' : 's'}`);
+      }
+      closeModal();
+    }
+
+    function adjustItemQty(menuId, delta) {
+      const seat = getActiveSeat(getActiveTable());
+      if (delta > 0) return addOrderItem(menuId, 1);
+      const idx = seat.orders.findIndex(o => o.menuId === menuId);
+      if (idx !== -1) {
+        seat.orders.splice(idx, 1);
+        saveAppState();
+        renderSeats();
+        renderMenu();
+        renderSummary();
+        renderPickupCount();
+      }
+    }
+
+    function adjustOrderUidQty(menuId, uid, delta) {
+      const seat = getActiveSeat(getActiveTable());
+      if (delta > 0) {
+        const source = seat.orders.find(o => o.uid === uid);
+        const item = menuItems.find(m => m.id === menuId);
+        if (!item) return;
+        seat.orders.push({
+          uid: 'o_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          menuId: item.id,
+          name: item.name,
+          price: Number(item.price) || 0,
+          note: source?.note || '',
+          served: false,
+          servedAtGuest: false
+        });
+      } else {
+        seat.orders = seat.orders.filter(o => o.uid !== uid);
+      }
+      saveAppState();
+      renderSeats();
+      renderMenu();
+      renderSummary();
+      renderPickupCount();
+    }
+
+    function clearActiveTableOrders() {
+      const table = getActiveTable();
+      table.seats.forEach(s => { s.orders = []; });
+      saveAppState();
+      renderSeats();
+      renderSummary();
+      renderPickupCount();
+      showToast(`Cleared orders for ${table.name}`);
+    }
+
+    function classifyCourse(menuId, name) {
+      const menuItem =
+        menuItems.find(m => m.id === menuId) ||
+        Object.values(menuNights).flat().find(m => m.id === menuId || m.name === name);
+      const category = menuItem?.category || 'Main Courses';
+      const lowerName = String(name || '').toLowerCase();
+      const lowerDesc = String(menuItem?.description || '').toLowerCase();
+
+      if (category === 'Appetizers') {
+        const isCold =
+          lowerName.includes('chilled') ||
+          lowerName.includes('salad') ||
+          lowerName.includes('carpaccio') ||
+          lowerName.includes('gravlax') ||
+          lowerDesc.includes('chilled');
+        return isCold
+          ? { key: 'Cold Appetizers', rank: 1 }
+          : { key: 'Hot Appetizers', rank: 2 };
+      }
+      if (category === 'Main Courses') return { key: 'Main Courses', rank: 3 };
+      if (category === 'Desserts') return { key: 'Desserts', rank: 4 };
+      if (category === 'Drinks') return { key: 'Drinks', rank: 5 };
+      if (category === 'Premium') return { key: 'Premium Selections', rank: 6 };
+      return { key: category, rank: 7 };
+    }
+
+    function getCourseCounts(orders) {
+      const counts = {};
+      for (const o of orders) {
+        const c = classifyCourse(o.menuId, o.name).key;
+        counts[c] = (counts[c] || 0) + 1;
+      }
+      return counts;
+    }
+
+    function sortCourseEntriesLeftToRight(entries) {
+      const orderMap = {
+        'Cold Appetizers': 1,
+        'Hot Appetizers': 2,
+        'Main Courses': 3,
+        'Desserts': 4,
+        'Drinks': 5,
+        'Premium Selections': 6
+      };
+      return [...entries].sort((a, b) => {
+        const rankA = orderMap[a[0]] ?? 99;
+        const rankB = orderMap[b[0]] ?? 99;
+        return rankA !== rankB ? rankA - rankB : String(a[0]).localeCompare(String(b[0]));
+      });
+    }
+
+    function renderCourseCountBadgesHtml(orders) {
+      const entries = sortCourseEntriesLeftToRight(
+        Object.entries(getCourseCounts(orders)).filter(([, qty]) => qty > 0)
+      );
+      if (!entries.length) return '';
+      return entries.map(([label, qty]) =>
+        `<span class="px-2.5 py-1 rounded-lg bg-card border border-brass/35 text-xs font-extrabold text-brassSoft">${escapeHtml(label)}: <strong class="text-ink">${qty}</strong></span>`
+      ).join('');
+    }
+
+    function openOrderReviewModal() {
+      const allOrders = appState.tables.flatMap(t =>
+        t.seats.flatMap(s =>
+          s.orders.map(o => ({
+            ...o,
+            tableName: (t.name || '').trim() || 'Table',
+            seatLabel: (s.label || '').trim() || 'Seat',
+            guestName: (s.guestName || '').trim() || 'Guest',
+            tableNotes: (t.notes || '').trim()
+          }))
+        )
+      );
+
+      const itemMap = new Map();
+      for (const o of allOrders) {
+        const key = o.menuId || o.name;
+        if (!itemMap.has(key)) {
+          const course = classifyCourse(o.menuId, o.name);
+          itemMap.set(key, {
+            name: o.name,
+            courseKey: course.key,
+            courseRank: course.rank,
+            totalQty: 0,
+            bySeat: new Map(),
+            notes: new Map()
+          });
+        }
+        const entry = itemMap.get(key);
+        entry.totalQty += 1;
+        const seatKey = `${o.tableName} • ${o.seatLabel} (${o.guestName})`;
+        entry.bySeat.set(seatKey, (entry.bySeat.get(seatKey) || 0) + 1);
+        const note = (o.note || '').trim();
+        if (note) entry.notes.set(note, (entry.notes.get(note) || 0) + 1);
       }
 
-      res_dir = "android/app/src/main/res"
-      for folder, px in sizes.items():
-          out_dir = os.path.join(res_dir, folder)
-          os.makedirs(out_dir, exist_ok=True)
-          resized = square.resize((px, px), Image.Resampling.LANCZOS)
-          for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
-              resized.save(os.path.join(out_dir, fname), format="PNG")
+      const sorted = Array.from(itemMap.values()).sort((a, b) =>
+        a.courseRank !== b.courseRank ? a.courseRank - b.courseRank : a.name.localeCompare(b.name)
+      );
 
-      for anydpi in glob.glob(os.path.join(res_dir, "mipmap-anydpi-v26", "*.xml")):
-          os.remove(anydpi)
+      const groupedCourses = new Map();
+      for (const entry of sorted) {
+        if (!groupedCourses.has(entry.courseKey)) groupedCourses.set(entry.courseKey, []);
+        groupedCourses.get(entry.courseKey).push(entry);
+      }
 
-      print("Generated icons from:", src)
-      EOF
-      ls -la android/app/src/main/res/mipmap-xxxhdpi/
+      const orderedCourses = sortCourseEntriesLeftToRight(Array.from(groupedCourses.entries()));
 
-  - name: Patch Capacitor MainActivity with AndroidBridge
-    run: |
-      python3 - <<'EOF'
-      import os, re
+      const courseSectionsHtml = orderedCourses.length
+        ? orderedCourses.map(([courseName, entries]) => {
+            const courseTotal = entries.reduce((sum, e) => sum + e.totalQty, 0);
+            return `
+              <section class="p-4 rounded-2xl bg-parchment border border-brass/30 space-y-3">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <h4 class="text-base sm:text-lg font-extrabold text-brassSoft">${escapeHtml(courseName)}</h4>
+                  <span class="px-3 py-1 rounded-lg bg-card border border-brass/40 text-sm font-extrabold text-ink">Total: ${courseTotal}</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  ${entries.map(e => `
+                    <div class="p-3 rounded-xl bg-card border border-white/10 space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-base font-extrabold text-ink">${e.totalQty}× ${escapeHtml(e.name)}</span>
+                        <span class="text-xs font-bold text-brassSoft">${escapeHtml(e.courseKey)}</span>
+                      </div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${Array.from(e.bySeat.entries()).map(([sKey, q]) =>
+                          `<span class="px-2 py-0.5 rounded bg-parchment border border-white/10 text-xs text-muted">${escapeHtml(sKey)}: <strong class="text-ink">${q}</strong></span>`
+                        ).join('')}
+                      </div>
+                      ${e.notes.size ? `<div class="text-xs text-amber-200">Notes: ${Array.from(e.notes.entries()).map(([n, q]) => `${q}× ${escapeHtml(n)}`).join(' • ')}</div>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            `;
+          }).join('')
+        : '<div class="p-6 rounded-2xl bg-parchment border border-white/10 text-center text-muted">No orders across tables yet.</div>';
 
-      candidates = []
-      for root, _, files in os.walk("android/app/src/main/java"):
-          for fn in files:
-              if fn in ("MainActivity.java", "MainActivity.kt"):
-                  candidates.append(os.path.join(root, fn))
+      const reviewText = orderedCourses.map(([courseName, entries]) => {
+        const courseTotal = entries.reduce((sum, e) => sum + e.totalQty, 0);
+        const lines = entries.map(e => `  - ${e.totalQty}x ${e.name} (${Array.from(e.bySeat.entries()).map(([s, q]) => `${s}: ${q}`).join(', ')})`);
+        return `${courseName} (Total: ${courseTotal})\n${lines.join('\n')}`;
+      }).join('\n\n');
 
-      if not candidates:
-          raise SystemExit("ERROR: MainActivity not found under android/app/src/main/java")
+      openModal(`Order Review — All Tables (${allOrders.length} items)`, `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-card border border-brass/30">
+            <div class="flex flex-wrap gap-2">${renderCourseCountBadgesHtml(allOrders)}</div>
+            <button type="button" id="copyReviewBtn" onclick="copyReviewText()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">
+              Copy Review
+            </button>
+          </div>
+          <textarea id="reviewCopySource" class="hidden">${escapeHtml(reviewText)}</textarea>
+          <div class="space-y-3">${courseSectionsHtml}</div>
+        </div>
+      `);
+    }
 
-      path = candidates[0]
-      print("Patching:", path)
-      with open(path, "r", encoding="utf-8") as f:
-          code = f.read()
+    function copyReviewText() {
+      const ta = document.getElementById('reviewCopySource');
+      if (!ta) return;
+      ta.classList.remove('hidden');
+      ta.select();
+      try { document.execCommand('copy'); } catch {}
+      ta.classList.add('hidden');
+      showToast('Copied Order Review');
+    }
 
-      if path.endswith(".java") and "AndroidBridge" not in code:
-          if "import android.os.Bundle;" in code and "JavascriptInterface" not in code:
-              code = code.replace(
-                  "import android.os.Bundle;",
-                  "import android.os.Bundle;\nimport android.webkit.JavascriptInterface;",
-                  1,
-              )
-          bridge_cls = """
-          public class AndroidBridge {
-              @JavascriptInterface
-              public void minimizeApp() {
-                  runOnUiThread(() -> moveTaskToBack(true));
-              }
-              @JavascriptInterface
-              public void moveTaskToBack() {
-                  minimizeApp();
-              }
-              @JavascriptInterface
-              public void exitApp() {
-                  runOnUiThread(() -> finishAffinity());
-              }
+    function toggleOrderServedForTable(tableId, seatId, uid, served) {
+      const table = appState.tables.find(t => t.id === tableId);
+      const seat = table?.seats.find(s => s.id === seatId);
+      const order = seat?.orders.find(o => o.uid === uid);
+      if (order) {
+        order.served = Boolean(served);
+        if (!served) order.servedAtGuest = false;
+        saveAppState();
+        renderSummary();
+        renderPickupCount();
+      }
+    }
+
+    function toggleOrderServedAtGuest(seatId, uid, servedAtGuest) {
+      const table = getActiveTable();
+      const seat = table.seats.find(s => s.id === seatId);
+      const order = seat?.orders.find(o => o.uid === uid);
+      if (order) {
+        order.servedAtGuest = Boolean(servedAtGuest);
+        if (servedAtGuest) order.served = true;
+        saveAppState();
+        renderSummary();
+        renderPickupCount();
+        showToast(servedAtGuest ? `Marked ${order.name} as Served` : `Returned ${order.name} to Picked Up`);
+      }
+    }
+
+    function markAllPickedUpAsServed() {
+      const table = getActiveTable();
+      let count = 0;
+      table.seats.forEach(s => s.orders.forEach(o => {
+        if (o.served && !o.servedAtGuest) {
+          o.servedAtGuest = true;
+          count += 1;
+        }
+      }));
+      saveAppState();
+      renderSummary();
+      renderPickupCount();
+      openServeModal();
+      showToast(count ? `Marked ${count} item${count === 1 ? '' : 's'} as Served` : 'No picked-up items waiting to be served');
+    }
+
+    function openServeModal() {
+      const table = getActiveTable();
+      const allOrders = table.seats.flatMap(s => s.orders);
+      const totalTableQty = allOrders.length;
+      const pendingPickupCount = allOrders.filter(o => !o.served && !o.servedAtGuest).length;
+      const pickedUpNotServedCount = allOrders.filter(o => o.served && !o.servedAtGuest).length;
+      const servedGuestCount = allOrders.filter(o => Boolean(o.servedAtGuest)).length;
+      const allPendingPickupCount = appState.tables.reduce((tSum, t) =>
+        tSum + t.seats.reduce((sum, s) => sum + s.orders.filter(o => !o.served && !o.servedAtGuest).length, 0), 0);
+
+      const tableTabsHtml = appState.tables.map(t => {
+        const isActive = t.id === table.id;
+        const label = (t.name || '').trim() || 'Table';
+        const unservedCount = t.seats.reduce((sum, s) => sum + s.orders.filter(o => !o.servedAtGuest).length, 0);
+        return `
+          <button
+            type="button"
+            onclick="selectTable('${escapeHtml(t.id)}'); openServeModal();"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
+              isActive ? 'bg-brass text-slateNavy border-brass' : 'bg-parchment text-ink border-white/15 hover:border-brass/50'
+            }"
+          >
+            ${escapeHtml(label)} (${unservedCount})
+          </button>
+        `;
+      }).join('');
+
+      openModal(`Serve View — ${table.name}`, `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-muted mr-1">Tables:</span>
+              ${tableTabsHtml}
+            </div>
+            <button
+              type="button"
+              onclick="openKitchenPickupModal()"
+              class="px-4 py-2 rounded-xl bg-parchment border border-brass text-brassSoft font-extrabold text-xs sm:text-sm hover:bg-brass hover:text-slateNavy transition cursor-pointer shrink-0"
+            >
+              Kitchen Pickup (${allPendingPickupCount}) →
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-card border border-brass/30 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-parchment border border-brass/40 font-bold text-brassSoft">Total Qty: ${totalTableQty}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 font-bold text-amber-200">Not Picked Up: ${pendingPickupCount}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-sky-400/15 border border-sky-400/40 font-bold text-sky-200">Picked Up: ${pickedUpNotServedCount}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-400/15 border border-emerald-400/40 font-bold text-emerald-300">Served: ${servedGuestCount}</span>
+            </div>
+            <button type="button" onclick="markAllPickedUpAsServed()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy font-extrabold text-xs sm:text-sm cursor-pointer">
+              Mark Picked Up as Served
+            </button>
+          </div>
+
+          ${allOrders.length ? `<div class="flex flex-wrap gap-1.5 p-2.5 rounded-xl bg-parchment/90 border border-brass/25">${renderCourseCountBadgesHtml(allOrders)}</div>` : ''}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${table.seats.map(s => {
+              const seatUnserved = s.orders.filter(o => !o.servedAtGuest).length;
+              return `
+                <div class="p-3.5 rounded-2xl bg-parchment border border-white/10 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="font-extrabold text-brassSoft text-sm sm:text-base">${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</div>
+                    <span class="text-xs font-bold ${seatUnserved > 0 ? 'text-amber-200' : 'text-emerald-300'}">${seatUnserved > 0 ? `${seatUnserved} to serve` : 'All served'}</span>
+                  </div>
+                  ${s.orders.length ? s.orders.map(o => {
+                    const isServed = Boolean(o.servedAtGuest);
+                    const isPicked = Boolean(o.served);
+                    const badgeClass = isServed ? 'bg-emerald-400/15 text-emerald-300' : (isPicked ? 'bg-sky-400/15 text-sky-200' : 'bg-amber-400/15 text-amber-200');
+                    const badgeText = isServed ? 'Served' : (isPicked ? 'Picked Up' : 'Not Picked Up');
+                    return `
+                      <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-card/80 border ${isServed ? 'border-emerald-400/30' : (isPicked ? 'border-sky-400/35' : 'border-amber-400/35')} text-xs sm:text-sm">
+                        <div class="min-w-0 flex-1">
+                          <span class="${isServed ? 'line-through text-muted' : 'text-ink font-semibold'}">${escapeHtml(o.name)}</span>
+                          ${o.note ? `<div class="text-xs text-brassSoft">${escapeHtml(o.note)}</div>` : ''}
+                          <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold ${badgeClass}">${badgeText}</span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                          ${!isServed ? `
+                            <button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',true); openServeModal();" class="px-3 py-1.5 rounded-xl bg-emerald-400 text-slateNavy font-extrabold text-xs hover:bg-emerald-300 cursor-pointer">
+                              Mark Served
+                            </button>
+                          ` : `
+                            <button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',false); openServeModal();" class="px-3 py-1.5 rounded-xl bg-parchment border border-amber-400/40 text-amber-200 font-bold text-xs cursor-pointer">
+                              Un-Serve
+                            </button>
+                          `}
+                        </div>
+                      </div>
+                    `;
+                  }).join('') : '<div class="text-xs text-muted">No orders yet</div>'}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    function openKitchenPickupModal() {
+      const allOrders = appState.tables.flatMap(t =>
+        t.seats.flatMap(s =>
+          s.orders.map(o => ({
+            ...o,
+            tableId: t.id,
+            tableName: (t.name || '').trim() || 'Table',
+            seatId: s.id,
+            seatLabel: s.label,
+            guestName: s.guestName
+          }))
+        )
+      );
+      const pendingOrders = allOrders.filter(o => !o.served);
+      const pickedUpOrders = allOrders.filter(o => o.served);
+
+      const itemMap = new Map();
+      for (const o of pendingOrders) {
+        const key = o.menuId || o.name;
+        if (!itemMap.has(key)) {
+          const course = classifyCourse(o.menuId, o.name);
+          itemMap.set(key, { name: o.name, courseKey: course.key, courseRank: course.rank, totalQty: 0, seats: [] });
+        }
+        const entry = itemMap.get(key);
+        entry.totalQty += 1;
+        entry.seats.push(o);
+      }
+
+      const sortedEntries = Array.from(itemMap.values()).sort((a, b) =>
+        a.courseRank !== b.courseRank ? a.courseRank - b.courseRank : a.name.localeCompare(b.name)
+      );
+
+      const groupedCourses = new Map();
+      for (const entry of sortedEntries) {
+        if (!groupedCourses.has(entry.courseKey)) groupedCourses.set(entry.courseKey, []);
+        groupedCourses.get(entry.courseKey).push(entry);
+      }
+      const orderedPickupCourses = sortCourseEntriesLeftToRight(Array.from(groupedCourses.entries()));
+
+      const itemsHtml = orderedPickupCourses.length
+        ? orderedPickupCourses.map(([courseName, entries]) => {
+            const courseTotal = entries.reduce((sum, e) => sum + e.totalQty, 0);
+            return `
+              <section class="lg:col-span-2 p-4 rounded-2xl bg-parchment border border-brass/30 space-y-3">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <h4 class="text-base sm:text-lg font-extrabold text-brassSoft">${escapeHtml(courseName)}</h4>
+                  <span class="px-3 py-1 rounded-lg bg-card border border-brass/40 text-xs sm:text-sm font-extrabold text-ink">${courseTotal} pending</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  ${entries.map(entry => `
+                    <div class="p-3.5 rounded-xl bg-card border border-white/10 space-y-2.5">
+                      <div class="font-extrabold text-base text-ink">${entry.totalQty}× ${escapeHtml(entry.name)}</div>
+                      <div class="space-y-1.5">
+                        ${entry.seats.map(o => `
+                          <label class="flex items-center justify-between gap-2 p-2 rounded-lg bg-parchment border border-white/10 cursor-pointer text-xs sm:text-sm">
+                            <span class="text-muted">
+                              <strong class="text-brassSoft">${escapeHtml(o.tableName)} • ${escapeHtml(o.seatLabel)} (${escapeHtml(o.guestName)})</strong>
+                              ${o.note ? `<span class="block text-xs text-amber-200">${escapeHtml(o.note)}</span>` : ''}
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 shrink-0 font-bold text-emerald-300">
+                              <input
+                                type="checkbox"
+                                onchange="toggleOrderServedForTable('${escapeHtml(o.tableId)}','${escapeHtml(o.seatId)}','${escapeHtml(o.uid)}',this.checked); openKitchenPickupModal();"
+                                class="w-4 h-4 accent-emerald-400 cursor-pointer"
+                              />
+                              Mark Picked Up
+                            </span>
+                          </label>
+                        `).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            `;
+          }).join('')
+        : '<div class="lg:col-span-2 p-6 rounded-2xl bg-parchment border border-white/10 text-center text-muted">No pending kitchen pickups.</div>';
+
+      const pickedUpHtml = pickedUpOrders.length
+        ? pickedUpOrders.map(o => `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-parchment border border-emerald-400/25 text-xs sm:text-sm">
+              <div>
+                <span class="font-bold text-emerald-300">${escapeHtml(o.name)}</span>
+                <span class="text-muted"> — ${escapeHtml(o.tableName)} • ${escapeHtml(o.seatLabel)} (${escapeHtml(o.guestName)})</span>
+              </div>
+              <button
+                type="button"
+                onclick="toggleOrderServedForTable('${escapeHtml(o.tableId)}','${escapeHtml(o.seatId)}','${escapeHtml(o.uid)}',false); openKitchenPickupModal();"
+                class="px-2.5 py-1 rounded-lg bg-card border border-amber-400/35 text-xs font-bold text-amber-200 cursor-pointer"
+              >
+                Undo Pickup
+              </button>
+            </div>
+          `).join('')
+        : '<div class="text-xs text-muted">No items picked up yet.</div>';
+
+      openModal(`Kitchen Pickup (${pendingOrders.length} pending)`, `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-card border border-brass/30">
+            <div class="flex flex-wrap gap-2">${renderCourseCountBadgesHtml(pendingOrders)}</div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="markAllPendingPickedUp()" class="px-4 py-2 rounded-xl bg-emerald-400 text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">
+                Mark All Picked Up
+              </button>
+              <button type="button" onclick="openServeModal()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">
+                Serve View →
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${itemsHtml}</div>
+          <div class="p-4 rounded-2xl bg-card border border-white/10 space-y-2">
+            <h4 class="text-sm font-extrabold text-emerald-300 uppercase tracking-wider">Picked Up (${pickedUpOrders.length})</h4>
+            <div class="space-y-1.5">${pickedUpHtml}</div>
+          </div>
+        </div>
+      `);
+    }
+
+    function markAllPendingPickedUp() {
+      let count = 0;
+      appState.tables.forEach(t => t.seats.forEach(s => s.orders.forEach(o => {
+        if (!o.served) {
+          o.served = true;
+          count += 1;
+        }
+      })));
+      saveAppState();
+      renderSummary();
+      renderPickupCount();
+      openKitchenPickupModal();
+      showToast(count ? `Marked ${count} item${count === 1 ? '' : 's'} as Picked Up` : 'No pending items');
+    }
+
+    function computeTableTotals(table) {
+      const subtotal = table.seats.reduce(
+        (sum, s) => sum + s.orders.reduce((a, o) => a + (Number(o.price) || 0), 0),
+        0
+      );
+      const discPct = Math.max(0, Math.min(100, Number(table.discountPercent) || 0));
+      const discountAmount = subtotal * (discPct / 100);
+      const discountedTotal = Math.max(0, subtotal - discountAmount);
+      const gratPct = Number.isFinite(Number(table.gratuityPercent)) ? Number(table.gratuityPercent) : loadDefaultGratuity();
+      const gratuityAmount = discountedTotal * (gratPct / 100);
+      return { subtotal, discPct, discountAmount, discountedTotal, gratPct, gratuityAmount };
+    }
+
+    function renderHistoryCount() {
+      const el = document.getElementById('historyCount');
+      if (el) el.textContent = String(orderHistory.length);
+    }
+
+    function renderPickupCount() {
+      const allOrders = appState.tables.flatMap(t => t.seats.flatMap(s => s.orders));
+      const pendingCount = allOrders.filter(o => !o.served && !o.servedAtGuest).length;
+      const servedGuestCount = allOrders.filter(o => Boolean(o.servedAtGuest)).length;
+      const pickupEl = document.getElementById('pickupCount');
+      const servedEl = document.getElementById('servedCount');
+      const reviewEl = document.getElementById('reviewCount');
+      if (pickupEl) pickupEl.textContent = String(pendingCount);
+      if (servedEl) servedEl.textContent = String(servedGuestCount);
+      if (reviewEl) reviewEl.textContent = String(allOrders.length);
+    }
+
+    function submitOrder() {
+      const table = getActiveTable();
+      const totals = computeTableTotals(table);
+      const seatsSnapshot = table.seats.map(s => ({
+        label: s.label,
+        guestName: s.guestName,
+        orders: s.orders.map(o => ({ name: o.name, price: Number(o.price) || 0, note: o.note || '' }))
+      }));
+      const itemCount = seatsSnapshot.reduce((sum, s) => sum + s.orders.length, 0);
+      if (!itemCount) return showToast('No items on this table to send.');
+
+      orderHistory.unshift({
+        id: 'h_' + Date.now(),
+        timestamp: new Date().toLocaleString(),
+        night: activeNight,
+        tableName: table.name,
+        occasion: table.occasion || '',
+        notes: table.notes || '',
+        itemCount,
+        subtotal: totals.subtotal,
+        discountPercent: totals.discPct,
+        total: totals.discountedTotal,
+        gratuityPercent: totals.gratPct,
+        gratuityAmount: totals.gratuityAmount,
+        seats: seatsSnapshot
+      });
+      saveHistory();
+      renderHistoryCount();
+      showToast(`Sent ${itemCount} items for ${table.name}`);
+    }
+
+    function openPosModal() {
+      const table = getActiveTable();
+      const totals = computeTableTotals(table);
+      const rows = table.seats.map(s => {
+        const sub = s.orders.reduce((a, o) => a + (Number(o.price) || 0), 0);
+        return `
+          <div class="p-3 rounded-xl bg-parchment border border-white/10 space-y-1.5">
+            <div class="flex justify-between font-bold text-brassSoft">
+              <span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span>
+              <span>${formatMoney(sub)}</span>
+            </div>
+            ${s.orders.length ? s.orders.map(o => `
+              <div class="flex justify-between text-xs text-ink">
+                <span>${escapeHtml(o.name)}${o.note ? ` <em class="text-amber-200">(${escapeHtml(o.note)})</em>` : ''}</span>
+                <span>${formatMoney(o.price)}</span>
+              </div>
+            `).join('') : '<div class="text-xs text-muted">No items</div>'}
+          </div>
+        `;
+      }).join('');
+
+      openModal(`POS Summary — ${table.name}`, `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${rows}</div>
+          <div class="p-4 rounded-2xl bg-card border border-brass/30 space-y-1.5 text-sm">
+            <div class="flex justify-between text-muted"><span>Subtotal</span><span>${formatMoney(totals.subtotal)}</span></div>
+            <div class="flex justify-between text-muted"><span>Discount (${totals.discPct}%)</span><span>-${formatMoney(totals.discountAmount)}</span></div>
+            <div class="flex justify-between text-base font-extrabold text-brassSoft"><span>Table Total</span><span>${formatMoney(totals.discountedTotal)}</span></div>
+            <div class="flex justify-between text-xs text-muted"><span>Est. Gratuity (${totals.gratPct}%)</span><span>${formatMoney(totals.gratuityAmount)}</span></div>
+          </div>
+        </div>
+      `);
+    }
+
+    function openHistoryModal() {
+      const listHtml = orderHistory.length
+        ? orderHistory.map((h, idx) => `
+            <div class="p-3.5 rounded-2xl bg-parchment border border-white/10 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="toggleHistoryDetails(${idx})"
+                  class="flex-1 min-w-0 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer"
+                >
+                  <div>
+                    <div class="font-extrabold text-brassSoft">${escapeHtml(h.tableName)} • ${h.itemCount} items • ${formatMoney(h.total)}</div>
+                    <div class="text-xs text-muted">${escapeHtml(h.timestamp)} • ${escapeHtml(h.night || '')}</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-card border border-white/15 text-xs font-bold text-ink">Details</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); deleteHistoryEntry(${idx});"
+                  class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-400/35 text-xs font-bold text-rose-200 hover:bg-rose-500/30 cursor-pointer shrink-0"
+                >
+                  Delete
+                </button>
+              </div>
+              <div id="historyDetails_${idx}" class="hidden pt-2 border-t border-white/10 space-y-2 text-xs">
+                ${h.occasion ? `<div class="text-brassSoft">Occasion: ${escapeHtml(h.occasion)}</div>` : ''}
+                ${h.notes ? `<div class="text-amber-200">Notes: ${escapeHtml(h.notes)}</div>` : ''}
+                <div class="text-muted">Subtotal: ${formatMoney(h.subtotal)} • Discount: ${h.discountPercent || 0}% • Gratuity (${h.gratuityPercent || 18}%): ${formatMoney(h.gratuityAmount || 0)}</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  ${(h.seats || []).map(s => `
+                    <div class="p-2.5 rounded-xl bg-card border border-white/10">
+                      <div class="font-bold text-ink mb-1">${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</div>
+                      ${(s.orders || []).map(o => `<div class="text-muted">• ${escapeHtml(o.name)}${o.note ? ` <span class="text-amber-200">(${escapeHtml(o.note)})</span>` : ''}</div>`).join('') || '<div class="text-muted">No items</div>'}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `).join('')
+        : '<div class="p-6 rounded-2xl bg-parchment border border-white/10 text-center text-muted">No sent orders yet.</div>';
+
+      openModal(`Sent Order History (${orderHistory.length})`, `
+        <div class="space-y-3">
+          <div class="flex justify-end">
+            <button type="button" onclick="clearAllHistory()" class="px-4 py-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-xs sm:text-sm font-extrabold text-rose-200 hover:bg-rose-500/30 cursor-pointer">
+              Clear All
+            </button>
+          </div>
+          <div class="space-y-2.5">${listHtml}</div>
+        </div>
+      `);
+    }
+
+    function toggleHistoryDetails(idx) {
+      document.getElementById(`historyDetails_${idx}`)?.classList.toggle('hidden');
+    }
+
+    function deleteHistoryEntry(idx) {
+      if (idx < 0 || idx >= orderHistory.length) return;
+      const removed = orderHistory[idx];
+      orderHistory.splice(idx, 1);
+      saveHistory();
+      renderHistoryCount();
+      openHistoryModal();
+      showToast(`Deleted ${removed?.tableName || 'history entry'}`);
+    }
+
+    function clearAllHistory() {
+      orderHistory = [];
+      saveHistory();
+      renderHistoryCount();
+      openHistoryModal();
+      showToast('Cleared all order history');
+    }
+
+    function openPolicyModal() {
+      const defGrat = loadDefaultGratuity();
+      openModal('Dining Policy & Default Gratuity', `
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-parchment border border-white/10 space-y-2">
+            <label for="defaultGratuityInput" class="block text-sm font-bold text-brassSoft">Default Gratuity Reference (%)</label>
+            <input id="defaultGratuityInput" type="number" min="0" max="50" step="1" value="${defGrat}" class="w-32 px-3 py-2 rounded-xl bg-card border border-brass/35 text-ink font-bold" />
+            <p class="text-xs text-muted">Standard cruise dining reference is 18%.</p>
+          </div>
+          <div class="flex flex-wrap justify-end gap-2">
+            <button type="button" onclick="savePolicySettings(false)" class="px-4 py-2 rounded-xl bg-card border border-white/15 text-xs sm:text-sm font-bold cursor-pointer">Save Default Only</button>
+            <button type="button" onclick="savePolicySettings(true)" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">Save & Apply to All Tables</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function exitAppWindow() {
+      saveAppState();
+      saveMenu();
+      saveHistory();
+      closeModal();
+      document.getElementById('appWorkspace')?.classList.add('hidden');
+      document.getElementById('minimizedBar')?.classList.add('hidden');
+      document.getElementById('closedScreen')?.classList.remove('hidden');
+      try { window.close(); } catch {}
+    }
+
+    function reopenAppWindow() {
+      document.getElementById('closedScreen')?.classList.add('hidden');
+      document.getElementById('minimizedBar')?.classList.add('hidden');
+      document.getElementById('appWorkspace')?.classList.remove('hidden');
+      renderAll();
+    }
+
+    function savePolicySettings(applyToAll) {
+      const input = document.getElementById('defaultGratuityInput');
+      const val = Math.max(0, Math.min(50, Number(input?.value) || 0));
+      try { localStorage.setItem(STORAGE_DEFAULT_GRAT_KEY, String(val)); } catch {}
+      if (applyToAll) {
+        appState.tables.forEach(t => { t.gratuityPercent = val; });
+        saveAppState();
+      }
+      closeModal();
+      renderSummary();
+      showToast(applyToAll ? `Saved ${val}% default gratuity for all tables` : `Saved ${val}% default gratuity`);
+    }
+
+    function applyMaximizeState(maximized) {
+      isMaximizedFallback = Boolean(maximized);
+      const container = document.querySelector('body > div.max-w-7xl');
+      const btn = document.getElementById('maximizeBtn');
+      if (container) {
+        container.classList.toggle('max-w-7xl', !isMaximizedFallback);
+        container.classList.toggle('max-w-none', isMaximizedFallback);
+      }
+      if (btn) btn.textContent = isMaximizedFallback ? '🗗' : '⛶';
+    }
+
+    function toggleMaximizeWindow() {
+      const nextMaximized = !isMaximizedFallback;
+      applyMaximizeState(nextMaximized);
+      try {
+        if (nextMaximized && !document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else if (!nextMaximized && document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch {}
+      showToast(nextMaximized ? 'Maximized workspace' : 'Restored workspace size');
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && isMaximizedFallback) {
+        applyMaximizeState(false);
+      }
+    });
+
+    function minimizeAppWindow() {
+      saveAppState();
+      document.getElementById('appWorkspace')?.classList.add('hidden');
+      document.getElementById('closedScreen')?.classList.add('hidden');
+      document.getElementById('minimizedBar')?.classList.remove('hidden');
+      showToast('Minimized workspace');
+    }
+
+    function restoreAppWindow() {
+      document.getElementById('minimizedBar')?.classList.add('hidden');
+      document.getElementById('closedScreen')?.classList.add('hidden');
+      document.getElementById('appWorkspace')?.classList.remove('hidden');
+      renderAll();
+    }
+
+    function renderTableTabsOnly() {
+      const container = document.getElementById('tableTabs');
+      if (!container) return;
+      container.innerHTML = appState.tables.map(t => {
+        const active = t.id === appState.activeTableId;
+        const label = (t.name || '').trim() || 'Untitled Table';
+        const occBadge = t.occasion ? ` • ${escapeHtml(t.occasion)}` : '';
+        return `
+          <button
+            type="button"
+            onclick="selectTable('${escapeHtml(t.id)}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+              active ? 'bg-brass text-slateNavy border-brass' : 'bg-parchment text-ink border-white/15 hover:border-brass/50'
+            }"
+          >
+            ${escapeHtml(label)}${occBadge}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSeats() {
+      const table = getActiveTable();
+      const seat = getActiveSeat(table);
+      const displayName = (table.name || '').trim() || 'Untitled Table';
+
+      const titleEl = document.getElementById('activeTableTitle');
+      const nameInput = document.getElementById('activeTableNameInput');
+      const subEl = document.getElementById('activeSeatSubtitle');
+      const notesLabel = document.getElementById('tableNotesLabel');
+      const notesInput = document.getElementById('tableNotesInput');
+      const occSelect = document.getElementById('tableOccasionSelect');
+      const occCustom = document.getElementById('tableOccasionCustomInput');
+
+      if (titleEl) titleEl.textContent = displayName;
+      if (nameInput && document.activeElement !== nameInput) nameInput.value = table.name || '';
+      if (subEl) subEl.textContent = `Active Seat: ${seat.label} (${seat.guestName})`;
+      if (notesLabel) notesLabel.textContent = displayName;
+      if (notesInput && document.activeElement !== notesInput) notesInput.value = table.notes || '';
+
+      const presets = ['', 'Birthday', 'Anniversary', 'Honeymoon', 'Celebration'];
+      if (occSelect) {
+        if (presets.includes(table.occasion || '')) {
+          occSelect.value = table.occasion || '';
+          occCustom?.classList.add('hidden');
+        } else {
+          occSelect.value = '__custom__';
+          if (occCustom) {
+            occCustom.classList.remove('hidden');
+            if (document.activeElement !== occCustom) occCustom.value = table.occasion || '';
           }
-          """
-          attach_code = """
-          if (getBridge() != null && getBridge().getWebView() != null) {
-              getBridge().getWebView().addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
+        }
+      }
+
+      const grid = document.getElementById('seatGrid');
+      if (!grid) return;
+      grid.innerHTML = table.seats.map(s => {
+        const isActive = s.id === table.activeSeatId;
+        const count = s.orders.length;
+        return `
+          <div
+            onclick="selectSeat('${escapeHtml(s.id)}')"
+            class="seat-pill p-3 rounded-xl border cursor-pointer space-y-2 ${
+              isActive ? 'bg-parchment border-brass ring-1 ring-brass/60' : 'bg-card border-white/10 hover:border-brass/40'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <input
+                type="text"
+                value="${escapeHtml(s.label)}"
+                onclick="event.stopPropagation()"
+                oninput="updateSeatLabel('${escapeHtml(s.id)}', this.value)"
+                class="w-24 px-2 py-0.5 rounded-lg bg-slateNavy/80 border border-white/10 text-xs font-extrabold text-brassSoft focus:outline-none focus:border-brass"
+              />
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-slateNavy/80 text-[11px] font-bold text-ink">${count} items</span>
+                ${table.seats.length > 1 ? `
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); removeSeat('${escapeHtml(s.id)}')"
+                    title="Remove seat"
+                    class="px-1.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/30 text-[11px] font-bold text-rose-200 hover:bg-rose-500/30 cursor-pointer"
+                  >✕</button>
+                ` : ''}
+              </div>
+            </div>
+            <input
+              type="text"
+              value="${escapeHtml(s.guestName)}"
+              onclick="event.stopPropagation()"
+              oninput="updateGuestName('${escapeHtml(s.id)}', this.value)"
+              placeholder="Guest name"
+              class="w-full px-2.5 py-1 rounded-lg bg-slateNavy/80 border border-white/10 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brass"
+            />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMenu() {
+      const nightSelect = document.getElementById('activeNightSelect');
+      if (nightSelect) {
+        nightSelect.innerHTML = Object.keys(menuNights).map(n =>
+          `<option value="${escapeHtml(n)}" ${n === activeNight ? 'selected' : ''}>${escapeHtml(n)}</option>`
+        ).join('');
+      }
+
+      const categories = ['All', 'Appetizers', 'Main Courses', 'Desserts', 'Drinks', 'Premium'];
+      const catTabs = document.getElementById('categoryTabs');
+      if (catTabs) {
+        catTabs.innerHTML = categories.map(cat => {
+          const active = appState.activeCategory === cat;
+          return `
+            <button
+              type="button"
+              onclick="appState.activeCategory='${escapeHtml(cat)}'; saveAppState(); renderMenu();"
+              class="px-2.5 py-1 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                active ? 'bg-brass text-slateNavy border-brass' : 'bg-parchment text-ink border-white/15 hover:border-brass/50'
+              }"
+            >
+              ${escapeHtml(cat)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      const table = getActiveTable();
+      const seat = getActiveSeat(table);
+      const filtered = appState.activeCategory === 'All'
+        ? menuItems
+        : menuItems.filter(m => m.category === appState.activeCategory);
+
+      const grid = document.getElementById('menuGrid');
+      if (!grid) return;
+      grid.innerHTML = filtered.map(item => {
+        const qty = seat.orders.filter(o => o.menuId === item.id).length;
+        const fallbackImg = `https://placehold.co/600x320/12243c/f0d77f?text=${encodeURIComponent(item.name)}`;
+        const photoSrc = item.photo || '';
+        return `
+          <div class="p-3 rounded-xl bg-parchment border border-white/10 flex flex-col justify-between gap-2.5 overflow-hidden">
+            <div class="space-y-1.5">
+              ${photoSrc ? `
+                <div class="w-full h-28 rounded-xl overflow-hidden bg-card border border-white/10">
+                  <img
+                    src="${escapeHtml(photoSrc)}"
+                    alt="${escapeHtml(item.name)}"
+                    onerror="this.onerror=null;this.src='${fallbackImg}';"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              ` : ''}
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-bold text-ink leading-snug">${escapeHtml(item.name)}</h3>
+                <span class="text-xs font-extrabold shrink-0 ${item.isPremium ? 'text-brassSoft' : 'text-emerald-300'}">
+                  ${item.isPremium ? formatMoney(item.price) : 'Incl.'}
+                </span>
+              </div>
+              <div class="text-[11px] font-semibold text-brassSoft/80">${escapeHtml(item.category)}</div>
+              <p class="text-xs text-muted leading-snug">${escapeHtml(item.description || '')}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button
+                type="button"
+                onclick="addOrderItem('${escapeHtml(item.id)}', 1)"
+                class="flex-1 px-3 py-1.5 rounded-xl bg-brass text-slateNavy text-xs font-extrabold hover:bg-brassSoft transition cursor-pointer"
+              >
+                + Add to ${escapeHtml(seat.label)}
+              </button>
+              ${qty > 0 ? `
+                <div class="inline-flex items-center gap-1 bg-card border border-brass/35 rounded-xl px-1.5 py-1">
+                  <button type="button" onclick="adjustItemQty('${escapeHtml(item.id)}', -1)" class="w-5 h-5 rounded bg-parchment text-xs font-bold cursor-pointer">-</button>
+                  <span class="text-xs font-extrabold text-brassSoft px-1">${qty}</span>
+                  <button type="button" onclick="adjustItemQty('${escapeHtml(item.id)}', 1)" class="w-5 h-5 rounded bg-parchment text-xs font-bold cursor-pointer">+</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSummary() {
+      const table = getActiveTable();
+      const seat = getActiveSeat(table);
+      const allTableOrders = table.seats.flatMap(s => s.orders);
+      const allTablesTotalQty = appState.tables.reduce((tSum, t) =>
+        tSum + t.seats.reduce((sSum, s) => sSum + s.orders.length, 0), 0);
+
+      const meta = document.getElementById('summaryMeta');
+      const headerQty = document.getElementById('summaryHeaderQty');
+      const allQtyEl = document.getElementById('summaryAllTablesQty');
+      const totalItemsEl = document.getElementById('summaryTotalItems');
+      const allTotalEl = document.getElementById('summaryAllTablesTotalItems');
+      const floatingBadge = document.getElementById('floatingSummaryBadge');
+      if (meta) meta.textContent = `${table.name} • ${allTableOrders.length} items`;
+      if (headerQty) headerQty.textContent = String(allTableOrders.length);
+      if (allQtyEl) allQtyEl.textContent = String(allTablesTotalQty);
+      if (totalItemsEl) totalItemsEl.textContent = String(allTableOrders.length);
+      if (allTotalEl) allTotalEl.textContent = String(allTablesTotalQty);
+      if (floatingBadge) floatingBadge.textContent = String(allTableOrders.length);
+      syncFloatingSummaryButton();
+      const occBanner = document.getElementById('summaryOccasionBanner');
+      if (occBanner) {
+        if (table.occasion) {
+          occBanner.textContent = `Special Occasion: ${table.occasion}`;
+          occBanner.classList.remove('hidden');
+        } else {
+          occBanner.classList.add('hidden');
+        }
+      }
+
+      const notesBanner = document.getElementById('summaryNotesBanner');
+      if (notesBanner) {
+        if ((table.notes || '').trim()) {
+          notesBanner.innerHTML = `<strong class="text-amber-300">Table Notes:</strong> ${escapeHtml(table.notes)}`;
+          notesBanner.classList.remove('hidden');
+        } else {
+          notesBanner.classList.add('hidden');
+        }
+      }
+
+      const totalsSection = document.getElementById('summaryItemTotalsSection');
+      const catTotalsEl = document.getElementById('summaryCategoryTotals');
+      const itemTotalsEl = document.getElementById('summaryItemTotals');
+      if (totalsSection && catTotalsEl && itemTotalsEl) {
+        if (allTableOrders.length) {
+          totalsSection.classList.remove('hidden');
+          catTotalsEl.innerHTML = renderCourseCountBadgesHtml(allTableOrders);
+          const grouped = new Map();
+          for (const o of allTableOrders) {
+            const k = `${o.name}::${(o.note || '').trim()}`;
+            if (!grouped.has(k)) grouped.set(k, { name: o.name, note: (o.note || '').trim(), qty: 0 });
+            grouped.get(k).qty += 1;
           }
-          """
-          code = re.sub(
-              r"(super\\.onCreate\\([^;]*\\);)",
-              r"\\1" + attach_code,
-              code,
-              count=1,
-          )
-          last_brace = code.rfind("}")
-          if last_brace != -1:
-              code = code[:last_brace] + bridge_cls + "\\n}\\n"
+          itemTotalsEl.innerHTML = Array.from(grouped.values()).map(g =>
+            `<div class="flex justify-between gap-2 text-ink"><span><strong>${g.qty}×</strong> ${escapeHtml(g.name)}${g.note ? ` <span class="text-amber-200">(${escapeHtml(g.note)})</span>` : ''}</span></div>`
+          ).join('');
+        } else {
+          totalsSection.classList.add('hidden');
+        }
+      }
 
-      with open(path, "w", encoding="utf-8") as f:
-          f.write(code)
-      EOF
+      const list = document.getElementById('summaryList');
+      if (list) {
+        list.innerHTML = table.seats.map(s => `
+          <div class="p-2.5 rounded-xl bg-parchment border border-white/10 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold text-brassSoft">
+              <span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span>
+              <span>${s.orders.length}</span>
+            </div>
+            ${s.orders.length ? s.orders.map(o => `
+              <div class="flex items-center justify-between gap-2 text-xs text-ink py-0.5 border-t border-white/5">
+                <div class="min-w-0">
+                  <span class="${o.servedAtGuest ? 'line-through text-muted' : ''}">${escapeHtml(o.name)}</span>
+                  ${o.note ? `<div class="text-[11px] text-amber-200">${escapeHtml(o.note)}</div>` : ''}
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',-1)" class="w-5 h-5 rounded bg-card border border-white/10 font-bold cursor-pointer">-</button>
+                  <button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',1)" class="w-5 h-5 rounded bg-card border border-white/10 font-bold cursor-pointer">+</button>
+                </div>
+              </div>
+            `).join('') : '<div class="text-[11px] text-muted">No items</div>'}
+          </div>
+        `).join('');
+      }
 
-  - name: Build Debug APK
-    working-directory: android
-    run: ./gradlew assembleDebug --stacktrace
+      const discSelect = document.getElementById('tableDiscountSelect');
+      if (discSelect) discSelect.value = String(table.discountPercent || 0);
 
-  - name: Upload APK
-    uses: actions/upload-artifact@v4
-    with:
-      name: order-pad-apk
-      path: android/app/build/outputs/apk/debug/app-debug.apk
+      const totals = computeTableTotals(table);
+      const seatSub = seat.orders.reduce((a, o) => a + (Number(o.price) || 0), 0);
+      const seatSubEl = document.getElementById('seatSubtotal');
+      const tableTotalEl = document.getElementById('tableTotal');
+      const gratInput = document.getElementById('gratuityPercentInput');
+      const gratAmtEl = document.getElementById('gratuityAmount');
+
+      if (seatSubEl) seatSubEl.textContent = formatMoney(seatSub);
+      if (tableTotalEl) tableTotalEl.textContent = formatMoney(totals.discountedTotal);
+      if (gratInput && document.activeElement !== gratInput) gratInput.value = String(totals.gratPct);
+      if (gratAmtEl) gratAmtEl.textContent = formatMoney(totals.gratuityAmount);
+    }
+
+    function renderAll() {
+      renderTableTabsOnly();
+      renderSeats();
+      renderMenu();
+      renderSummary();
+      renderHistoryCount();
+      renderPickupCount();
+      syncFloatingSummaryButton();
+    }
+
+    function getSummaryAsideElement() {
+      return document.getElementById('summaryList')?.closest('aside') || null;
+    }
+
+    function syncFloatingSummaryButton() {
+      const btn = document.getElementById('floatingSummaryBtn');
+      const labelEl = document.getElementById('floatingSummaryLabel');
+      const workspace = document.getElementById('appWorkspace');
+      const aside = getSummaryAsideElement();
+      if (!btn || !labelEl || !aside) return;
+
+      const isWorkspaceHidden = workspace?.classList.contains('hidden');
+      const isModalOpen = !document.getElementById('modalBackdrop')?.classList.contains('hidden');
+      if (isWorkspaceHidden || isModalOpen) {
+        btn.classList.add('hidden');
+        return;
+      }
+      btn.classList.remove('hidden');
+      labelEl.textContent = 'Order Summary';
+    }
+
+    function scrollToOrderSummary() {
+      const aside = getSummaryAsideElement();
+      if (aside) {
+        aside.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setTimeout(syncFloatingSummaryButton, 350);
+    }
+
+    function toggleSummaryJump() {
+      scrollToOrderSummary();
+    }
+
+    window.addEventListener('scroll', syncFloatingSummaryButton, { passive: true });
+    window.addEventListener('resize', syncFloatingSummaryButton, { passive: true });
+
+    function openMenuModal() {
+      editingMenuId = null;
+      draftMenuPhoto = '';
+      renderMenuModalContent();
+    }
+
+    function startEditMenuItem(id) {
+      const item = menuItems.find(m => m.id === id);
+      if (!item) return;
+      editingMenuId = item.id;
+      draftMenuPhoto = item.photo || '';
+      renderMenuModalContent();
+    }
+
+    function cancelEditMenuItem() {
+      editingMenuId = null;
+      draftMenuPhoto = '';
+      renderMenuModalContent();
+    }
+
+    function handleMenuPhotoUpload(input) {
+      const file = input?.files?.[0];
+      if (!file) return;
+      if (file.size > 1500000) {
+        showToast('Photo is large; resizing for storage...');
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const canvas = document.createElement('canvas');
+            const maxDim = 640;
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxDim) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else if (h >= w && h > maxDim) {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            draftMenuPhoto = canvas.toDataURL('image/jpeg', 0.78);
+          } catch {
+            draftMenuPhoto = String(reader.result || '');
+          }
+          renderMenuModalContent();
+        };
+        img.onerror = () => {
+          draftMenuPhoto = String(reader.result || '');
+          renderMenuModalContent();
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearDraftMenuPhoto() {
+      draftMenuPhoto = '';
+      const urlInput = document.getElementById('menuPhotoUrlInput');
+      if (urlInput) urlInput.value = '';
+      renderMenuModalContent();
+    }
+
+    function saveMenuItemForm() {
+      const name = (document.getElementById('menuNameInput')?.value || '').trim();
+      const category = document.getElementById('menuCategoryInput')?.value || 'Appetizers';
+      const isPremium = category === 'Premium' || Boolean(document.getElementById('menuPremiumInput')?.checked);
+      const price = isPremium ? Math.max(0, Number(document.getElementById('menuPriceInput')?.value) || 0) : 0;
+      const description = (document.getElementById('menuDescInput')?.value || '').trim();
+      const photoUrl = (document.getElementById('menuPhotoUrlInput')?.value || '').trim();
+      const finalPhoto = photoUrl || draftMenuPhoto || '';
+
+      if (!name) return showToast('Enter a menu item name.');
+
+      if (editingMenuId) {
+        menuItems = menuItems.map(m => m.id === editingMenuId
+          ? { ...m, name, category, isPremium, price, description, photo: finalPhoto }
+          : m
+        );
+        showToast(`Updated ${name}`);
+      } else {
+        menuItems.unshift({
+          id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          name,
+          category,
+          isPremium,
+          price,
+          description,
+          photo: finalPhoto
+        });
+        showToast(`Added ${name}`);
+      }
+
+      editingMenuId = null;
+      draftMenuPhoto = '';
+      saveMenu();
+      renderMenu();
+      renderMenuModalContent();
+    }
+
+    function resetDefaultMenuNights() {
+      menuNights = JSON.parse(JSON.stringify(DEFAULT_MENU_NIGHTS));
+      if (!menuNights[activeNight]) activeNight = Object.keys(menuNights)[0];
+      menuItems = menuNights[activeNight] || [];
+      editingMenuId = null;
+      draftMenuPhoto = '';
+      saveMenu();
+      renderMenu();
+      renderMenuModalContent();
+      showToast('Reset theme night menus to default');
+    }
+
+    function renderMenuModalContent() {
+      const editingItem = editingMenuId ? menuItems.find(m => m.id === editingMenuId) : null;
+      const currentName = editingItem ? editingItem.name : '';
+      const currentCategory = editingItem ? editingItem.category : 'Appetizers';
+      const currentPrice = editingItem ? Number(editingItem.price) || 0 : 0;
+      const currentPremium = editingItem ? Boolean(editingItem.isPremium) : false;
+      const currentDesc = editingItem ? (editingItem.description || '') : '';
+      const currentPhoto = draftMenuPhoto || (editingItem?.photo || '');
+      const previewFallback = `https://placehold.co/320x180/12243c/f0d77f?text=${encodeURIComponent(currentName || 'Dish+Photo')}`;
+
+      const itemsHtml = menuItems.map(item => {
+        const thumbFallback = `https://placehold.co/120x90/12243c/f0d77f?text=${encodeURIComponent(item.name)}`;
+        return `
+          <div class="p-3 rounded-xl bg-parchment border border-white/10 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${item.photo ? `
+                <img
+                  src="${escapeHtml(item.photo)}"
+                  alt="${escapeHtml(item.name)}"
+                  onerror="this.onerror=null;this.src='${thumbFallback}';"
+                  class="w-14 h-12 rounded-lg object-cover border border-white/10 shrink-0"
+                />
+              ` : `
+                <div class="w-14 h-12 rounded-lg bg-card border border-white/10 flex items-center justify-center text-[10px] text-muted shrink-0">No Pic</div>
+              `}
+              <div class="min-w-0">
+                <div class="font-bold text-ink truncate">${escapeHtml(item.name)}</div>
+                <div class="text-xs text-muted">${escapeHtml(item.category)} • ${item.isPremium ? formatMoney(item.price) : 'Complimentary'}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="startEditMenuItem('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg bg-card border border-brass/40 text-xs font-bold text-brassSoft hover:border-brass cursor-pointer">Edit</button>
+              <button type="button" onclick="deleteMenuItem('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg bg-card border border-rose-400/35 text-xs text-rose-200 hover:border-rose-400 cursor-pointer">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      openModal(`Manage Menu — ${activeNight}`, `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="newNightName" type="text" placeholder="New theme night..." class="flex-1 min-w-44 px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs" />
+            <button type="button" onclick="addMenuNight()" class="px-3.5 py-2 rounded-xl bg-brass text-slateNavy font-bold text-xs cursor-pointer">+ Night</button>
+            <button type="button" onclick="resetDefaultMenuNights()" class="px-3.5 py-2 rounded-xl bg-card border border-amber-400/35 text-amber-200 font-bold text-xs cursor-pointer">Reset Defaults</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-card border border-brass/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-extrabold text-brassSoft">${editingItem ? `Edit Item: ${escapeHtml(editingItem.name)}` : 'Add New Menu Item'}</h4>
+              ${editingItem ? `<button type="button" onclick="cancelEditMenuItem()" class="text-xs text-muted hover:text-ink cursor-pointer">Cancel Edit</button>` : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="menuNameInput" type="text" value="${escapeHtml(currentName)}" placeholder="Dish name" class="sm:col-span-2 px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink" />
+              <select id="menuCategoryInput" class="px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink">
+                ${['Appetizers', 'Main Courses', 'Desserts', 'Drinks', 'Premium'].map(c =>
+                  `<option value="${c}" ${currentCategory === c ? 'selected' : ''}>${c}</option>`
+                ).join('')}
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
+              <label class="inline-flex items-center gap-2 text-xs text-ink cursor-pointer">
+                <input id="menuPremiumInput" type="checkbox" ${currentPremium ? 'checked' : ''} class="w-4 h-4 accent-brass" />
+                <span>Premium / Paid Item</span>
+              </label>
+              <input id="menuPriceInput" type="number" min="0" step="0.01" value="${currentPrice}" placeholder="Price ($)" class="px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink" />
+              <input id="menuPhotoUrlInput" type="text" value="${currentPhoto.startsWith('data:') ? '' : escapeHtml(currentPhoto)}" placeholder="Photo URL (optional)" class="px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink" />
+            </div>
+            <textarea id="menuDescInput" rows="2" placeholder="Description..." class="w-full px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink resize-none">${escapeHtml(currentDesc)}</textarea>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="px-3 py-1.5 rounded-xl bg-parchment border border-brass/40 text-xs font-bold text-brassSoft cursor-pointer hover:border-brass">
+                  Upload Photo
+                  <input type="file" accept="image/*" onchange="handleMenuPhotoUpload(this)" class="hidden" />
+                </label>
+                ${currentPhoto ? `
+                  <img
+                    src="${escapeHtml(currentPhoto)}"
+                    alt="Preview"
+                    onerror="this.onerror=null;this.src='${previewFallback}';"
+                    class="w-16 h-12 rounded-lg object-cover border border-brass/40"
+                  />
+                  <button type="button" onclick="clearDraftMenuPhoto()" class="px-2.5 py-1 rounded-lg bg-parchment border border-rose-400/35 text-xs text-rose-200 cursor-pointer">Remove Photo</button>
+                ` : ''}
+              </div>
+              <button type="button" onclick="saveMenuItemForm()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy font-extrabold text-xs cursor-pointer">
+                ${editingItem ? 'Save Changes' : '+ Add Item'}
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-96 overflow-y-auto">${itemsHtml}</div>
+        </div>
+      `);
+    }
+
+    function deleteMenuItem(id) {
+      menuItems = menuItems.filter(m => m.id !== id);
+      if (editingMenuId === id) {
+        editingMenuId = null;
+        draftMenuPhoto = '';
+      }
+      saveMenu();
+      renderMenu();
+      renderMenuModalContent();
+    }
+
+    document.getElementById('modalBackdrop')?.addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    (function registerRuntimeManifest() {
+      try {
+        const manifest = {
+          name: 'Main Dining Room Order Pad',
+          short_name: 'Order Pad',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#07111f',
+          theme_color: '#0d1b2e'
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch {}
+    })();
+
+    renderAll();
+  </script>
+</body>
+</html>
