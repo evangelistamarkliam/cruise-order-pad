@@ -1,85 +1,131 @@
-name: Build APK
+  - name: Setup Node.js
+    uses: actions/setup-node@v4
+    with:
+      node-version: 24
 
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
+  - name: Setup Java 17
+    uses: actions/setup-java@v5
+    with:
+      distribution: 'temurin'
+      java-version: '17'
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+  - name: Install Capacitor and Sync Android
+    run: |
+      npm install
+      npx cap init "Order Pad by John Mark Evangelista" "com.dining.orderpad" --web-dir www
+      npx cap add android
+      npx cap sync android
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
+      python3 -m pip install --break-system-packages pillow || pip install pillow
 
-      - name: Setup Java 17
-        uses: actions/setup-java@v5
-        with:
-          distribution: 'temurin'
-          java-version: '17'
+      python3 - <<'EOF'
+      import glob, os
+      from PIL import Image
 
-      - name: Install Capacitor and Sync Android
-        run: |
-          npm install
-          npx cap init "Order Pad by John Mark Evangelista" "com.dining.orderpad" --web-dir www
-          npx cap add android
-          npx cap sync android
+      candidates = [
+          "assets/icon.png",
+          "icon.png",
+      ] + sorted(glob.glob("*.png")) + sorted(glob.glob("assets/*.png"))
 
-          python3 -m pip install --break-system-packages pillow || pip install pillow
+      src = next((p for p in candidates if os.path.isfile(p)), None)
+      if not src:
+          raise SystemExit("ERROR: Walang nahanap na PNG logo sa repo.")
 
-          python3 - <<'EOF'
-          import glob, os
-          from PIL import Image
+      img = Image.open(src).convert("RGBA")
+      side = max(img.size)
+      square = Image.new("RGBA", (side, side), (15, 23, 42, 255))
+      square.paste(img, ((side - img.width) // 2, (side - img.height) // 2), img)
 
-          candidates = [
-              "assets/icon.png",
-              "icon.png",
-          ] + sorted(glob.glob("*.png")) + sorted(glob.glob("assets/*.png"))
+      sizes = {
+          "mipmap-mdpi": 48,
+          "mipmap-hdpi": 72,
+          "mipmap-xhdpi": 96,
+          "mipmap-xxhdpi": 144,
+          "mipmap-xxxhdpi": 192,
+      }
 
-          src = next((p for p in candidates if os.path.isfile(p)), None)
-          if not src:
-              raise SystemExit("ERROR: Walang nahanap na PNG logo sa repo.")
+      res_dir = "android/app/src/main/res"
+      for folder, px in sizes.items():
+          out_dir = os.path.join(res_dir, folder)
+          os.makedirs(out_dir, exist_ok=True)
+          resized = square.resize((px, px), Image.Resampling.LANCZOS)
+          for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+              resized.save(os.path.join(out_dir, fname), format="PNG")
 
-          img = Image.open(src).convert("RGBA")
-          side = max(img.size)
-          square = Image.new("RGBA", (side, side), (15, 23, 42, 255))
-          square.paste(img, ((side - img.width) // 2, (side - img.height) // 2), img)
+      for anydpi in glob.glob(os.path.join(res_dir, "mipmap-anydpi-v26", "*.xml")):
+          os.remove(anydpi)
 
-          sizes = {
-              "mipmap-mdpi": 48,
-              "mipmap-hdpi": 72,
-              "mipmap-xhdpi": 96,
-              "mipmap-xxhdpi": 144,
-              "mipmap-xxxhdpi": 192,
+      print("Generated icons from:", src)
+      EOF
+      ls -la android/app/src/main/res/mipmap-xxxhdpi/
+
+  - name: Patch Capacitor MainActivity with AndroidBridge
+    run: |
+      python3 - <<'EOF'
+      import os, re
+
+      candidates = []
+      for root, _, files in os.walk("android/app/src/main/java"):
+          for fn in files:
+              if fn in ("MainActivity.java", "MainActivity.kt"):
+                  candidates.append(os.path.join(root, fn))
+
+      if not candidates:
+          raise SystemExit("ERROR: MainActivity not found under android/app/src/main/java")
+
+      path = candidates[0]
+      print("Patching:", path)
+      with open(path, "r", encoding="utf-8") as f:
+          code = f.read()
+
+      if path.endswith(".java") and "AndroidBridge" not in code:
+          if "import android.os.Bundle;" in code and "JavascriptInterface" not in code:
+              code = code.replace(
+                  "import android.os.Bundle;",
+                  "import android.os.Bundle;\nimport android.webkit.JavascriptInterface;",
+                  1,
+              )
+          bridge_cls = """
+          public class AndroidBridge {
+              @JavascriptInterface
+              public void minimizeApp() {
+                  runOnUiThread(() -> moveTaskToBack(true));
+              }
+              @JavascriptInterface
+              public void moveTaskToBack() {
+                  minimizeApp();
+              }
+              @JavascriptInterface
+              public void exitApp() {
+                  runOnUiThread(() -> finishAffinity());
+              }
           }
+          """
+          attach_code = """
+          if (getBridge() != null && getBridge().getWebView() != null) {
+              getBridge().getWebView().addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
+          }
+          """
+          code = re.sub(
+              r"(super\.onCreate\([^;]*\);)",
+              r"\1" + attach_code,
+              code,
+              count=1,
+          )
+          last_brace = code.rfind("}")
+          if last_brace != -1:
+              code = code[:last_brace] + bridge_cls + "\n}\n"
 
-          res_dir = "android/app/src/main/res"
-          for folder, px in sizes.items():
-              out_dir = os.path.join(res_dir, folder)
-              os.makedirs(out_dir, exist_ok=True)
-              resized = square.resize((px, px), Image.Resampling.LANCZOS)
-              for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
-                  resized.save(os.path.join(out_dir, fname), format="PNG")
+      with open(path, "w", encoding="utf-8") as f:
+          f.write(code)
+      EOF
 
-          for anydpi in glob.glob(os.path.join(res_dir, "mipmap-anydpi-v26", "*.xml")):
-              os.remove(anydpi)
+  - name: Build Debug APK
+    working-directory: android
+    run: ./gradlew assembleDebug --stacktrace
 
-          print("Generated icons from:", src)
-          EOF
-          ls -la android/app/src/main/res/mipmap-xxxhdpi/
-
-      - name: Build Debug APK
-        working-directory: android
-        run: ./gradlew assembleDebug --stacktrace
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: order-pad-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+  - name: Upload APK
+    uses: actions/upload-artifact@v4
+    with:
+      name: order-pad-apk
+      path: android/app/build/outputs/apk/debug/app-debug.apk
