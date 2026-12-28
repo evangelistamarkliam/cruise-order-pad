@@ -78,9 +78,33 @@
         padding-bottom: 4px;
         -webkit-overflow-scrolling: touch;
       }
-      header .header-actions::-webkit-scrollbar {
-        display: none;
+      header .header-actions::-webkit-scrollbar { display: none; }
+
+      /* Phone-friendly layout and touch targets */
+      body { padding-bottom: calc(var(--safe-bottom) + 88px); }
+      #modalBackdrop { align-items: flex-end; padding: 0; }
+      #modalBackdrop > .glass-panel {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100dvh - var(--safe-top));
+        border-radius: 18px 18px 0 0;
+        padding-bottom: var(--safe-bottom);
       }
+      #modalTitle { min-width: 0; font-size: 1rem; line-height: 1.3; }
+      #modalBackdrop > .glass-panel > div:first-child { padding: 12px 14px; }
+      #modalBody { padding: 12px; font-size: 14px; overscroll-behavior: contain; }
+      #modalBody input:not([type="checkbox"]):not([type="file"]),
+      #modalBody select, #modalBody textarea,
+      #diningMenuSearch {
+        min-width: 0;
+        max-width: 100%;
+        font-size: 16px !important;
+      }
+      #modalBody button, #modalBody label { min-height: 40px; }
+      #manageMenuItemsList { max-height: min(42dvh, 360px); }
+      #manageMenuItemsList [data-menu-search-item] { align-items: center; }
+      #floatingSummaryBtn { bottom: calc(12px + var(--safe-bottom)); left: 10px; }
+      .toast { max-width: calc(100vw - 24px); }
     }
   </style>
   <style id="cap-offline-fallback">
@@ -194,7 +218,12 @@
           <p class="mb-3 px-3 py-2 rounded-xl bg-parchment/80 border border-brass/25 text-[11px] text-muted leading-snug">
             <span class="font-bold text-brassSoft">Premium Selections Note:</span> Available for an additional charge. Prices may vary depending on the ship and sailing. Please check the current onboard menu before confirming the price.
           </p>
+          <div class="mb-3 space-y-1.5">
+            <div class="relative"><input id="diningMenuSearch" type="search" oninput="filterDiningMenuItems(this.value)" placeholder="Search dishes and drinks by name or description..." class="w-full px-4 py-3 pl-10 rounded-xl bg-parchment border border-brass/35 text-xs text-ink outline-none focus:border-brass" /><span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">⌕</span></div>
+            <div class="flex items-center justify-between gap-2"><span id="diningMenuSearchCount" class="text-[11px] text-muted"></span><button type="button" onclick="clearDiningMenuSearch()" class="text-[11px] font-bold text-brassSoft hover:text-brass">Clear Search</button></div>
+          </div>
           <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+          <div id="diningMenuNoResults" class="hidden p-5 text-center text-xs text-muted rounded-xl bg-parchment border border-white/10">No matching menu item found. Try another name or select a different category.</div>
         </section>
       </div>
 
@@ -528,6 +557,7 @@
     let appState = loadAppState();
     let menuNights = loadMenuNights();
     let activeNight = loadActiveNight();
+    let menuSearchQuery = '';
     let menuItems = menuNights[activeNight] || [];
     let orderHistory = loadHistory();
     let editingMenuId = null;
@@ -724,7 +754,8 @@ function callAndroidBridge(method, ...args) {
     function addOrderItem(menuId, qty = 1) {
       const item = menuItems.find(m => m.id === menuId); if (!item) return;
       const table = getActiveTable(); const seat = getActiveSeat(table);
-      const safeQty = Math.max(1, Math.min(50, Number(qty) || 1));
+      const requestedQty = Math.floor(Number(qty));
+      const safeQty = Number.isFinite(requestedQty) ? Math.max(1, requestedQty || 1) : 1;
       const createdUids = [];
       for (let i = 0; i < safeQty; i++) {
         const uid = 'o_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 6);
@@ -740,9 +771,9 @@ function callAndroidBridge(method, ...args) {
           <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-parchment border border-white/10">
             <span class="text-sm font-bold text-ink">Quantity</span>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="adjustQuickNoteQty('${escapeHtml(item.id)}', '${uidsAttr}', -1)" class="w-9 h-9 rounded-xl bg-card border border-white/15 text-base font-extrabold cursor-pointer">-</button>
-              <input id="quickNoteQtyInput" type="number" min="1" max="50" step="1" value="${safeQty}" onchange="setQuickNoteQty('${escapeHtml(item.id)}', '${uidsAttr}', this.value)" class="w-20 px-2 py-1.5 text-center rounded-xl bg-card border border-brass/40 text-base font-extrabold text-brassSoft focus:outline-none focus:border-brass" />
-              <button type="button" onclick="adjustQuickNoteQty('${escapeHtml(item.id)}', '${uidsAttr}', 1)" class="w-9 h-9 rounded-xl bg-card border border-white/15 text-base font-extrabold cursor-pointer">+</button>
+              <button type="button" data-uids="${uidsAttr}" onclick="adjustQuickNoteQty('${escapeHtml(item.id)}', this.dataset.uids, -1)" class="w-9 h-9 rounded-xl bg-card border border-white/15 text-base font-extrabold cursor-pointer">-</button>
+              <input id="quickNoteQtyInput" type="number" min="1" step="1" value="${safeQty}" onchange="setQuickNoteQty('${escapeHtml(item.id)}', document.querySelector('#modalBody [data-uids]')?.dataset.uids || '${uidsAttr}', this.value)" class="w-20 px-2 py-1.5 text-center rounded-xl bg-card border border-brass/40 text-base font-extrabold text-brassSoft focus:outline-none focus:border-brass" />
+              <button type="button" data-uids="${uidsAttr}" onclick="adjustQuickNoteQty('${escapeHtml(item.id)}', this.dataset.uids, 1)" class="w-9 h-9 rounded-xl bg-card border border-white/15 text-base font-extrabold cursor-pointer">+</button>
             </div>
           </div>
           <input id="quickNoteInput" type="text" onkeydown="if(event.key==='Enter')saveQuickNoteBatch(document.querySelector('#modalBody [data-uids]')?.dataset.uids || '')" placeholder="e.g., No onions, medium rare, sauce on side, allergy..." class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-brass/35 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-brass" />
@@ -769,11 +800,12 @@ function callAndroidBridge(method, ...args) {
       const inputEl = document.getElementById('quickNoteQtyInput');
       if (inputEl && document.activeElement !== inputEl) inputEl.value = String(uids.length);
       const nextAttr = encodeURIComponent(JSON.stringify(uids));
-      document.querySelectorAll('#modalBody [data-uids]').forEach(btn => { btn.dataset.uids = nextAttr; });
+      document.querySelectorAll('#modalBody [data-uids]').forEach(el => { el.dataset.uids = nextAttr; });
     }
     function setQuickNoteQty(menuId, encodedUids, nextQtyRaw) {
       let uids = []; try { uids = JSON.parse(decodeURIComponent(encodedUids)); } catch { uids = []; }
-      const targetQty = Math.max(1, Math.min(50, Math.floor(Number(nextQtyRaw) || 1)));
+      const requestedQty = Math.floor(Number(nextQtyRaw));
+      const targetQty = Number.isFinite(requestedQty) ? Math.max(1, requestedQty || 1) : 1;
       const seat = getActiveSeat(getActiveTable()); const item = menuItems.find(m => m.id === menuId); if (!item) return;
       while (uids.length < targetQty) {
         const uid = 'o_' + Date.now() + '_' + uids.length + '_' + Math.random().toString(36).slice(2, 6);
@@ -785,7 +817,7 @@ function callAndroidBridge(method, ...args) {
       const inputEl = document.getElementById('quickNoteQtyInput');
       if (inputEl) inputEl.value = String(uids.length);
       const nextAttr = encodeURIComponent(JSON.stringify(uids));
-      document.querySelectorAll('#modalBody [data-uids]').forEach(btn => { btn.dataset.uids = nextAttr; });
+      document.querySelectorAll('#modalBody [data-uids]').forEach(el => { el.dataset.uids = nextAttr; });
     }
     function saveQuickNoteBatch(encodedUids) {
       let uids = []; try { uids = JSON.parse(decodeURIComponent(encodedUids)); } catch { uids = []; }
@@ -1021,13 +1053,16 @@ function callAndroidBridge(method, ...args) {
 
     function openPolicyModal() {
       const defGrat = loadDefaultGratuity();
-      openModal('Dining Policy & Default Gratuity', `<div class="space-y-4"><div class="p-4 rounded-2xl bg-parchment border border-white/10 space-y-2"><label for="defaultGratuityInput" class="block text-sm font-bold text-brassSoft">Default Gratuity Reference (%)</label><input id="defaultGratuityInput" type="number" min="0" max="50" step="1" value="${defGrat}" class="w-32 px-3 py-2 rounded-xl bg-card border border-brass/35 text-ink font-bold" /><p class="text-xs text-muted">Standard cruise dining reference is 18%.</p></div><div class="flex flex-wrap justify-end gap-2"><button type="button" onclick="savePolicySettings(false)" class="px-4 py-2 rounded-xl bg-card border border-white/15 text-xs sm:text-sm font-bold cursor-pointer">Save Default Only</button><button type="button" onclick="savePolicySettings(true)" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">Save & Apply to All Tables</button></div></div>`);
+      openModal('Dining Policy & Default Gratuity', `<div class="space-y-4"><div class="p-4 rounded-2xl bg-parchment border border-white/10 space-y-2"><label for="defaultGratuityInput" class="block text-sm font-bold text-brassSoft">Gratuity Rate (%)</label><input id="defaultGratuityInput" type="number" min="0" max="50" step="1" value="${defGrat}" class="w-32 px-3 py-2 rounded-xl bg-card border border-brass/35 text-ink font-bold" /><p class="text-xs text-muted">Saving this rate updates the menu price breakdown and all existing tables. You can still adjust a table's rate separately from the Order Pad.</p></div><div class="flex flex-wrap justify-end gap-2"><button type="button" onclick="savePolicySettings(true)" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">Save Gratuity Rate</button></div></div>`);
     }
     function savePolicySettings(applyToAll) {
       const val = Math.max(0, Math.min(50, Number(document.getElementById('defaultGratuityInput')?.value) || 0));
       try { localStorage.setItem(STORAGE_DEFAULT_GRAT_KEY, String(val)); } catch {}
-      if (applyToAll) { appState.tables.forEach(t => { t.gratuityPercent = val; }); saveAppState(); }
-      closeModal(); renderSummary(); showToast(applyToAll ? `Saved ${val}% default gratuity for all tables` : `Saved ${val}% default gratuity`);
+      appState.tables.forEach(t => { t.gratuityPercent = val; });
+      saveAppState();
+      closeModal();
+      renderAll();
+      showToast(`Saved ${val}% gratuity and updated all tables`);
     }
 
     
@@ -1167,6 +1202,50 @@ document.addEventListener('fullscreenchange', () => {
         return `<div onclick="selectSeat('${escapeHtml(s.id)}')" class="seat-pill p-3 rounded-xl border cursor-pointer space-y-2 ${isActive ? 'bg-parchment border-brass ring-1 ring-brass/60' : 'bg-card border-white/10 hover:border-brass/40'}"><div class="flex items-center justify-between gap-2"><input type="text" value="${escapeHtml(s.label)}" onclick="event.stopPropagation()" oninput="updateSeatLabel('${escapeHtml(s.id)}', this.value)" class="w-24 px-2 py-0.5 rounded-lg bg-slateNavy/80 border border-white/10 text-xs font-extrabold text-brassSoft focus:outline-none focus:border-brass" /><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-md bg-slateNavy/80 text-[11px] font-bold text-ink">${s.orders.length} items</span>${table.seats.length > 1 ? `<button type="button" onclick="event.stopPropagation(); removeSeat('${escapeHtml(s.id)}')" title="Remove seat" class="px-1.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/30 text-[11px] font-bold text-rose-200 hover:bg-rose-500/30 cursor-pointer">✕</button>` : ''}</div></div><input type="text" value="${escapeHtml(s.guestName)}" onclick="event.stopPropagation()" oninput="updateGuestName('${escapeHtml(s.id)}', this.value)" placeholder="Guest name" class="w-full px-2.5 py-1 rounded-lg bg-slateNavy/80 border border-white/10 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brass" /></div>`;
       }).join('');
     }
+    function getMenuPriceWithGratuity(price) {
+      const amount = Math.max(0, Number(price) || 0);
+      const table = typeof getActiveTable === 'function' ? getActiveTable() : null;
+      const pctRaw = table && Number.isFinite(Number(table.gratuityPercent))
+        ? Number(table.gratuityPercent) : loadDefaultGratuity();
+      const pct = Math.max(0, Math.min(50, Number(pctRaw) || 0));
+      const gratuity = amount * pct / 100;
+      const total = amount + gratuity;
+      return { amount, pct, gratuity, total };
+    }
+    function menuPriceBreakdownHtml(price, compact = false) {
+      const v = getMenuPriceWithGratuity(price);
+      const baseClass = compact ? 'text-[10px]' : 'text-sm';
+      return `<div class="${baseClass} font-bold text-brassSoft space-y-0.5">
+        <div>Price: ${formatMoney(v.amount)}</div>
+        <div class="text-muted font-medium">+ ${v.pct}% gratuity: ${formatMoney(v.gratuity)}</div>
+        <div class="font-extrabold text-emerald-300">Total: ${formatMoney(v.total)}</div>
+      </div>`;
+    }
+
+    function showMenuItemDetails(menuId) {
+      const item = menuItems.find(m => m.id === menuId) || Object.values(menuNights).flat().find(m => m.id === menuId);
+      if (!item) return;
+      const fallbackImg = `https://placehold.co/900x650/12243c/f0d77f?text=${encodeURIComponent(item.name || 'Menu Item')}`;
+      const photoHtml = item.photo
+        ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-full max-h-[55vh] object-contain rounded-2xl bg-card border border-brass/30" />`
+        : `<img src="${fallbackImg}" alt="${escapeHtml(item.name)}" class="w-full max-h-[55vh] object-contain rounded-2xl bg-card border border-brass/30" />`;
+      openModal('Menu Item Details', `
+        <div class="space-y-4">
+          ${photoHtml}
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="min-w-0"><h2 class="text-xl sm:text-2xl font-extrabold text-ink">${escapeHtml(item.name || '')}</h2><div class="mt-1 text-sm font-semibold text-brassSoft">${escapeHtml(item.category || 'Menu Item')}</div></div>
+            ${item.isPremium ? menuPriceBreakdownHtml(item.price) : ''}
+          </div>
+          <div class="rounded-xl bg-parchment border border-white/10 p-3 sm:p-4">
+            <div class="text-[11px] uppercase tracking-wider font-extrabold text-brassSoft mb-2">Description</div>
+            <p class="text-sm sm:text-base leading-relaxed text-ink whitespace-pre-wrap">${escapeHtml(item.description || 'Description is not available for this item yet.')}</p>
+          </div>
+          <p class="text-xs text-muted text-center">You can show this screen to the guest to explain the dish.</p>
+          <button type="button" onclick="closeModal()" class="w-full px-4 py-3 rounded-xl bg-brass text-slateNavy font-extrabold text-sm">Close</button>
+        </div>
+      `);
+    }
+
     function renderMenu() {
       const nightSelect = document.getElementById('activeNightSelect');
       if (nightSelect) nightSelect.innerHTML = Object.keys(menuNights).map(n => `<option value="${escapeHtml(n)}" ${n === activeNight ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('');
@@ -1179,8 +1258,33 @@ document.addEventListener('fullscreenchange', () => {
       grid.innerHTML = filtered.map(item => {
         const qty = seat.orders.filter(o => o.menuId === item.id).length;
         const fallbackImg = `https://placehold.co/600x320/12243c/f0d77f?text=${encodeURIComponent(item.name)}`;
-        return `<div class="p-3 rounded-xl bg-parchment border border-white/10 flex flex-col justify-between gap-2.5 overflow-hidden"><div class="space-y-1.5">${item.photo ? `<div class="w-full h-28 rounded-xl overflow-hidden bg-card border border-white/10"><img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-full h-full object-cover" /></div>` : ''}<div class="flex items-start justify-between gap-2"><h3 class="text-sm font-bold text-ink leading-snug">${escapeHtml(item.name)}</h3><span class="text-xs font-extrabold shrink-0 ${item.isPremium ? 'text-brassSoft' : 'text-emerald-300'}">${item.isPremium ? formatMoney(item.price) : 'Incl.'}</span></div><div class="text-[11px] font-semibold text-brassSoft/80">${escapeHtml(item.category)}</div><p class="text-xs text-muted leading-snug">${escapeHtml(item.description || '')}</p></div><div class="flex items-center justify-between gap-2 pt-1"><button type="button" onclick="addOrderItem('${escapeHtml(item.id)}', 1)" class="flex-1 px-3 py-1.5 rounded-xl bg-brass text-slateNavy text-xs font-extrabold hover:bg-brassSoft transition cursor-pointer">+ Add to ${escapeHtml(seat.label)}</button>${qty > 0 ? `<div class="inline-flex items-center gap-1 bg-card border border-brass/35 rounded-xl px-1.5 py-1"><button type="button" onclick="adjustItemQty('${escapeHtml(item.id)}', -1)" class="w-5 h-5 rounded bg-parchment text-xs font-bold cursor-pointer">-</button><span class="text-xs font-extrabold text-brassSoft px-1">${qty}</span><button type="button" onclick="adjustItemQty('${escapeHtml(item.id)}', 1)" class="w-5 h-5 rounded bg-parchment text-xs font-bold cursor-pointer">+</button></div>` : ''}</div></div>`;
+        const searchText = `${item.name} ${item.category} ${item.description || ''}`.toLowerCase();
+        return `<div data-dining-menu-item data-search-text="${escapeHtml(searchText)}" class="p-3 rounded-xl bg-parchment border border-white/10 flex flex-col justify-between gap-2.5 overflow-hidden"><div role="button" tabindex="0" aria-label="View details for ${escapeHtml(item.name)}" onclick="showMenuItemDetails('${escapeHtml(item.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showMenuItemDetails('${escapeHtml(item.id)}')}" class="space-y-1.5 cursor-pointer rounded-lg focus:outline-none focus:ring-2 focus:ring-brass/70">${item.photo ? `<div class="w-full h-28 rounded-xl overflow-hidden bg-card border border-white/10"><img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-full h-full object-cover" /></div>` : `<div class="w-full h-28 rounded-xl overflow-hidden bg-card border border-white/10 flex items-center justify-center text-xs text-muted">Tap to view item details</div>`}<div class="flex items-start justify-between gap-2"><h3 class="text-sm font-bold text-ink leading-snug">${escapeHtml(item.name)}</h3><span class="text-xs font-extrabold shrink-0 ${item.isPremium ? 'text-brassSoft' : 'text-emerald-300'}">${item.isPremium ? menuPriceBreakdownHtml(item.price, true) : 'Incl.'}</span></div><div class="text-[11px] font-semibold text-brassSoft/80">${escapeHtml(item.category)}</div><p class="text-xs text-muted leading-snug">${escapeHtml(item.description || '')}</p><div class="text-[10px] font-bold text-brassSoft">Tap photo or details to show guest</div></div><div class="flex items-center justify-between gap-2 pt-1"><button type="button" onclick="addOrderItem('${escapeHtml(item.id)}', 1)" class="flex-1 px-3 py-1.5 rounded-xl bg-brass text-slateNavy text-xs font-extrabold hover:bg-brassSoft transition cursor-pointer">+ Add to ${escapeHtml(seat.label)}</button>${qty > 0 ? `<div class="inline-flex items-center gap-1 bg-card border border-brass/35 rounded-xl px-1.5 py-1"><button type="button" onclick="adjustItemQty('${escapeHtml(item.id)}', -1)" class="w-5 h-5 rounded bg-parchment text-xs font-bold cursor-pointer">-</button><span class="text-xs font-extrabold text-brassSoft px-1">${qty}</span><button type="button" onclick="adjustItemQty('${escapeHtml(item.id)}', 1)" class="w-5 h-5 rounded bg-parchment text-xs font-bold cursor-pointer">+</button></div>` : ''}</div></div>`;
       }).join('');
+      filterDiningMenuItems(menuSearchQuery);
+    }
+    function filterDiningMenuItems(query) {
+      menuSearchQuery = String(query || '');
+      const grid = document.getElementById('menuGrid');
+      if (!grid) return;
+      const term = menuSearchQuery.trim().toLowerCase();
+      const items = Array.from(grid.querySelectorAll('[data-dining-menu-item]'));
+      let visible = 0;
+      items.forEach(item => {
+        const match = !term || (item.getAttribute('data-search-text') || '').includes(term);
+        item.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+      const count = document.getElementById('diningMenuSearchCount');
+      const noResults = document.getElementById('diningMenuNoResults');
+      if (count) count.textContent = term ? `${visible} matching item${visible === 1 ? '' : 's'} (${items.length} in this category)` : `${items.length} item${items.length === 1 ? '' : 's'} in this category`;
+      if (noResults) noResults.classList.toggle('hidden', visible > 0 || items.length === 0);
+    }
+    function clearDiningMenuSearch() {
+      menuSearchQuery = '';
+      const input = document.getElementById('diningMenuSearch');
+      if (input) input.value = '';
+      filterDiningMenuItems('');
     }
     function renderSummary() {
       const table = getActiveTable(); const seat = getActiveSeat(table);
@@ -1297,7 +1401,8 @@ document.addEventListener('fullscreenchange', () => {
       const previewFallback = `https://placehold.co/320x180/12243c/f0d77f?text=${encodeURIComponent(currentName || 'Dish+Photo')}`;
       const itemsHtml = menuItems.map(item => {
         const thumbFallback = `https://placehold.co/120x90/12243c/f0d77f?text=${encodeURIComponent(item.name)}`;
-        return `<div class="p-3 rounded-xl bg-parchment border border-white/10 flex items-center justify-between gap-2.5"><div class="flex items-center gap-2.5 min-w-0">${item.photo ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${thumbFallback}';" class="w-14 h-12 rounded-lg object-cover border border-white/10 shrink-0" />` : `<div class="w-14 h-12 rounded-lg bg-card border border-white/10 flex items-center justify-center text-[10px] text-muted shrink-0">No Pic</div>`}<div class="min-w-0"><div class="font-bold text-ink truncate">${escapeHtml(item.name)}</div><div class="text-xs text-muted">${escapeHtml(item.category)} • ${item.isPremium ? formatMoney(item.price) : 'Complimentary'}</div></div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="startEditMenuItem('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg bg-card border border-brass/40 text-xs font-bold text-brassSoft hover:border-brass cursor-pointer">Edit</button><button type="button" onclick="deleteMenuItem('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg bg-card border border-rose-400/35 text-xs text-rose-200 hover:border-rose-400 cursor-pointer">Delete</button></div></div>`;
+        const searchText = `${item.name} ${item.category} ${item.description || ''}`.toLowerCase();
+        return `<div data-menu-search-item data-search-text="${escapeHtml(searchText)}" class="p-3 rounded-xl bg-parchment border border-white/10 flex items-center justify-between gap-2.5"><div class="flex items-center gap-2.5 min-w-0">${item.photo ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${thumbFallback}';" class="w-14 h-12 rounded-lg object-cover border border-white/10 shrink-0" />` : `<div class="w-14 h-12 rounded-lg bg-card border border-white/10 flex items-center justify-center text-[10px] text-muted shrink-0">No Pic</div>`}<div class="min-w-0"><div class="font-bold text-ink truncate">${escapeHtml(item.name)}</div><div class="text-xs text-muted">${escapeHtml(item.category)}${item.isPremium ? ' • ' + formatMoney(item.price) : ''}</div></div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="startEditMenuItem('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg bg-card border border-brass/40 text-xs font-bold text-brassSoft hover:border-brass cursor-pointer">Edit</button><button type="button" onclick="deleteMenuItem('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg bg-card border border-rose-400/35 text-xs text-rose-200 hover:border-rose-400 cursor-pointer">Delete</button></div></div>`;
       }).join('');
       openModal(`Manage Menu — ${activeNight}`, `
         <div class="space-y-4">
@@ -1309,9 +1414,30 @@ document.addEventListener('fullscreenchange', () => {
             <textarea id="menuDescInput" rows="2" placeholder="Description..." class="w-full px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink resize-none">${escapeHtml(currentDesc)}</textarea>
             <div class="flex flex-wrap items-center justify-between gap-3"><div class="flex flex-wrap items-center gap-2.5"><label class="px-3 py-1.5 rounded-xl bg-parchment border border-brass/40 text-xs font-bold text-brassSoft cursor-pointer hover:border-brass">Upload Photo<input type="file" accept="image/*" onchange="handleMenuPhotoUpload(this)" class="hidden" /></label>${currentPhoto ? `<img src="${escapeHtml(currentPhoto)}" alt="Preview" onerror="this.onerror=null;this.src='${previewFallback}';" class="w-16 h-12 rounded-lg object-cover border border-brass/40" /><button type="button" onclick="clearDraftMenuPhoto()" class="px-2.5 py-1 rounded-lg bg-parchment border border-rose-400/35 text-xs text-rose-200 cursor-pointer">Remove Photo</button>` : ''}</div><button type="button" onclick="saveMenuItemForm()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy font-extrabold text-xs cursor-pointer">${editingItem ? 'Save Changes' : '+ Add Item'}</button></div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-96 overflow-y-auto">${itemsHtml}</div>
+          <div class="space-y-2">
+            <div class="relative"><input id="manageMenuSearch" type="search" oninput="filterManageMenuItems(this.value)" placeholder="Search menu item, category, or description..." class="w-full px-4 py-3 pl-10 rounded-xl bg-parchment border border-brass/35 text-xs text-ink outline-none focus:border-brass" /><span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">⌕</span></div>
+            <div id="manageMenuSearchCount" class="text-[11px] text-muted">${menuItems.length} menu item${menuItems.length === 1 ? '' : 's'}</div>
+            <div id="manageMenuItemsList" class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-96 overflow-y-auto">${itemsHtml || '<div class="col-span-full p-4 text-center text-xs text-muted">No menu items yet.</div>'}</div>
+            <div id="manageMenuNoResults" class="hidden p-4 text-center text-xs text-muted">No matching menu item found.</div>
+          </div>
         </div>
       `);
+    }
+    function filterManageMenuItems(query) {
+      const list = document.getElementById('manageMenuItemsList');
+      if (!list) return;
+      const term = String(query || '').trim().toLowerCase();
+      const items = Array.from(list.querySelectorAll('[data-menu-search-item]'));
+      let visible = 0;
+      items.forEach(item => {
+        const match = !term || (item.getAttribute('data-search-text') || '').includes(term);
+        item.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+      const count = document.getElementById('manageMenuSearchCount');
+      const noResults = document.getElementById('manageMenuNoResults');
+      if (count) count.textContent = `${visible} of ${items.length} menu item${items.length === 1 ? '' : 's'}`;
+      if (noResults) noResults.classList.toggle('hidden', visible > 0 || items.length === 0);
     }
     function deleteMenuItem(id) {
       menuItems = menuItems.filter(m => m.id !== id);
