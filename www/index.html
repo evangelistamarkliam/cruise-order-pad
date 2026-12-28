@@ -2153,3 +2153,19 @@
   </script>
 </body>
 </html>
+<button onclick="exitApp()" class="px-3 py-1.5 rounded bg-slate-800 text-white text-xs font-semibold">
+  Exit App
+</button>
+
+<script>
+  async function exitApp() {
+    try {
+      const capApp = window.Capacitor?.Plugins?.App;
+      if (capApp && typeof capApp.exitApp === 'function') {
+        await capApp.exitApp();
+        return;
+      }
+    } catch (_) {}
+    window.close();
+  }
+</script>
