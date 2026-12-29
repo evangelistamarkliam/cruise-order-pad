@@ -172,87 +172,6 @@
     }
   </style>
 
-
-  <style id="orderpad-compact-phone-typography">
-    /* Compact, readable typography and spacing on phones */
-    @media (max-width: 640px) {
-      body { font-size: 13px !important; line-height: 1.4; }
-      body > .max-w-7xl { padding-top: 8px !important; padding-bottom: calc(14px + var(--safe-bottom)) !important; }
-      header.glass-panel { padding: 10px !important; gap: 8px !important; }
-      header h1, #activeTableTitle { font-size: 15px !important; line-height: 1.25 !important; }
-      header .header-actions { gap: 6px !important; }
-      header .header-actions button { min-height: 38px !important; padding: 7px 10px !important; font-size: 11px !important; }
-      #appWorkspace { gap: 9px !important; }
-      #appWorkspace section.glass-panel { padding: 10px !important; border-radius: 13px !important; }
-      #appWorkspace h2 { font-size: 14px !important; line-height: 1.3 !important; }
-      #appWorkspace h3, #appWorkspace h4 { font-size: 13px !important; line-height: 1.3 !important; }
-      #seatGrid, #menuGrid { gap: 8px !important; }
-      #categoryTabs { gap: 6px !important; padding-bottom: 6px !important; }
-      #categoryTabs button { min-height: 36px !important; padding: 7px 9px !important; font-size: 11px !important; }
-      #seatGrid .seat-pill { padding: 9px !important; gap: 7px !important; }
-      #summaryList { font-size: 12px !important; }
-      #modalBody { padding: 10px !important; font-size: 13px !important; }
-      #modalBody > * + * { margin-top: 9px; }
-      #modalTitle { font-size: 15px !important; }
-      #modalBackdrop > .glass-panel > div:first-child { padding: 10px 12px !important; }
-      #modalBody button, #modalBody label { min-height: 38px !important; }
-      #floatingSummaryBtn { min-height: 44px !important; font-size: 12px !important; }
-      /* Keep form fields comfortable to read and prevent mobile browser zoom */
-      input:not([type="checkbox"]):not([type="file"]), select, textarea,
-      #modalBody input:not([type="checkbox"]):not([type="file"]),
-      #modalBody select, #modalBody textarea { font-size: 16px !important; }
-      /* Compact common card and list padding without shrinking touch targets */
-      #appWorkspace .rounded-2xl, #appWorkspace .rounded-xl { scroll-margin-top: 8px; }
-    }
-    @media (max-width: 380px) {
-      body { font-size: 12.5px !important; }
-      body > .max-w-7xl { padding-left: 6px !important; padding-right: 6px !important; }
-      #appWorkspace section.glass-panel { padding: 9px !important; }
-      #modalBody { padding: 9px !important; }
-      header .header-actions button { padding-left: 8px !important; padding-right: 8px !important; }
-    }
-  </style>
-  <style id="phone-font-final-tuning">
-    /* Final phone typography tuning for the complete visible Order Pad screen */
-    @media (max-width: 640px) {
-      body { font-size: 12.5px !important; line-height: 1.38 !important; }
-      body > .max-w-7xl { padding: 8px 7px 90px !important; }
-      body > .max-w-7xl, #appWorkspace { gap: 10px !important; }
-      header { padding: 10px !important; gap: 8px !important; }
-      header h1 { font-size: 14px !important; line-height: 1.25 !important; }
-      header .header-actions { gap: 5px !important; }
-      header .header-actions button,
-      #appWorkspace button { line-height: 1.25 !important; }
-      #appWorkspace h2 { font-size: 13.5px !important; line-height: 1.3 !important; }
-      #appWorkspace h3, #appWorkspace h4 { font-size: 12.5px !important; line-height: 1.3 !important; }
-      #appWorkspace p, #appWorkspace li, #appWorkspace label,
-      #appWorkspace .text-sm { font-size: 12px !important; line-height: 1.4 !important; }
-      #appWorkspace .text-base { font-size: 13px !important; line-height: 1.35 !important; }
-      #appWorkspace .text-lg { font-size: 14px !important; line-height: 1.3 !important; }
-      #appWorkspace .text-xl, #appWorkspace .text-2xl { font-size: 15px !important; line-height: 1.25 !important; }
-      #appWorkspace .text-xs, #appWorkspace .text-\[11px\] { font-size: 10.5px !important; line-height: 1.35 !important; }
-      #appWorkspace .glass-panel, #appWorkspace section { padding: 9px !important; }
-      #appWorkspace .rounded-2xl, #appWorkspace .rounded-xl { scroll-margin-top: 8px; }
-      #categoryTabs { gap: 5px !important; }
-      #categoryTabs button { min-height: 34px !important; padding: 6px 8px !important; font-size: 10.5px !important; }
-      #diningMenuSearch { min-height: 40px !important; }
-      /* Menu cards: compact name, description and allergy details */
-      #appWorkspace [class*="menu-item"], #appWorkspace .menu-card { gap: 6px !important; }
-      #appWorkspace button { font-size: 11.5px; }
-      #appWorkspace .text-\[10px\] { font-size: 9.5px !important; }
-      #modalTitle { font-size: 14px !important; }
-      #modalBody { font-size: 12px !important; line-height: 1.4 !important; padding: 10px !important; }
-      #modalBody h2, #modalBody h3 { font-size: 13px !important; }
-      /* Keep controls easy to tap and prevent mobile browser zoom */
-      input:not([type=checkbox]):not([type=file]), select, textarea { font-size: 16px !important; }
-    }
-    @media (max-width: 380px) {
-      body { font-size: 12px !important; }
-      #appWorkspace h2 { font-size: 13px !important; }
-      #appWorkspace h3, #appWorkspace h4 { font-size: 12px !important; }
-    }
-  </style>
-
 </head>
 <body class="antialiased selection:bg-brass/30 selection:text-brassSoft">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
@@ -336,7 +255,7 @@
           </div>
 
           <div class="mb-3 p-2.5 rounded-xl bg-parchment/90 border border-brass/25">
-            <label for="tableNotesInput" class="block text-[11px] font-bold uppercase tracking-wider text-brassSoft mb-1">Table Notes / Allergies (<span id="tableNotesLabel">Table 1</span>)</label>
+            <label for="tableNotesInput" class="block text-[11px] font-bold uppercase tracking-wider text-brassSoft mb-1">Table Notes / Allergies / Dietary Restrictions / Special Notes (<span id="tableNotesLabel">Table 1</span>)</label>
             <textarea id="tableNotesInput" rows="2" oninput="updateTableNotes(this.value)" placeholder="General table notes (optional)..." class="w-full px-2.5 py-1.5 rounded-lg bg-card border border-white/15 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brass resize-y"></textarea>
             <div class="mt-2 grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
               <select id="seatNoteAssignSelect" class="min-w-0 px-2.5 py-2 rounded-lg bg-card border border-white/15 text-xs text-ink focus:outline-none focus:border-brass"></select>
@@ -451,10 +370,14 @@
 
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-bold shadow-xl"></div>
 
-  <button id="floatingSummaryBtn" type="button" onclick="scrollToOrderSummary()" class="fixed bottom-5 left-4 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-brass text-slateNavy border border-brassSoft/70 text-xs sm:text-sm font-extrabold shadow-2xl active:scale-95 transition cursor-pointer">
-    <span id="floatingSummaryLabel">Order Summary</span>
-    <span id="floatingSummaryBadge" class="px-2 py-0.5 rounded-lg bg-slateNavy text-brassSoft text-xs font-extrabold">0</span>
-  </button>
+  <div id="floatingSummaryActions" class="fixed bottom-5 left-4 z-40 flex flex-col items-start gap-2">
+    <button id="floatingOrderSummaryActionBtn" type="button" onclick="openOrderSummaryFromFloating()" class="hidden px-3 py-2 rounded-lg bg-brass text-slateNavy text-xs font-extrabold hover:brightness-110 transition cursor-pointer active:scale-95 shadow-xl">ORDER SUMMARY</button>
+    <button id="floatingLiveGuestOrderBtn" type="button" onclick="openCurrentGuestOrdersFromFloating()" class="hidden px-3 py-2 rounded-lg bg-brass text-slateNavy text-xs font-extrabold hover:brightness-110 transition cursor-pointer active:scale-95 shadow-xl">LIVE CURRENT GUEST ORDERS</button>
+    <button id="floatingSummaryBtn" type="button" onclick="toggleFloatingSummaryActions()" aria-expanded="false" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-brass text-slateNavy border border-brassSoft/70 text-xs sm:text-sm font-extrabold shadow-2xl active:scale-95 transition cursor-pointer">
+      <span id="floatingSummaryLabel">Order Summary</span>
+      <span id="floatingSummaryBadge" class="px-2 py-0.5 rounded-lg bg-slateNavy text-brassSoft text-xs font-extrabold">0</span>
+    </button>
+  </div>
 
   <script>
     const STORAGE_STATE_KEY = 'cruise_orderpad_state_v1';
@@ -995,7 +918,7 @@ function callAndroidBridge(method, ...args) {
       const sourceTable = appState.tables.find(t => t.id === order.tableId);
       const notes = getSeatNotesFor(sourceTable, order.seatId);
       if (!notes.length) return '';
-      return `<div class="mt-2 p-2 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[10px] sm:text-[11px] font-black uppercase tracking-wide text-red-200">🚨 GUEST ALLERGY / DIETARY RESTRICTIONS</div>${notes.map(n => `<div class="mt-1 text-xs sm:text-sm whitespace-pre-wrap break-words font-extrabold text-rose-50">${escapeHtml(n.note)}</div>`).join('')}</div>`;
+      return `<div class="mt-2 p-2 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[10px] sm:text-[11px] font-black uppercase tracking-wide text-red-200">🚨 GUEST ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${notes.map(n => `<div class="mt-1 text-sm sm:text-base whitespace-pre-wrap break-words font-extrabold text-rose-50"><u>${escapeHtml(n.note)}</u></div>`).join('')}</div>`;
     }
     function renderSeatNoteAssignments() {
       const table = getActiveTable();
@@ -1026,10 +949,10 @@ function callAndroidBridge(method, ...args) {
       if (!entry) return showToast('Assigned note not found. Please refresh the view.');
       const seat = (table.seats || []).find(s => s.id === entry.seatId);
       const seatTitle = `${table.name || 'Table'} • ${seat?.label || 'Seat'} — ${seat?.guestName || 'Guest'}`;
-      openModal('Edit Allergy / Special Instruction', `
+      openModal('Edit Allergy / Dietary Restriction / Special Notes', `
         <div class="space-y-3">
           <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/40 text-amber-100 text-sm font-bold">${escapeHtml(seatTitle)}</div>
-          <label for="editSeatNoteTextarea" class="block text-xs font-bold uppercase tracking-wide text-brassSoft">Allergy / Special Instruction</label>
+          <label for="editSeatNoteTextarea" class="block text-xs font-bold uppercase tracking-wide text-brassSoft">Allergy / Dietary Restriction / Special Notes</label>
           <textarea id="editSeatNoteTextarea" rows="4" class="w-full min-h-28 px-3 py-3 rounded-xl bg-parchment border border-brass/40 text-sm text-ink focus:outline-none focus:border-brass resize-y" placeholder="Enter correct allergy or instruction...">${escapeHtml(entry.note || '')}</textarea>
           <div class="grid grid-cols-3 gap-2">
             <button type="button" onclick="deleteSeatNote('${escapeHtml(tableId)}', ${Number(noteIndex)})" class="px-2 py-2.5 rounded-xl bg-red-500/15 border border-red-400/50 text-xs font-bold text-red-200">Remove</button>
@@ -1354,7 +1277,34 @@ function callAndroidBridge(method, ...args) {
       return entries.map(([label, qty]) => `<button type="button" onclick="${scope === 'serve' ? `jumpToServeCourse('${escapeHtml(label)}')` : `jumpToCourseSection('${escapeHtml(label)}','${escapeHtml(scope)}')`}" title="Jump to ${escapeHtml(label)} orders" class="px-2.5 py-1 rounded-lg bg-card border border-brass/35 text-xs font-extrabold text-brassSoft hover:bg-brass/15 hover:border-brass transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-brass">${escapeHtml(label)}: <strong class="text-ink">${qty}</strong> <span aria-hidden="true">↘</span></button>`).join('');
     }
 
-    function renderAllergyOverviewHtml(tables, heading = 'ALLERGY / SPECIAL INSTRUCTIONS') {
+    function toggleAllTablesTotals(button) {
+      const panel = button?.parentElement?.querySelector('[data-all-tables-panel]');
+      if (!panel) return;
+      const opening = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !opening);
+      button.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      const mark = button.querySelector('span');
+      if (mark) mark.textContent = opening ? '－' : '＋';
+    }
+
+    function renderAllTablesOrderOverviewHtml(heading = 'ALL TABLES — LIVE ORDER TOTALS') {
+      const activeTables = appState.tables.filter(t => t.seats.some(seat => seat.orders.length));
+      const allOrders = appState.tables.flatMap(t => t.seats.flatMap(seat => seat.orders));
+      const lineKeys = new Set();
+      appState.tables.forEach(t => t.seats.forEach(seat => seat.orders.forEach(o => {
+        lineKeys.add(`${t.id}::${seat.id}::${o.menuId || o.name}::${o.specialRequest ? 'special' : 'menu'}::${o.note || ''}`);
+      })));
+      const tableRows = activeTables.map(t => {
+        const orders = t.seats.flatMap(seat => seat.orders);
+        const lines = new Set();
+        t.seats.forEach(seat => seat.orders.forEach(o => lines.add(`${seat.id}::${o.menuId || o.name}::${o.specialRequest ? 'special' : 'menu'}::${o.note || ''}`)));
+        return `<div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/10 last:border-0"><span class="font-bold text-ink">${escapeHtml(t.name || 'Table')}</span><span class="text-xs text-brassSoft font-bold">${lines.size} orders • ${orders.length} qty</span></div>`;
+      }).join('');
+      const categoryBadges = renderCourseCountBadgesHtml(allOrders);
+      return `<div class="fixed bottom-4 right-3 z-[9999] flex flex-col items-end gap-2"><section data-all-tables-panel class="hidden w-[min( min(92vw,360px),360px)] max-h-[62vh] overflow-y-auto p-3 rounded-xl bg-slate-900 border border-amber-400/50 shadow-2xl space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase tracking-wide font-extrabold text-amber-200">${escapeHtml(heading)}</div><span class="text-[10px] text-muted">Live</span></div><div class="grid grid-cols-3 gap-2"><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Tables</div><div class="text-lg font-extrabold text-ink">${activeTables.length}</div></div><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Orders</div><div class="text-lg font-extrabold text-ink">${lineKeys.size}</div></div><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Qty</div><div class="text-lg font-extrabold text-ink">${allOrders.length}</div></div></div><div class="flex flex-wrap gap-1.5">${categoryBadges || '<span class="text-xs text-muted">No category orders yet.</span>'}</div>${tableRows ? `<div class="pt-1">${tableRows}</div>` : '<div class="text-xs text-muted">No orders yet.</div>'}</section><button type="button" onclick="toggleAllTablesTotals(this)" aria-expanded="false" class="px-3 py-2 rounded-full bg-amber-300 text-slate-900 border border-amber-100 shadow-lg text-[11px] font-extrabold tracking-wide cursor-pointer active:scale-95">LIVE ORDERS</button></div>`;
+    }
+
+    function renderAllergyOverviewHtml(tables, heading = 'ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES') {
       const entries = [];
       (tables || []).forEach(t => (t.seatNotes || []).forEach((n, noteIndex) => {
         const seat = (t.seats || []).find(s => s.id === n.seatId);
@@ -1371,11 +1321,47 @@ function callAndroidBridge(method, ...args) {
         if (note) entries.push({ tableName: h.tableName || 'Table', seatLabel: n.seatLabel || 'Seat', guestName: n.guestName || 'Guest', note, timestamp: h.timestamp || '' });
       }));
       if (!entries.length) return '';
-      return `<section class="p-3 rounded-xl bg-amber-500/10 border-2 border-amber-400/60 text-amber-100 space-y-2"><div class="text-xs font-extrabold uppercase tracking-wide text-amber-200">⚠ SAVED ALLERGY / SPECIAL INSTRUCTIONS</div>${entries.map(e => `<div class="p-2 rounded-lg bg-card/70 border border-amber-300/20"><div class="text-xs font-extrabold text-amber-100">${escapeHtml(e.tableName)} • ${escapeHtml(e.seatLabel)} — ${escapeHtml(e.guestName)}</div><div class="text-[10px] text-amber-200/80">${escapeHtml(e.timestamp)}</div><div class="mt-1 text-xs whitespace-pre-wrap break-words">${escapeHtml(e.note)}</div></div>`).join('')}</section>`;
+      return `<section class="p-3 rounded-xl bg-amber-500/10 border-2 border-amber-400/60 text-amber-100 space-y-2"><div class="text-xs font-extrabold uppercase tracking-wide text-amber-200">⚠ SAVED ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${entries.map(e => `<div class="p-2 rounded-lg bg-card/70 border border-amber-300/20"><div class="text-xs font-extrabold text-amber-100">${escapeHtml(e.tableName)} • ${escapeHtml(e.seatLabel)} — ${escapeHtml(e.guestName)}</div><div class="text-[10px] text-amber-200/80">${escapeHtml(e.timestamp)}</div><div class="mt-1 text-xs whitespace-pre-wrap break-words">${escapeHtml(e.note)}</div></div>`).join('')}</section>`;
+    }
+
+    function openCurrentGuestOrdersModal() {
+      const table = getActiveTable();
+      const seat = getActiveSeat(table);
+      const orders = seat?.orders || [];
+      const notes = (table.seatNotes || []).filter(n => n.seatId === seat?.id).map(n => String(n.note || '').trim()).filter(Boolean);
+      const grouped = new Map();
+      orders.forEach(o => {
+        const key = `${o.name}::${o.note || ''}::${Boolean(o.servedAtGuest)}`;
+        if (!grouped.has(key)) grouped.set(key, { ...o, qty: 0 });
+        grouped.get(key).qty += 1;
+      });
+      const groupedByCourse = new Map();
+      Array.from(grouped.values()).forEach(o => {
+        const course = classifyCourse(o.menuId, o.name, o.requestType);
+        if (!groupedByCourse.has(course.key)) groupedByCourse.set(course.key, { rank: course.rank, items: [] });
+        groupedByCourse.get(course.key).items.push(o);
+      });
+      const orderedGuestCourses = sortCourseEntriesLeftToRight(Array.from(groupedByCourse.entries()));
+      const orderHtml = orderedGuestCourses.map(([courseName, courseData]) => {
+        const itemsHtml = courseData.items.sort((a, b) => a.name.localeCompare(b.name)).map(o => `<div class="flex items-start justify-between gap-2 py-2 border-t border-white/10"><div class="min-w-0"><div class="text-xs font-bold text-ink">${o.qty}× ${escapeHtml(o.name)}${isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : ''}</div>${o.note ? `<div class="mt-1 text-xs font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(o.note)}</u></div>` : ''}</div><span class="shrink-0 text-[10px] font-extrabold ${o.servedAtGuest ? 'text-emerald-300' : 'text-amber-200'}">${o.servedAtGuest ? 'SERVED' : 'CURRENT'}</span></div>`).join('');
+        return `<section class="space-y-1"><div class="pt-2 text-[10px] font-extrabold uppercase tracking-wide text-amber-200">${escapeHtml(courseName)}</div>${itemsHtml}</section>`;
+      }).join('');
+      const guestCard = `<section class="p-3 rounded-xl bg-parchment border border-brass/35 space-y-2"><div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2"><div><div class="text-sm font-extrabold text-brassSoft">${escapeHtml(table.name || 'Table')} • ${escapeHtml(seat?.label || 'Seat')}</div><div class="text-xs text-muted">${escapeHtml(seat?.guestName || 'Guest')}</div></div><span class="text-xs font-extrabold text-amber-200">${orders.length} QTY</span></div>${notes.length ? `<div class="p-2 rounded-lg bg-amber-400/10 border border-amber-300/40 text-xs text-amber-100"><div class="text-[9px] font-extrabold tracking-wide text-amber-200">ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${notes.map(n => `<div class="font-bold whitespace-pre-wrap break-words">${escapeHtml(n)}</div>`).join('')}</div>` : ''}${orderHtml || '<div class="py-4 text-center text-xs text-muted">No current orders for this guest yet.</div>'}</section>`;
+      openModal(`Live Guest Order — ${table.name || 'Table'} / ${seat?.label || 'Seat'}`, `<div class="space-y-3"><div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-amber-300/10 border border-amber-300/30"><span class="text-xs font-extrabold text-amber-200">CURRENT INDIVIDUAL GUEST ORDER</span><span class="text-sm font-extrabold text-amber-200">${orders.length} QTY</span></div>${guestCard}</div>`);
     }
 
     function openOrderReviewModal() {
       const allOrders = appState.tables.flatMap(t => t.seats.flatMap(s => s.orders.map(o => ({ ...o, tableName: (t.name || '').trim() || 'Table', seatLabel: (s.label || '').trim() || 'Seat', guestName: (s.guestName || '').trim() || 'Guest' }))));
+      const activeTables = appState.tables.filter(t => t.seats.some(s => s.orders.length));
+      const orderLineKeys = new Set(allOrders.map(o => `${o.tableName}::${o.seatLabel}::${o.guestName}::${o.menuId || o.name}::${o.specialRequest ? 'special' : 'menu'}::${o.note || ''}`));
+      const totalOrderLines = orderLineKeys.size;
+      const totalQuantity = allOrders.length;
+      const tableTotalsHtml = activeTables.map(t => {
+        const tableOrders = t.seats.flatMap(s => s.orders);
+        const lineKeys = new Set(tableOrders.map(o => `${o.menuId || o.name}::${o.specialRequest ? 'special' : 'menu'}::${o.note || ''}`));
+        return `<div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/10 last:border-0"><span class="font-bold text-ink">${escapeHtml(t.name || 'Table')}</span><span class="text-xs text-brassSoft font-bold">${lineKeys.size} orders • ${tableOrders.length} qty</span></div>`;
+      }).join('');
+      const allTablesSummaryHtml = `<section class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/40 space-y-2"><div class="text-xs uppercase tracking-wide font-extrabold text-amber-200">ALL TABLES — ORDER TOTAL</div><div class="grid grid-cols-3 gap-2"><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Tables</div><div class="text-lg font-extrabold text-ink">${activeTables.length}</div></div><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Total Orders</div><div class="text-lg font-extrabold text-ink">${totalOrderLines}</div></div><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Total Quantity</div><div class="text-lg font-extrabold text-ink">${totalQuantity}</div></div></div>${tableTotalsHtml ? `<div class="pt-1">${tableTotalsHtml}</div>` : '<div class="text-xs text-muted">No orders yet.</div>'}</section>`;
       const itemMap = new Map();
       for (const o of allOrders) {
         const key = o.specialRequest ? `special::${o.name}::${o.note || ''}` : (o.menuId || o.name);
@@ -1383,6 +1369,10 @@ function callAndroidBridge(method, ...args) {
         const entry = itemMap.get(key); entry.totalQty += 1;
         const seatKey = `${o.tableName} • ${o.seatLabel} (${o.guestName})`;
         entry.bySeat.set(seatKey, (entry.bySeat.get(seatKey) || 0) + 1);
+        const sourceTable = appState.tables.find(t => (t.name || '').trim() === o.tableName);
+        const sourceSeat = sourceTable?.seats.find(seat => (seat.label || '').trim() === o.seatLabel && (seat.guestName || '').trim() === o.guestName);
+        const guestNotes = sourceTable && sourceSeat ? (sourceTable.seatNotes || []).filter(n => n.seatId === sourceSeat.id).map(n => String(n.note || '').trim()).filter(Boolean) : [];
+        if (guestNotes.length) { if (!entry.seatNotes) entry.seatNotes = new Map(); entry.seatNotes.set(seatKey, guestNotes); }
         const note = (o.note || '').trim(); if (note) entry.notes.set(note, (entry.notes.get(note) || 0) + 1);
       }
       const sorted = Array.from(itemMap.values()).sort((a, b) => a.courseRank !== b.courseRank ? a.courseRank - b.courseRank : a.name.localeCompare(b.name));
@@ -1391,10 +1381,10 @@ function callAndroidBridge(method, ...args) {
       const orderedCourses = sortCourseEntriesLeftToRight(Array.from(groupedCourses.entries()));
       const courseSectionsHtml = orderedCourses.length ? orderedCourses.map(([courseName, entries]) => {
         const courseTotal = entries.reduce((sum, e) => sum + e.totalQty, 0);
-        return `<section id="${courseAnchorId(courseName)}" class="scroll-mt-4 p-4 rounded-2xl bg-parchment border border-brass/30 space-y-3"><div class="flex items-center justify-between border-b border-white/10 pb-2"><h4 class="text-sm sm:text-base font-extrabold text-brassSoft">${escapeHtml(courseName)}</h4><span class="px-3 py-1 rounded-lg bg-card border border-brass/40 text-sm font-extrabold text-ink">Total: ${courseTotal}</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${entries.map(e => `<div class="p-3 rounded-xl bg-card border border-white/10 space-y-1.5"><div class="flex items-center justify-between gap-2"><span class="text-base font-extrabold text-ink">${e.totalQty}× ${escapeHtml(e.name)}${isPremiumOrder(e.menuId, e.name) ? premiumBadgeHtml() : ''}</span><span class="text-xs font-bold text-brassSoft">${escapeHtml(e.courseKey)}</span></div><div class="flex flex-wrap gap-1.5">${Array.from(e.bySeat.entries()).map(([sKey, q]) => `<span class="px-2 py-0.5 rounded bg-parchment border border-white/10 text-xs text-muted">${escapeHtml(sKey)}: <strong class="text-ink">${q}</strong></span>`).join('')}</div>${e.notes.size ? `<div class="inline-flex flex-wrap items-center gap-1 mt-1 px-2.5 py-1 rounded-md bg-orange-400/15 border border-orange-300/70 text-brassSoft text-xs font-extrabold tracking-wide">Notes: ${Array.from(e.notes.entries()).map(([n, q]) => `${q}× ${escapeHtml(n)}`).join(' • ')}</div>` : ''}</div>`).join('')}</div></section>`;
+        return `<section id="${courseAnchorId(courseName)}" class="scroll-mt-4 p-4 rounded-2xl bg-parchment border border-brass/30 space-y-3"><div class="flex items-center justify-between border-b border-white/10 pb-2"><h4 class="text-base sm:text-lg font-extrabold text-brassSoft">${escapeHtml(courseName)}</h4><span class="px-3 py-1 rounded-lg bg-card border border-brass/40 text-sm font-extrabold text-ink">Total: ${courseTotal}</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${entries.map(e => `<div class="p-3 rounded-xl bg-card border border-white/10 space-y-1.5"><div class="flex items-center justify-between gap-2"><span class="text-base font-extrabold text-ink">${e.totalQty}× ${escapeHtml(e.name)}${isPremiumOrder(e.menuId, e.name) ? premiumBadgeHtml() : ''}</span><span class="text-xs font-bold text-brassSoft">${escapeHtml(e.courseKey)}</span></div><div class="flex flex-wrap gap-1.5">${Array.from(e.bySeat.entries()).map(([sKey, q]) => `<div class="px-2 py-1 rounded bg-parchment border border-white/10 text-xs text-muted">${escapeHtml(sKey)}: <strong class="text-ink">${q}</strong>${e.seatNotes?.has(sKey) ? `<div class="mt-1 p-1.5 rounded-md bg-red-400/15 border border-orange-400/70 text-red-100"><div class="text-[9px] font-extrabold text-red-200">⚠ ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${e.seatNotes.get(sKey).map(n => `<div class="font-bold whitespace-pre-wrap break-words">${escapeHtml(n)}</div>`).join('')}</div>` : ''}</div>`).join('')}</div>${e.notes.size ? `<div class="text-xs font-bold text-amber-200">Notes: ${Array.from(e.notes.entries()).map(([n, q]) => `${q}× ${escapeHtml(n)}`).join(' • ')}</div>` : ''}</div>`).join('')}</div></section>`;
       }).join('') : '<div class="p-6 rounded-2xl bg-parchment border border-white/10 text-center text-muted">No orders across tables yet.</div>';
       const reviewText = orderedCourses.map(([courseName, entries]) => `${courseName} (Total: ${entries.reduce((sum, e) => sum + e.totalQty, 0)})\n${entries.map(e => `  - ${e.totalQty}x ${e.name} (${Array.from(e.bySeat.entries()).map(([s, q]) => `${s}: ${q}`).join(', ')})`).join('\n')}`).join('\n\n');
-      openModal(`Order Review — All Tables (${allOrders.length} items)`, `<div class="space-y-4">${renderAllergyOverviewHtml(appState.tables)}<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-card border border-brass/30"><div class="flex flex-wrap gap-2">${renderCourseCountBadgesHtml(allOrders)}</div><button type="button" onclick="copyReviewText()" class="px-3 py-1.5 rounded-lg bg-brass text-slateNavy text-[10px] sm:text-xs font-extrabold cursor-pointer">Copy Review</button></div><textarea id="reviewCopySource" class="hidden">${escapeHtml(reviewText)}</textarea><div class="space-y-3">${courseSectionsHtml}</div></div>`);
+      openModal(`Order Review — All Tables (${allOrders.length} items)`, `<div class="space-y-4">${renderAllTablesOrderOverviewHtml()}<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-card border border-brass/30"><div class="flex flex-wrap gap-2">${renderCourseCountBadgesHtml(allOrders)}</div><button type="button" onclick="copyReviewText()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">Copy Review</button></div><textarea id="reviewCopySource" class="hidden">${escapeHtml(reviewText)}</textarea><div class="space-y-3">${courseSectionsHtml}</div></div>`);
     }
     function copyReviewText() {
       const ta = document.getElementById('reviewCopySource'); if (!ta) return;
@@ -1423,7 +1413,8 @@ function callAndroidBridge(method, ...args) {
     let serveViewMode = 'seat';
     function setServeViewMode(mode) { serveViewMode = mode === 'course' ? 'course' : 'seat'; openServeModal(); }
     function openServeModal() {
-      const table = getActiveTable(); const allOrders = table.seats.flatMap(s => s.orders);
+      const table = getActiveTable(); const tableOrders = table.seats.flatMap(s => s.orders);
+      const allOrders = appState.tables.flatMap(t => t.seats.flatMap(s => s.orders));
       const pendingPickupCount = allOrders.filter(o => !o.served && !o.servedAtGuest).length;
       const pickedUpNotServedCount = allOrders.filter(o => o.served && !o.servedAtGuest).length;
       const servedGuestCount = allOrders.filter(o => Boolean(o.servedAtGuest)).length;
@@ -1439,11 +1430,11 @@ function callAndroidBridge(method, ...args) {
         const badgeClass = isServed ? 'bg-emerald-400/15 text-emerald-300' : (isPicked ? 'bg-sky-400/15 text-sky-200' : 'bg-amber-400/15 text-amber-200');
         const badgeText = isServed ? 'SERVED' : (isPicked ? 'PICKED UP' : 'NOT PICKED UP');
         const courseName = classifyCourse(o.menuId, o.name, o.requestType).key;
-        return `<div data-course-anchor="serve-${courseAnchorId(courseName)}" class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-card/80 border ${isServed ? 'border-emerald-400/30' : (isPicked ? 'border-sky-400/35' : 'border-amber-400/35')} text-xs sm:text-sm"><div class="min-w-0 flex-1"><div class="font-bold ${isServed ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</div>${getMenuItemTagsHtml(menuItems.find(m => m.id === o.menuId))}${getSeatNotesFor(table, s.id).length ? `<div class="mt-1 p-1.5 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-red-200">⚠ GUEST ALLERGY / DIETARY RESTRICTIONS</div>${getSeatNotesFor(table, s.id).map(n => `<div class="text-[11px] sm:text-xs whitespace-pre-wrap break-words">${escapeHtml(n.note)}</div>`).join('')}</div>` : ''}${o.note ? `<div class="mt-1 text-sm font-extrabold tracking-wide text-brassSoft whitespace-pre-wrap break-words">${escapeHtml(o.note)}</div>` : ''}${isPicked && !isServed ? `<button type="button" onclick="undoPickupFromServeView('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" title="Click to undo pickup" class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass} underline decoration-dotted underline-offset-2 cursor-pointer hover:bg-amber-400/20">PICKED UP</button>` : `<span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass}">${badgeText}</span>`}</div><div class="shrink-0">${!isServed ? `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',true); openServeModal();" title="Mark this item as served (also records pickup if not yet marked)" class="px-3 py-2 rounded-xl bg-emerald-400 text-slateNavy hover:bg-emerald-300 active:scale-95 font-extrabold text-xs cursor-pointer">Mark Served</button>` : `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',false); openServeModal();" class="px-3 py-2 rounded-xl bg-parchment border border-amber-400/40 text-amber-200 font-bold text-xs">Un-Serve</button>`}</div></div>`;
+        return `<div data-course-anchor="serve-${courseAnchorId(courseName)}" class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-card/80 border ${isServed ? 'border-emerald-400/30' : (isPicked ? 'border-sky-400/35' : 'border-amber-400/35')} text-xs sm:text-sm"><div class="min-w-0 flex-1"><div class="font-bold ${isServed ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</div>${getMenuItemTagsHtml(menuItems.find(m => m.id === o.menuId))}${getSeatNotesFor(table, s.id).length ? `<div class="mt-1 p-1.5 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-red-200">⚠ GUEST ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${getSeatNotesFor(table, s.id).map(n => `<div class="text-sm sm:text-base font-extrabold whitespace-pre-wrap break-words"><u>${escapeHtml(n.note)}</u></div>`).join('')}</div>` : ''}${o.note ? `<div class="mt-1 text-sm font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(o.note)}</u></div>` : ''}${isPicked && !isServed ? `<button type="button" onclick="undoPickupFromServeView('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" title="Click to undo pickup" class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass} underline decoration-dotted underline-offset-2 cursor-pointer hover:bg-amber-400/20">PICKED UP</button>` : `<span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass}">${badgeText}</span>`}</div><div class="shrink-0">${!isServed ? `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',true); openServeModal();" title="Mark this item as served (also records pickup if not yet marked)" class="px-3 py-2 rounded-xl bg-emerald-400 text-slateNavy hover:bg-emerald-300 active:scale-95 font-extrabold text-xs cursor-pointer">Mark Served</button>` : `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',false); openServeModal();" class="px-3 py-2 rounded-xl bg-parchment border border-amber-400/40 text-amber-200 font-bold text-xs">Un-Serve</button>`}</div></div>`;
       };
       let servingContent = '';
       if (serveViewMode === 'seat') {
-        servingContent = `<div class="grid grid-cols-1 md:grid-cols-2 gap-2">${table.seats.map((s, index) => {
+        servingContent = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${table.seats.map((s, index) => {
           const seatUnserved = s.orders.filter(o => !o.servedAtGuest).length;
           const seatServed = s.orders.length - seatUnserved;
           const sorted = [...s.orders].sort((a,b) => { const ca=classifyCourse(a.menuId,a.name,a.requestType), cb=classifyCourse(b.menuId,b.name,b.requestType); return ca.rank !== cb.rank ? ca.rank-cb.rank : a.name.localeCompare(b.name); });
@@ -1460,7 +1451,7 @@ function callAndroidBridge(method, ...args) {
       }
       openModal(`Serve View — ${table.name}`, `
         <div class="space-y-4">
-          ${renderAllergyOverviewHtml([table])}
+          ${renderAllTablesOrderOverviewHtml()}
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10"><div class="flex flex-wrap items-center gap-1.5"><span class="text-xs font-bold uppercase tracking-wider text-muted mr-1">Tables:</span>${tableTabsHtml}</div><button type="button" onclick="openKitchenPickupModal()" class="px-4 py-2 rounded-xl bg-parchment border border-brass text-brassSoft font-extrabold text-xs sm:text-sm shrink-0">Kitchen Pickup (${allPendingPickupCount}) →</button></div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"><div class="p-2.5 rounded-xl bg-card border border-brass/30"><div class="text-[10px] text-muted font-bold">TOTAL ITEMS</div><div class="text-xl font-extrabold text-ink">${allOrders.length}</div></div><div class="p-2.5 rounded-xl bg-card border border-amber-400/30"><div class="text-[10px] text-amber-200 font-bold">NOT PICKED UP</div><div class="text-xl font-extrabold text-amber-200">${pendingPickupCount}</div></div><div class="p-2.5 rounded-xl bg-card border border-sky-400/30"><div class="text-[10px] text-sky-200 font-bold">PICKED UP</div><div class="text-xl font-extrabold text-sky-200">${pickedUpNotServedCount}</div></div><div class="p-2.5 rounded-xl bg-card border border-emerald-400/30"><div class="text-[10px] text-emerald-300 font-bold">SERVED</div><div class="text-xl font-extrabold text-emerald-300">${servedGuestCount}</div></div></div>
           <div class="flex flex-wrap items-center justify-between gap-2">${modeTabs}<button type="button" onclick="markAllPickedUpAsServed()" class="px-3 py-2 rounded-xl bg-brass text-slateNavy font-extrabold text-xs">Mark Picked Up as Served</button></div>
@@ -1485,10 +1476,10 @@ function callAndroidBridge(method, ...args) {
       const orderedPickupCourses = sortCourseEntriesLeftToRight(Array.from(groupedCourses.entries()));
       const itemsHtml = orderedPickupCourses.length ? orderedPickupCourses.map(([courseName, entries]) => {
         const courseTotal = entries.reduce((sum, e) => sum + e.totalQty, 0);
-        return `<section id="${courseAnchorId(courseName)}" class="lg:col-span-2 scroll-mt-4 p-3 rounded-xl bg-parchment border border-brass/30 space-y-2"><div class="flex items-center justify-between border-b border-white/10 pb-2"><h4 class="text-sm sm:text-base font-extrabold text-brassSoft">${escapeHtml(courseName)}</h4><span class="px-2.5 py-1 rounded-lg bg-card border border-brass/40 text-[10px] sm:text-xs font-extrabold text-ink">${courseTotal} pending</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-2">${entries.map(entry => `<div class="p-2.5 rounded-lg bg-card border border-white/10 space-y-2"><div class="font-extrabold text-sm sm:text-base text-ink">${entry.totalQty}× ${escapeHtml(entry.name)}${entry.menuId === 'special_request' ? '<span class="ml-2 px-2 py-0.5 rounded bg-amber-400/15 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(entry.menuId, entry.name) ? premiumBadgeHtml() : '')}</div>${getMenuItemTagsHtml(menuItems.find(m => m.id === entry.menuId))}<div class="space-y-1">${entry.seats.map(o => `<label class="flex items-center justify-between gap-2 p-1.5 sm:p-2 rounded-lg bg-parchment border border-white/10 cursor-pointer text-[11px] sm:text-xs"><span class="text-muted block min-w-0 flex-1"><strong class="block text-white text-[11px] sm:text-xs leading-snug">${escapeHtml(o.tableName)} • ${escapeHtml(o.seatLabel)} (${escapeHtml(o.guestName)})</strong>${getSeatNotesHtmlForOrder(o)}${o.note ? `<span class="inline-flex w-fit max-w-full mt-1.5 px-2.5 py-1 rounded-md bg-orange-400/15 border border-orange-300/70 text-brassSoft text-[11px] font-black uppercase tracking-wider whitespace-pre-wrap break-words shadow-sm">${escapeHtml(o.note)}</span>` : ''}</span><span class="inline-flex items-center gap-1 shrink-0 font-bold text-emerald-300 text-[10px] sm:text-xs"><input type="checkbox" onchange="toggleOrderServedForTable('${escapeHtml(o.tableId)}','${escapeHtml(o.seatId)}','${escapeHtml(o.uid)}',this.checked); openKitchenPickupModal();" class="w-3.5 h-3.5 accent-emerald-400 cursor-pointer" />Mark Picked Up</span></label>`).join('')}</div></div>`).join('')}</div></section>`;
+        return `<section id="${courseAnchorId(courseName)}" class="lg:col-span-2 scroll-mt-4 p-4 rounded-2xl bg-parchment border border-brass/30 space-y-3"><div class="flex items-center justify-between border-b border-white/10 pb-2"><h4 class="text-base sm:text-lg font-extrabold text-brassSoft">${escapeHtml(courseName)}</h4><span class="px-3 py-1 rounded-lg bg-card border border-brass/40 text-xs sm:text-sm font-extrabold text-ink">${courseTotal} pending</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${entries.map(entry => `<div class="p-3.5 rounded-xl bg-card border border-white/10 space-y-2.5"><div class="font-extrabold text-base text-ink">${entry.totalQty}× ${escapeHtml(entry.name)}${entry.menuId === 'special_request' ? '<span class="ml-2 px-2 py-0.5 rounded bg-amber-400/15 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(entry.menuId, entry.name) ? premiumBadgeHtml() : '')}</div>${getMenuItemTagsHtml(menuItems.find(m => m.id === entry.menuId))}<div class="space-y-1.5">${entry.seats.map(o => `<label class="flex items-center justify-between gap-2 p-2 rounded-lg bg-parchment border border-white/10 cursor-pointer text-xs sm:text-sm"><span class="text-muted"><strong class="text-brassSoft">${escapeHtml(o.tableName)} • ${escapeHtml(o.seatLabel)} (${escapeHtml(o.guestName)})</strong>${getSeatNotesHtmlForOrder(o)}${o.note ? `<span class="block mt-1 text-sm font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(o.note)}</u></span>` : ''}</span><span class="inline-flex items-center gap-1.5 shrink-0 font-bold text-emerald-300"><input type="checkbox" onchange="toggleOrderServedForTable('${escapeHtml(o.tableId)}','${escapeHtml(o.seatId)}','${escapeHtml(o.uid)}',this.checked); openKitchenPickupModal();" class="w-4 h-4 accent-emerald-400 cursor-pointer" />Mark Picked Up</span></label>`).join('')}</div></div>`).join('')}</div></section>`;
       }).join('') : '<div class="lg:col-span-2 p-6 rounded-2xl bg-parchment border border-white/10 text-center text-muted">No pending kitchen pickups.</div>';
-      const pickedUpHtml = pickedUpOrders.length ? pickedUpOrders.map(o => `<div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-parchment border border-emerald-400/25 text-[11px] sm:text-xs"><div><span class="font-bold text-emerald-300">${escapeHtml(o.name)}</span>${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}<span class="text-muted"> — ${escapeHtml(o.tableName)} • ${escapeHtml(o.seatLabel)} (${escapeHtml(o.guestName)})</span></div><button type="button" onclick="toggleOrderServedForTable('${escapeHtml(o.tableId)}','${escapeHtml(o.seatId)}','${escapeHtml(o.uid)}',false); openKitchenPickupModal();" class="px-2.5 py-1 rounded-lg bg-card border border-amber-400/35 text-xs font-bold text-amber-200 cursor-pointer">Undo Pickup</button></div>`).join('') : '<div class="text-xs text-muted">No items picked up yet.</div>';
-      openModal(`Kitchen Pickup (${pendingOrders.length} pending)`, `<div class="space-y-3"><div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-card border border-brass/30"><div class="flex flex-wrap gap-2">${renderCourseCountBadgesHtml(pendingOrders)}</div><div class="flex items-center gap-1.5"><button type="button" onclick="markAllPendingPickedUp()" class="px-3 py-1.5 rounded-lg bg-emerald-400 text-slateNavy text-[10px] sm:text-xs font-extrabold cursor-pointer">Mark All Picked Up</button><button type="button" onclick="openServeModal()" class="px-3 py-1.5 rounded-lg bg-brass text-slateNavy text-[10px] sm:text-xs font-extrabold cursor-pointer">Serve View →</button></div></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-2">${itemsHtml}</div><div class="p-3 rounded-xl bg-card border border-white/10 space-y-2"><h4 class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">Picked Up (${pickedUpOrders.length})</h4><div class="space-y-1.5">${pickedUpHtml}</div></div></div>`);
+      const pickedUpHtml = pickedUpOrders.length ? pickedUpOrders.map(o => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-parchment border border-emerald-400/25 text-xs sm:text-sm"><div><span class="font-bold text-emerald-300">${escapeHtml(o.name)}</span>${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}<span class="text-muted"> — ${escapeHtml(o.tableName)} • ${escapeHtml(o.seatLabel)} (${escapeHtml(o.guestName)})</span></div><button type="button" onclick="toggleOrderServedForTable('${escapeHtml(o.tableId)}','${escapeHtml(o.seatId)}','${escapeHtml(o.uid)}',false); openKitchenPickupModal();" class="px-2.5 py-1 rounded-lg bg-card border border-amber-400/35 text-xs font-bold text-amber-200 cursor-pointer">Undo Pickup</button></div>`).join('') : '<div class="text-xs text-muted">No items picked up yet.</div>';
+      openModal(`Kitchen Pickup (${pendingOrders.length} pending)`, `<div class="space-y-4">${renderAllTablesOrderOverviewHtml()}<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-card border border-brass/30"><div class="flex flex-wrap gap-2">${renderCourseCountBadgesHtml(pendingOrders)}</div><div class="flex items-center gap-2"><button type="button" onclick="markAllPendingPickedUp()" class="px-4 py-2 rounded-xl bg-emerald-400 text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">Mark All Picked Up</button><button type="button" onclick="openServeModal()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">Serve View →</button></div></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${itemsHtml}</div><div class="p-4 rounded-2xl bg-card border border-white/10 space-y-2"><h4 class="text-sm font-extrabold text-emerald-300 uppercase tracking-wider">Picked Up (${pickedUpOrders.length})</h4><div class="space-y-1.5">${pickedUpHtml}</div></div></div>`);
     }
     function markAllPendingPickedUp() {
       let count = 0;
@@ -1528,9 +1519,9 @@ function callAndroidBridge(method, ...args) {
       const rows = table.seats.map(s => {
         const sub = s.orders.reduce((a, o) => a + (Number(o.price) || 0), 0);
         const seatNotes = (table.seatNotes || []).filter(n => n.seatId === s.id);
-        return `<div class="p-3 rounded-xl bg-parchment border border-white/10 space-y-1.5"><div class="flex justify-between font-bold text-brassSoft"><span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${formatMoney(sub)}</span></div>${seatNotes.map(n => `<div class="p-2 rounded-lg bg-amber-500/10 border border-amber-400/25 text-xs text-amber-200"><strong>Allergy / Guest Note:</strong> ${escapeHtml(n.note)}</div>`).join('')}${s.orders.length ? s.orders.map(o => `<div data-course-anchor="pos-${courseAnchorId(classifyCourse(o.menuId, o.name, o.requestType).key)}" class="flex justify-between text-xs text-ink"><span>${o.specialRequest ? '<strong class="text-amber-200">[SPECIAL REQUEST]</strong> ' : ''}${escapeHtml(o.name)}${o.note ? ` <strong class="text-brassSoft font-extrabold">(${escapeHtml(o.note)})</strong>` : ''}</span><span>${formatMoney(o.price)}</span></div>`).join('') : '<div class="text-xs text-muted">No items</div>'}</div>`;
+        return `<div class="p-3 rounded-xl bg-parchment border border-white/10 space-y-1.5"><div class="flex justify-between font-bold text-brassSoft"><span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${formatMoney(sub)}</span></div>${s.orders.length ? s.orders.map(o => `<div data-course-anchor="pos-${courseAnchorId(classifyCourse(o.menuId, o.name, o.requestType).key)}" class="text-xs text-ink border-t border-white/10 pt-2"><div class="flex justify-between gap-2"><span class="min-w-0">${o.specialRequest ? '<strong class="text-amber-200">[SPECIAL REQUEST]</strong> ' : ''}${escapeHtml(o.name)}${o.note ? `<div class="mt-1 text-sm font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(o.note)}</u></div>` : ''}</span><span class="shrink-0">${formatMoney(o.price)}</span></div>${seatNotes.length ? `<div class="mt-1.5 p-2 rounded-lg bg-red-400/15 border border-orange-400/70 text-red-100"><div class="text-[10px] font-extrabold uppercase tracking-wide text-red-200">⚠ ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${seatNotes.map(n => `<div class="mt-0.5 text-sm font-extrabold whitespace-pre-wrap break-words"><u>${escapeHtml(n.note)}</u></div>`).join('')}</div>` : ''}</div>`).join('') : '<div class="text-xs text-muted">No items</div>'}</div>`;
       }).join('');
-      openModal(`POS Summary — ${table.name}`, `<div class="space-y-4">${renderAllergyOverviewHtml([table])}<div class="flex flex-wrap gap-1.5 p-2.5 rounded-xl bg-card border border-brass/25">${renderCourseCountBadgesHtml(table.seats.flatMap(s => s.orders), 'pos')}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-2">${rows}</div><div class="p-4 rounded-2xl bg-card border border-brass/30 space-y-1.5 text-sm"><div class="flex justify-between text-muted"><span>Subtotal</span><span>${formatMoney(totals.subtotal)}</span></div><div class="flex justify-between text-muted"><span>Discount (${totals.discPct}%)</span><span>-${formatMoney(totals.discountAmount)}</span></div><div class="flex justify-between text-base font-extrabold text-brassSoft"><span>Table Total</span><span>${formatMoney(totals.discountedTotal)}</span></div><div class="flex justify-between text-xs text-muted"><span>Est. Gratuity (${totals.gratPct}%)</span><span>${formatMoney(totals.gratuityAmount)}</span></div><div class="flex justify-between items-center pt-2 mt-1 border-t border-brass/30 text-lg font-extrabold text-emerald-300"><span>Grand Total (Including Gratuity)</span><span>${formatMoney(totals.grandTotal)}</span></div></div></div>`);
+      openModal(`POS Summary — ${table.name}`, `<div class="space-y-4">${renderAllTablesOrderOverviewHtml()}<div class="flex flex-wrap gap-1.5 p-2.5 rounded-xl bg-card border border-brass/25">${renderCourseCountBadgesHtml(table.seats.flatMap(s => s.orders), 'pos')}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${rows}</div><div class="p-4 rounded-2xl bg-card border border-brass/30 space-y-1.5 text-sm"><div class="flex justify-between text-muted"><span>Subtotal</span><span>${formatMoney(totals.subtotal)}</span></div><div class="flex justify-between text-muted"><span>Discount (${totals.discPct}%)</span><span>-${formatMoney(totals.discountAmount)}</span></div><div class="flex justify-between text-base font-extrabold text-brassSoft"><span>Table Total</span><span>${formatMoney(totals.discountedTotal)}</span></div><div class="flex justify-between text-xs text-muted"><span>Est. Gratuity (${totals.gratPct}%)</span><span>${formatMoney(totals.gratuityAmount)}</span></div><div class="flex justify-between items-center pt-2 mt-1 border-t border-brass/30 text-lg font-extrabold text-emerald-300"><span>Grand Total (Including Gratuity)</span><span>${formatMoney(totals.grandTotal)}</span></div></div></div>`);
     }
     function openHistoryModal() {
       const listHtml = orderHistory.length ? orderHistory.map((h, idx) => `
@@ -1578,7 +1569,7 @@ function callAndroidBridge(method, ...args) {
 
     function openPolicyModal() {
       const defGrat = loadDefaultGratuity();
-      openModal('Dining Policy & Default Gratuity', `<div class="space-y-4"><div class="p-4 rounded-2xl bg-parchment border border-white/10 space-y-2"><label for="defaultGratuityInput" class="block text-sm font-bold text-brassSoft">Gratuity Rate (%)</label><input id="defaultGratuityInput" type="number" min="0" max="50" step="1" value="${defGrat}" class="w-32 px-3 py-2 rounded-xl bg-card border border-brass/35 text-ink font-bold" /><p class="text-xs text-muted">Saving this rate updates the menu price breakdown and all existing tables. You can still adjust a table's rate separately from the Order Pad.</p></div><div class="flex flex-wrap justify-end gap-2"><button type="button" onclick="savePolicySettings(true)" class="px-3 py-1.5 rounded-lg bg-brass text-slateNavy text-[10px] sm:text-xs font-extrabold cursor-pointer">Save Gratuity Rate</button></div></div>`);
+      openModal('Dining Policy & Default Gratuity', `<div class="space-y-4"><div class="p-4 rounded-2xl bg-parchment border border-white/10 space-y-2"><label for="defaultGratuityInput" class="block text-sm font-bold text-brassSoft">Gratuity Rate (%)</label><input id="defaultGratuityInput" type="number" min="0" max="50" step="1" value="${defGrat}" class="w-32 px-3 py-2 rounded-xl bg-card border border-brass/35 text-ink font-bold" /><p class="text-xs text-muted">Saving this rate updates the menu price breakdown and all existing tables. You can still adjust a table's rate separately from the Order Pad.</p></div><div class="flex flex-wrap justify-end gap-2"><button type="button" onclick="savePolicySettings(true)" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">Save Gratuity Rate</button></div></div>`);
     }
     function savePolicySettings(applyToAll) {
       const val = Math.max(0, Math.min(50, Number(document.getElementById('defaultGratuityInput')?.value) || 0));
@@ -1725,7 +1716,7 @@ document.addEventListener('fullscreenchange', () => {
       const grid = document.getElementById('seatGrid'); if (!grid) return;
       grid.innerHTML = table.seats.map(s => {
         const isActive = s.id === table.activeSeatId;
-        return `<div onclick="selectSeat('${escapeHtml(s.id)}')" class="seat-pill p-3 rounded-xl border cursor-pointer space-y-2 ${isActive ? 'bg-parchment border-brass ring-1 ring-brass/60' : 'bg-card border-white/10 hover:border-brass/40'}"><div class="flex items-center justify-between gap-2"><input type="text" value="${escapeHtml(s.label)}" onclick="event.stopPropagation()" oninput="updateSeatLabel('${escapeHtml(s.id)}', this.value)" class="w-24 px-2 py-0.5 rounded-lg bg-slateNavy/80 border border-white/10 text-xs font-extrabold text-brassSoft focus:outline-none focus:border-brass" /><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-md bg-slateNavy/80 text-[11px] font-bold text-ink">${s.orders.length} items</span>${table.seats.length > 1 ? `<button type="button" onclick="event.stopPropagation(); removeSeat('${escapeHtml(s.id)}')" title="Remove seat" class="px-1.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/30 text-[11px] font-bold text-rose-200 hover:bg-rose-500/30 cursor-pointer">✕</button>` : ''}</div></div><input type="text" value="${escapeHtml(s.guestName)}" onclick="event.stopPropagation()" oninput="updateGuestName('${escapeHtml(s.id)}', this.value)" placeholder="Guest name" class="w-full px-2.5 py-1 rounded-lg bg-slateNavy/80 border border-white/10 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brass" />${getSeatNotesFor(table, s.id).length ? `<div class="p-2 rounded-lg bg-rose-500/10 border border-rose-400/40 text-[11px] text-rose-200"><strong>⚠ ALLERGY / SPECIAL NOTE</strong>${getSeatNotesFor(table, s.id).map(n => { const noteIndex = table.seatNotes.indexOf(n); return `<div class="mt-1 whitespace-pre-wrap break-words">${escapeHtml(n.note)}</div><button type="button" onclick="event.stopPropagation(); editSeatNote('${escapeHtml(table.id)}', ${noteIndex})" class="mt-1 px-2 py-1 rounded-md bg-brass text-slateNavy text-[10px] font-extrabold">Edit Note</button>`; }).join('')}</div>` : ''}</div>`;
+        return `<div onclick="selectSeat('${escapeHtml(s.id)}')" class="seat-pill p-3 rounded-xl border cursor-pointer space-y-2 ${isActive ? 'bg-parchment border-brass ring-1 ring-brass/60' : 'bg-card border-white/10 hover:border-brass/40'}"><div class="flex items-center justify-between gap-2"><input type="text" value="${escapeHtml(s.label)}" onclick="event.stopPropagation()" oninput="updateSeatLabel('${escapeHtml(s.id)}', this.value)" class="w-24 px-2 py-0.5 rounded-lg bg-slateNavy/80 border border-white/10 text-xs font-extrabold text-brassSoft focus:outline-none focus:border-brass" /><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-md bg-slateNavy/80 text-[11px] font-bold text-ink">${s.orders.length} items</span>${table.seats.length > 1 ? `<button type="button" onclick="event.stopPropagation(); removeSeat('${escapeHtml(s.id)}')" title="Remove seat" class="px-1.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/30 text-[11px] font-bold text-rose-200 hover:bg-rose-500/30 cursor-pointer">✕</button>` : ''}</div></div><input type="text" value="${escapeHtml(s.guestName)}" onclick="event.stopPropagation()" oninput="updateGuestName('${escapeHtml(s.id)}', this.value)" placeholder="Guest name" class="w-full px-2.5 py-1 rounded-lg bg-slateNavy/80 border border-white/10 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brass" />${getSeatNotesFor(table, s.id).length ? `<div class="p-2 rounded-lg bg-rose-500/10 border border-rose-400/40 text-[11px] text-rose-200"><strong>⚠ ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</strong>${getSeatNotesFor(table, s.id).map(n => { const noteIndex = table.seatNotes.indexOf(n); return `<div class="mt-1 text-sm font-extrabold whitespace-pre-wrap break-words"><u>${escapeHtml(n.note)}</u></div><button type="button" onclick="event.stopPropagation(); editSeatNote('${escapeHtml(table.id)}', ${noteIndex})" class="mt-1 px-2 py-1 rounded-md bg-brass text-slateNavy text-[10px] font-extrabold">Edit Note</button>`; }).join('')}</div>` : ''}</div>`;
       }).join('');
     }
     function getMenuPriceWithGratuity(price) {
@@ -1791,7 +1782,7 @@ document.addEventListener('fullscreenchange', () => {
       const activeSeatNotes = getSeatNotesFor(table, seat.id);
       const filtered = appState.activeCategory === 'All' ? menuItems : menuItems.filter(m => m.category === appState.activeCategory);
       const grid = document.getElementById('menuGrid'); if (!grid) return;
-      grid.innerHTML = `${activeSeatNotes.length ? `<div class="col-span-full p-3 rounded-xl bg-rose-500/10 border-2 border-rose-400/60 text-rose-100"><div class="font-extrabold text-sm">⚠ CHECK ALLERGY / SPECIAL INSTRUCTIONS — ${escapeHtml(seat.label)} (${escapeHtml(seat.guestName)})</div>${activeSeatNotes.map(n => `<div class="mt-1 text-xs whitespace-pre-wrap break-words">${escapeHtml(n.note)}</div>`).join('')}<div class="mt-1 text-[10px] font-bold uppercase tracking-wide">Review before adding any menu item</div></div>` : ''}${filtered.map(item => {
+      grid.innerHTML = `${activeSeatNotes.length ? `<div class="col-span-full p-3 rounded-xl bg-rose-500/10 border-2 border-rose-400/60 text-rose-100"><div class="font-extrabold text-sm">⚠ CHECK ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES — ${escapeHtml(seat.label)} (${escapeHtml(seat.guestName)})</div>${activeSeatNotes.map(n => `<div class="mt-1 text-sm font-extrabold whitespace-pre-wrap break-words"><u>${escapeHtml(n.note)}</u></div>`).join('')}<div class="mt-1 text-[10px] font-bold uppercase tracking-wide">Review before adding any menu item</div></div>` : ''}${filtered.map(item => {
         const qty = seat.orders.filter(o => o.menuId === item.id).length;
         const fallbackImg = `https://placehold.co/600x320/12243c/f0d77f?text=${encodeURIComponent(item.name)}`;
         const searchText = `${item.name} ${item.category} ${item.description || ''}`.toLowerCase();
@@ -1828,7 +1819,7 @@ document.addEventListener('fullscreenchange', () => {
       const allTablesTotalQty = appState.tables.reduce((tSum, t) => tSum + t.seats.reduce((sSum, s) => sSum + s.orders.length, 0), 0);
       const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
       setText('summaryMeta', `${table.name} • ${allTableOrders.length} items`);
-      const allergyOverview = document.getElementById('summaryAllergyOverview'); if (allergyOverview) allergyOverview.innerHTML = renderAllergyOverviewHtml([table]);
+      const allergyOverview = document.getElementById('summaryAllergyOverview'); if (allergyOverview) allergyOverview.innerHTML = '';
       setText('summaryHeaderQty', allTableOrders.length);
       setText('summaryAllTablesQty', allTablesTotalQty);
       setText('summaryTotalItems', allTableOrders.length);
@@ -1839,7 +1830,7 @@ document.addEventListener('fullscreenchange', () => {
       const occBanner = document.getElementById('summaryOccasionBanner');
       if (occBanner) { if (table.occasion) { occBanner.textContent = `Special Occasion: ${table.occasion}`; occBanner.classList.remove('hidden'); } else occBanner.classList.add('hidden'); }
       const notesBanner = document.getElementById('summaryNotesBanner');
-      if (notesBanner) { if ((table.notes || '').trim()) { notesBanner.innerHTML = `<strong class="text-orange-200">Table Notes:</strong> ${escapeHtml(table.notes)}`; notesBanner.classList.remove('hidden'); } else notesBanner.classList.add('hidden'); }
+      if (notesBanner) { if ((table.notes || '').trim()) { notesBanner.innerHTML = `<strong class="text-amber-300">Table Notes:</strong> ${escapeHtml(table.notes)}`; notesBanner.classList.remove('hidden'); } else notesBanner.classList.add('hidden'); }
 
       const totalsSection = document.getElementById('summaryItemTotalsSection');
       const catTotalsEl = document.getElementById('summaryCategoryTotals');
@@ -1865,7 +1856,7 @@ document.addEventListener('fullscreenchange', () => {
           itemTotalsEl.innerHTML = orderedCourseGroups.map(([courseName, entries]) => `
             <section class="space-y-1.5">
               <div data-course-anchor="summary-${courseAnchorId(courseName)}" class="scroll-mt-4 text-[10px] font-extrabold uppercase tracking-wider text-brassSoft border-b border-white/10 pb-1">${escapeHtml(courseName)}</div>
-              ${entries.sort((a, b) => a.name.localeCompare(b.name) || Number(a.served) - Number(b.served)).map(g => `<div class="flex flex-wrap items-start gap-x-2 gap-y-1 text-ink"><span class="min-w-0 flex-1" style="overflow-wrap:anywhere;word-break:normal;white-space:normal"><strong>${g.qty}×</strong> <span class="${g.served ? 'line-through text-muted' : ''}">${escapeHtml(g.name)}</span>${isPremiumOrder(g.menuId, g.name) ? premiumBadgeHtml() : ''}${g.served ? ' <span class="text-[10px] font-bold text-emerald-300 no-underline">SERVED</span>' : ''}${g.note ? `<span class="inline-flex w-fit max-w-full mt-1 ml-5 px-2.5 py-1 rounded-md bg-orange-400/15 border border-orange-300/70 text-brassSoft text-xs font-extrabold tracking-wide whitespace-pre-wrap break-words">${escapeHtml(g.note)}</span>` : ''}</span></div>`).join('')}
+              ${entries.sort((a, b) => a.name.localeCompare(b.name) || Number(a.served) - Number(b.served)).map(g => `<div class="flex flex-wrap items-start gap-x-2 gap-y-1 text-ink"><span class="min-w-0 flex-1" style="overflow-wrap:anywhere;word-break:normal;white-space:normal"><strong>${g.qty}×</strong> <span class="${g.served ? 'line-through text-muted' : ''}">${escapeHtml(g.name)}</span>${isPremiumOrder(g.menuId, g.name) ? premiumBadgeHtml() : ''}${g.served ? ' <span class="text-[10px] font-bold text-emerald-300 no-underline">SERVED</span>' : ''}${g.note ? `<span class="block pl-5 mt-1 text-sm font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(g.note)}</u></span>` : ''}</span></div>`).join('')}
             </section>`).join('');
         } else totalsSection.classList.add('hidden');
       }
@@ -1883,9 +1874,9 @@ document.addEventListener('fullscreenchange', () => {
           const orderRows = orderedGroups.map(([courseName, orders]) => `
             <section data-course-anchor="summary-detail-${courseAnchorId(courseName)}-${String(s.id).replace(/[^a-zA-Z0-9_-]/g, '')}" class="pt-2 first:pt-0 scroll-mt-4">
               <div class="flex items-center justify-between gap-2 mb-1.5"><h4 class="text-[11px] font-extrabold uppercase tracking-wider text-brassSoft">${escapeHtml(courseName)}</h4><span class="text-[10px] text-muted">${orders.length} item${orders.length === 1 ? '' : 's'}</span></div>
-              <div class="space-y-1">${orders.map(o => `<div class="flex items-center justify-between gap-2 text-xs text-ink py-1.5 border-t border-white/5"><div class="min-w-0 flex-1"><div><strong class="text-brassSoft">1×</strong> <span class="${o.servedAtGuest ? 'line-through text-muted' : ''}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</span></div>${o.note ? `<div class="inline-flex w-fit max-w-full mt-1 ml-5 px-2.5 py-1 rounded-md bg-orange-400/15 border border-orange-300/70 text-brassSoft text-xs font-extrabold tracking-wide break-words">${escapeHtml(o.note)}</div>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="editOrderItem('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" class="px-2 min-h-8 rounded-lg bg-brass/15 border border-brass/40 text-brassSoft text-[11px] font-bold cursor-pointer">Edit</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',-1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">−</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">+</button></div></div>`).join('')}</div>
+              <div class="space-y-1">${orders.map(o => `<div class="flex items-center justify-between gap-2 text-xs text-ink py-1.5 border-t border-white/5"><div class="min-w-0 flex-1"><div><strong class="text-brassSoft">1×</strong> <span class="${o.servedAtGuest ? 'line-through text-muted' : ''}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</span></div>${o.note ? `<div class="mt-1 text-sm font-extrabold text-amber-200 break-words pl-5 whitespace-pre-wrap"><u>${escapeHtml(o.note)}</u></div>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="editOrderItem('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" class="px-2 min-h-8 rounded-lg bg-brass/15 border border-brass/40 text-brassSoft text-[11px] font-bold cursor-pointer">Edit</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',-1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">−</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">+</button></div></div>`).join('')}</div>
             </section>`).join('');
-          return `<div class="p-2.5 rounded-xl bg-parchment border border-white/10 space-y-2"><div class="flex items-center justify-between text-xs font-bold text-white"><span class="text-white">${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${s.orders.length}</span></div>${s.orders.length ? orderRows : '<div class="text-[11px] text-muted">No items</div>'}</div>`;
+          return `<div class="p-2.5 rounded-xl bg-parchment border border-white/10 space-y-2"><div class="flex items-center justify-between text-xs font-bold text-brassSoft"><span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${s.orders.length}</span></div>${s.orders.length ? orderRows : '<div class="text-[11px] text-muted">No items</div>'}</div>`;
         }).join('');
       }
       const totals = computeTableTotals(table);
@@ -1910,6 +1901,29 @@ document.addEventListener('fullscreenchange', () => {
       if (!btn || !labelEl || !aside) return;
       if (workspace?.classList.contains('hidden') || !document.getElementById('modalBackdrop')?.classList.contains('hidden')) { btn.classList.add('hidden'); return; }
       btn.classList.remove('hidden'); labelEl.textContent = 'Order Summary';
+    }
+    function toggleFloatingSummaryActions() {
+      const summaryAction = document.getElementById('floatingOrderSummaryActionBtn');
+      const guestAction = document.getElementById('floatingLiveGuestOrderBtn');
+      const main = document.getElementById('floatingSummaryBtn');
+      if (!summaryAction || !guestAction || !main) return;
+      const willOpen = summaryAction.classList.contains('hidden');
+      summaryAction.classList.toggle('hidden', !willOpen);
+      guestAction.classList.toggle('hidden', !willOpen);
+      main.setAttribute('aria-expanded', String(willOpen));
+    }
+    function closeFloatingSummaryActions() {
+      document.getElementById('floatingOrderSummaryActionBtn')?.classList.add('hidden');
+      document.getElementById('floatingLiveGuestOrderBtn')?.classList.add('hidden');
+      document.getElementById('floatingSummaryBtn')?.setAttribute('aria-expanded', 'false');
+    }
+    function openOrderSummaryFromFloating() {
+      closeFloatingSummaryActions();
+      getSummaryAsideElement()?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function openCurrentGuestOrdersFromFloating() {
+      closeFloatingSummaryActions();
+      openCurrentGuestOrdersModal();
     }
     function scrollToOrderSummary() { getSummaryAsideElement()?.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(syncFloatingSummaryButton, 350); }
     window.addEventListener('scroll', syncFloatingSummaryButton, { passive: true });
