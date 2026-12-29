@@ -170,6 +170,61 @@
       #appWorkspace section.glass-panel { padding: 10px !important; }
       #modalBody { padding: 10px !important; }
     }
+
+    /* Portrait + landscape: keep both submenu actions inside the visible phone viewport */
+    @media (max-width: 640px) {
+      #floatingSummaryActions {
+        display: flex !important;
+        position: fixed !important;
+        inset-inline: 10px !important;
+        bottom: calc(10px + var(--safe-bottom)) !important;
+        width: auto !important;
+        max-height: calc(100dvh - 24px - var(--safe-top) - var(--safe-bottom)) !important;
+        overflow: visible !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: flex-end !important;
+        gap: 8px !important;
+        z-index: 9999 !important;
+        transform: none !important;
+        pointer-events: none !important;
+      }
+      #floatingSummaryActions > button:not(.hidden) {
+        display: inline-flex !important;
+        position: relative !important;
+        inset: auto !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        max-width: 100% !important;
+        min-height: 44px !important;
+        white-space: normal !important;
+        text-align: left !important;
+        pointer-events: auto !important;
+        visibility: visible !important;
+      }
+      #floatingSummaryActions > #floatingSummaryBtn:not(.hidden) {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: max-content !important;
+        align-self: flex-start !important;
+        justify-content: center !important;
+        gap: 7px !important;
+        padding: 9px 13px !important;
+        min-height: 42px !important;
+        border-radius: 12px !important;
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+      }
+      #floatingSummaryActions > #floatingSummaryBtn #floatingSummaryBadge {
+        padding: 2px 6px !important;
+        font-size: 10px !important;
+      }
+      #floatingSummaryActions > #floatingOrderSummaryActionBtn:not(.hidden),
+      #floatingSummaryActions > #floatingLiveGuestOrderBtn:not(.hidden) {
+        align-self: flex-start !important;
+        padding: 10px 14px !important;
+      }
+    }
   </style>
 
 </head>
