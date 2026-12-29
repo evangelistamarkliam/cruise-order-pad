@@ -1244,15 +1244,33 @@ function callAndroidBridge(method, ...args) {
     function jumpToCourseSection(label, scope = '') {
       const id = courseAnchorId(label);
       const scopedId = scope ? `${scope}-${id}` : id;
-      const target = document.querySelector(`[data-course-anchor="${scopedId}"]`) || document.getElementById(scopedId) || document.getElementById(id) || document.querySelector(`[data-course-anchor="${id}"]`);
-      if (!target) { showToast(`No visible ${label} orders in this view`); return; }
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      target.classList.add('ring-2', 'ring-brass', 'ring-offset-2', 'ring-offset-slateNavy');
-      window.setTimeout(() => target.classList.remove('ring-2', 'ring-brass', 'ring-offset-2', 'ring-offset-slateNavy'), 1400);
+      let targets = [];
+      // In the active Order Summary, jump to the first matching course under its guest/seat breakdown.
+      // This works even when the same course appears for several different seats.
+      if (scope === 'summary') {
+        targets = Array.from(document.querySelectorAll(`[data-course-anchor^="summary-detail-${id}-"]`));
+      } else if (scope === 'pos') {
+        // POS Summary repeats the same course anchor for every matching order; collect all of them.
+        targets = Array.from(document.querySelectorAll(`[data-course-anchor="pos-${id}"]`));
+      }
+      if (!targets.length) {
+        const exact = document.querySelector(`[data-course-anchor="${scopedId}"]`) || document.getElementById(scopedId) || document.getElementById(id) || document.querySelector(`[data-course-anchor="${id}"]`);
+        if (exact) targets = [exact];
+      }
+      if (!targets.length) { showToast(`No visible ${label} orders in this view`); return; }
+      targets[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      targets.forEach(target => target.classList.add('ring-2', 'ring-brass', 'ring-offset-2', 'ring-offset-slateNavy'));
+      window.setTimeout(() => targets.forEach(target => target.classList.remove('ring-2', 'ring-brass', 'ring-offset-2', 'ring-offset-slateNavy')), 1600);
+    }
+    function jumpToServeCourse(label) {
+      // Course badges in Serve View always open the cross-seat course list first.
+      serveViewMode = 'course';
+      openServeModal();
+      window.setTimeout(() => jumpToCourseSection(label, 'serve'), 120);
     }
     function renderCourseCountBadgesHtml(orders, scope = '') {
       const entries = sortCourseEntriesLeftToRight(Object.entries(getCourseCounts(orders)).filter(([, qty]) => qty > 0));
-      return entries.map(([label, qty]) => `<button type="button" onclick="jumpToCourseSection('${escapeHtml(label)}','${escapeHtml(scope)}')" title="Jump to ${escapeHtml(label)} orders" class="px-2.5 py-1 rounded-lg bg-card border border-brass/35 text-xs font-extrabold text-brassSoft hover:bg-brass/15 hover:border-brass transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-brass">${escapeHtml(label)}: <strong class="text-ink">${qty}</strong> <span aria-hidden="true">↘</span></button>`).join('');
+      return entries.map(([label, qty]) => `<button type="button" onclick="${scope === 'serve' ? `jumpToServeCourse('${escapeHtml(label)}')` : `jumpToCourseSection('${escapeHtml(label)}','${escapeHtml(scope)}')`}" title="Jump to ${escapeHtml(label)} orders" class="px-2.5 py-1 rounded-lg bg-card border border-brass/35 text-xs font-extrabold text-brassSoft hover:bg-brass/15 hover:border-brass transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-brass">${escapeHtml(label)}: <strong class="text-ink">${qty}</strong> <span aria-hidden="true">↘</span></button>`).join('');
     }
 
     function renderAllergyOverviewHtml(tables, heading = 'ALLERGY / SPECIAL INSTRUCTIONS') {
@@ -1307,6 +1325,10 @@ function callAndroidBridge(method, ...args) {
       const order = appState.tables.find(t => t.id === tableId)?.seats.find(s => s.id === seatId)?.orders.find(o => o.uid === uid);
       if (order) { order.served = Boolean(served); if (!served) order.servedAtGuest = false; saveAppState(); renderSummary(); renderPickupCount(); }
     }
+    function undoPickupFromServeView(seatId, uid) {
+      const order = getActiveTable().seats.find(s => s.id === seatId)?.orders.find(o => o.uid === uid);
+      if (order && order.served && !order.servedAtGuest) { order.served = false; saveAppState(); renderSummary(); renderPickupCount(); showToast(`Pickup undone for ${order.name}`); openServeModal(); }
+    }
     function toggleOrderServedAtGuest(seatId, uid, servedAtGuest) {
       const order = getActiveTable().seats.find(s => s.id === seatId)?.orders.find(o => o.uid === uid);
       if (order) { order.servedAtGuest = Boolean(servedAtGuest); if (servedAtGuest) order.served = true; saveAppState(); renderSummary(); renderPickupCount(); showToast(servedAtGuest ? `Marked ${order.name} as Served` : `Returned ${order.name} to Picked Up`); }
@@ -1336,7 +1358,7 @@ function callAndroidBridge(method, ...args) {
         const badgeClass = isServed ? 'bg-emerald-400/15 text-emerald-300' : (isPicked ? 'bg-sky-400/15 text-sky-200' : 'bg-amber-400/15 text-amber-200');
         const badgeText = isServed ? 'SERVED' : (isPicked ? 'PICKED UP' : 'NOT PICKED UP');
         const courseName = classifyCourse(o.menuId, o.name, o.requestType).key;
-        return `<div data-course-anchor="serve-${courseAnchorId(courseName)}" class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-card/80 border ${isServed ? 'border-emerald-400/30' : (isPicked ? 'border-sky-400/35' : 'border-amber-400/35')} text-xs sm:text-sm"><div class="min-w-0 flex-1"><div class="font-bold ${isServed ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</div>${getMenuItemTagsHtml(menuItems.find(m => m.id === o.menuId))}${getSeatNotesFor(table, s.id).length ? `<div class="mt-1 p-1.5 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-red-200">⚠ GUEST ALLERGY / DIETARY RESTRICTIONS</div>${getSeatNotesFor(table, s.id).map(n => `<div class="text-[11px] sm:text-xs whitespace-pre-wrap break-words">${escapeHtml(n.note)}</div>`).join('')}</div>` : ''}${o.note ? `<div class="text-xs text-brassSoft whitespace-pre-wrap">${escapeHtml(o.note)}</div>` : ''}<span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass}">${badgeText}</span></div><div class="shrink-0">${!isServed ? `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',true); openServeModal();" title="Mark this item as served (also records pickup if not yet marked)" class="px-3 py-2 rounded-xl bg-emerald-400 text-slateNavy hover:bg-emerald-300 active:scale-95 font-extrabold text-xs cursor-pointer">Mark Served</button>` : `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',false); openServeModal();" class="px-3 py-2 rounded-xl bg-parchment border border-amber-400/40 text-amber-200 font-bold text-xs">Un-Serve</button>`}</div></div>`;
+        return `<div data-course-anchor="serve-${courseAnchorId(courseName)}" class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-card/80 border ${isServed ? 'border-emerald-400/30' : (isPicked ? 'border-sky-400/35' : 'border-amber-400/35')} text-xs sm:text-sm"><div class="min-w-0 flex-1"><div class="font-bold ${isServed ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</div>${getMenuItemTagsHtml(menuItems.find(m => m.id === o.menuId))}${getSeatNotesFor(table, s.id).length ? `<div class="mt-1 p-1.5 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-red-200">⚠ GUEST ALLERGY / DIETARY RESTRICTIONS</div>${getSeatNotesFor(table, s.id).map(n => `<div class="text-[11px] sm:text-xs whitespace-pre-wrap break-words">${escapeHtml(n.note)}</div>`).join('')}</div>` : ''}${o.note ? `<div class="text-xs text-brassSoft whitespace-pre-wrap">${escapeHtml(o.note)}</div>` : ''}${isPicked && !isServed ? `<button type="button" onclick="undoPickupFromServeView('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" title="Click to undo pickup" class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass} underline decoration-dotted underline-offset-2 cursor-pointer hover:bg-amber-400/20">PICKED UP</button>` : `<span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass}">${badgeText}</span>`}</div><div class="shrink-0">${!isServed ? `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',true); openServeModal();" title="Mark this item as served (also records pickup if not yet marked)" class="px-3 py-2 rounded-xl bg-emerald-400 text-slateNavy hover:bg-emerald-300 active:scale-95 font-extrabold text-xs cursor-pointer">Mark Served</button>` : `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',false); openServeModal();" class="px-3 py-2 rounded-xl bg-parchment border border-amber-400/40 text-amber-200 font-bold text-xs">Un-Serve</button>`}</div></div>`;
       };
       let servingContent = '';
       if (serveViewMode === 'seat') {
@@ -1744,7 +1766,7 @@ document.addEventListener('fullscreenchange', () => {
       if (totalsSection && catTotalsEl && itemTotalsEl) {
         if (allTableOrders.length) {
           totalsSection.classList.remove('hidden');
-          catTotalsEl.innerHTML = renderCourseCountBadgesHtml(allTableOrders);
+          catTotalsEl.innerHTML = renderCourseCountBadgesHtml(allTableOrders, 'summary');
           const grouped = new Map();
           for (const o of allTableOrders) {
             const course = classifyCourse(o.menuId, o.name, o.requestType);
@@ -1761,7 +1783,7 @@ document.addEventListener('fullscreenchange', () => {
           const orderedCourseGroups = sortCourseEntriesLeftToRight(Array.from(courseGroups.entries()));
           itemTotalsEl.innerHTML = orderedCourseGroups.map(([courseName, entries]) => `
             <section class="space-y-1.5">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-brassSoft border-b border-white/10 pb-1">${escapeHtml(courseName)}</div>
+              <div data-course-anchor="summary-${courseAnchorId(courseName)}" class="scroll-mt-4 text-[10px] font-extrabold uppercase tracking-wider text-brassSoft border-b border-white/10 pb-1">${escapeHtml(courseName)}</div>
               ${entries.sort((a, b) => a.name.localeCompare(b.name) || Number(a.served) - Number(b.served)).map(g => `<div class="flex flex-wrap items-start gap-x-2 gap-y-1 text-ink"><span class="min-w-0 flex-1" style="overflow-wrap:anywhere;word-break:normal;white-space:normal"><strong>${g.qty}×</strong> <span class="${g.served ? 'line-through text-muted' : ''}">${escapeHtml(g.name)}</span>${isPremiumOrder(g.menuId, g.name) ? premiumBadgeHtml() : ''}${g.served ? ' <span class="text-[10px] font-bold text-emerald-300 no-underline">SERVED</span>' : ''}${g.note ? `<span class="block pl-5 text-xs text-amber-200">(${escapeHtml(g.note)})</span>` : ''}</span></div>`).join('')}
             </section>`).join('');
         } else totalsSection.classList.add('hidden');
@@ -1778,7 +1800,7 @@ document.addEventListener('fullscreenchange', () => {
           }
           const orderedGroups = sortCourseEntriesLeftToRight(Array.from(courseGroups.entries()));
           const orderRows = orderedGroups.map(([courseName, orders]) => `
-            <section class="pt-2 first:pt-0">
+            <section data-course-anchor="summary-detail-${courseAnchorId(courseName)}-${String(s.id).replace(/[^a-zA-Z0-9_-]/g, '')}" class="pt-2 first:pt-0 scroll-mt-4">
               <div class="flex items-center justify-between gap-2 mb-1.5"><h4 class="text-[11px] font-extrabold uppercase tracking-wider text-brassSoft">${escapeHtml(courseName)}</h4><span class="text-[10px] text-muted">${orders.length} item${orders.length === 1 ? '' : 's'}</span></div>
               <div class="space-y-1">${orders.map(o => `<div class="flex items-center justify-between gap-2 text-xs text-ink py-1.5 border-t border-white/5"><div class="min-w-0 flex-1"><div><strong class="text-brassSoft">1×</strong> <span class="${o.servedAtGuest ? 'line-through text-muted' : ''}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</span></div>${o.note ? `<div class="text-[11px] text-amber-200 break-words pl-5">${escapeHtml(o.note)}</div>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="editOrderItem('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" class="px-2 min-h-8 rounded-lg bg-brass/15 border border-brass/40 text-brassSoft text-[11px] font-bold cursor-pointer">Edit</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',-1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">−</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">+</button></div></div>`).join('')}</div>
             </section>`).join('');
