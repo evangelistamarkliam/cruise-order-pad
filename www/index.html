@@ -950,9 +950,10 @@ function callAndroidBridge(method, ...args) {
           <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/40 text-amber-100 text-sm font-bold">${escapeHtml(seatTitle)}</div>
           <label for="editSeatNoteTextarea" class="block text-xs font-bold uppercase tracking-wide text-brassSoft">Allergy / Special Instruction</label>
           <textarea id="editSeatNoteTextarea" rows="4" class="w-full min-h-28 px-3 py-3 rounded-xl bg-parchment border border-brass/40 text-sm text-ink focus:outline-none focus:border-brass resize-y" placeholder="Enter correct allergy or instruction...">${escapeHtml(entry.note || '')}</textarea>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="closeModal()" class="px-3 py-2.5 rounded-xl bg-card border border-white/15 text-sm font-bold text-ink">Cancel</button>
-            <button type="button" onclick="saveEditedSeatNote('${escapeHtml(tableId)}', ${Number(noteIndex)})" class="px-3 py-2.5 rounded-xl bg-brass text-slateNavy text-sm font-extrabold">Save Changes</button>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="deleteSeatNote('${escapeHtml(tableId)}', ${Number(noteIndex)})" class="px-2 py-2.5 rounded-xl bg-red-500/15 border border-red-400/50 text-xs font-bold text-red-200">Remove</button>
+            <button type="button" onclick="closeModal()" class="px-2 py-2.5 rounded-xl bg-card border border-white/15 text-xs font-bold text-ink">Cancel</button>
+            <button type="button" onclick="saveEditedSeatNote('${escapeHtml(tableId)}', ${Number(noteIndex)})" class="px-2 py-2.5 rounded-xl bg-brass text-slateNavy text-xs font-extrabold">Save Changes</button>
           </div>
         </div>`);
       setTimeout(() => { const field = document.getElementById('editSeatNoteTextarea'); if (field) { field.focus(); field.setSelectionRange(field.value.length, field.value.length); } }, 50);
@@ -970,6 +971,18 @@ function callAndroidBridge(method, ...args) {
       closeModal();
       renderAll();
       showToast('Allergy / special instruction successfully updated.');
+    }
+    function deleteSeatNote(tableId, noteIndex) {
+      const table = (appState.tables || []).find(t => t.id === tableId);
+      const index = Number(noteIndex);
+      if (!table || !Array.isArray(table.seatNotes) || !Number.isInteger(index) || index < 0 || index >= table.seatNotes.length) {
+        return showToast('Allergy note not found. Please refresh the view.');
+      }
+      table.seatNotes.splice(index, 1);
+      saveAppState();
+      closeModal();
+      renderAll();
+      showToast('Allergy / dietary restriction removed.');
     }
     function removeSeatNote(index) {
       const table = getActiveTable();
