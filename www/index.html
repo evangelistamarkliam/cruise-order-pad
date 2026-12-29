@@ -250,7 +250,7 @@
         <button type="button" onclick="openOrderReviewModal()" class="px-3 py-2 rounded-xl bg-card border border-brass/45 text-xs font-bold text-brassSoft hover:border-brass transition cursor-pointer shrink-0">Order Review (<span id="reviewCount">0</span>)</button>
         <button type="button" onclick="openPosModal()" class="px-3 py-2 rounded-xl bg-card border border-white/15 text-xs font-semibold text-ink hover:border-brass/60 transition cursor-pointer shrink-0">POS Summary</button>
         <button type="button" onclick="openKitchenPickupModal()" class="px-3 py-2 rounded-xl bg-parchment border border-brass/50 text-xs font-extrabold text-brassSoft hover:border-brass transition cursor-pointer shrink-0">Kitchen Pickup (<span id="pickupCount">0</span>)</button>
-        <button type="button" onclick="openServeModal()" class="px-3 py-2 rounded-xl bg-parchment border border-brass/35 text-xs font-semibold text-brassSoft hover:border-brass transition cursor-pointer shrink-0">Serve Seat (<span id="servedCount">0</span>)</button>
+
         <button type="button" onclick="openHistoryModal()" class="px-3 py-2 rounded-xl bg-card border border-white/15 text-xs font-semibold text-ink hover:border-brass/60 transition cursor-pointer shrink-0">History (<span id="historyCount">0</span>)</button>
         <button type="button" onclick="openPolicyModal()" class="px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs font-semibold text-ink hover:border-brass/60 transition cursor-pointer shrink-0">Policy</button>
         <button type="button" onclick="submitOrder()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs font-extrabold hover:bg-brassSoft transition cursor-pointer shrink-0">Send Order</button>
@@ -1332,6 +1332,38 @@ function callAndroidBridge(method, ...args) {
       return entries.map(([label, qty]) => `<button type="button" onclick="${scope === 'serve' ? `jumpToServeCourse('${escapeHtml(label)}')` : `jumpToCourseSection('${escapeHtml(label)}','${escapeHtml(scope)}')`}" title="Jump to ${escapeHtml(label)} orders" class="px-2.5 py-1 rounded-lg bg-card border border-brass/35 text-xs font-extrabold text-brassSoft hover:bg-brass/15 hover:border-brass transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-brass">${escapeHtml(label)}: <strong class="text-ink">${qty}</strong> <span aria-hidden="true">↘</span></button>`).join('');
     }
 
+    let allTablesSelectedCourseLabel = '';
+    function renderAllTablesCourseDetails(label) {
+      const rows = [];
+      appState.tables.forEach(table => (table.seats || []).forEach(seat => (seat.orders || []).forEach(order => {
+        if (classifyCourse(order.menuId, order.name, order.requestType).key === label) rows.push({ table, seat, order });
+      })));
+      return rows.length
+        ? `<div class="sticky top-0 z-20 flex items-center justify-between gap-2 -mx-2 -mt-2 mb-2 px-2 pt-2 pb-2 bg-slate-800/95 backdrop-blur border-b border-white/10"><div class="text-xs font-extrabold text-brassSoft">${escapeHtml(label)} — ${rows.length} order(s)</div><button type="button" onclick="closeAllTablesCourseDetails()" class="shrink-0 px-2.5 py-1 rounded bg-card border border-white/15 text-[10px] font-bold text-ink shadow-lg">Close</button></div>` +
+          rows.map(({table, seat, order}) => {
+            const isServed = Boolean(order.servedAtGuest);
+            return `<div class="py-2 border-t border-white/10"><div class="text-[10px] font-bold text-brassSoft">${escapeHtml(table.name || 'Table')} • ${escapeHtml(seat.label || 'Seat')} — ${escapeHtml(seat.guestName || 'Guest')}</div><div class="flex items-center justify-between gap-2"><div class="min-w-0 text-xs font-extrabold ${isServed ? 'line-through decoration-black decoration-2 text-muted' : 'text-ink'}">${escapeHtml(order.name)} <span class="text-brassSoft">×${Number(order.qty || 1)}</span></div><span class="shrink-0 text-[9px] font-extrabold ${isServed ? 'text-emerald-300' : 'text-amber-200'}">${isServed ? 'SERVED' : 'PREPARING'}</span></div>${order.note ? `<div class="text-[10px] text-amber-200 whitespace-pre-wrap">${escapeHtml(order.note)}</div>` : ''}</div>`;
+          }).join('')
+        : `<div class="text-xs text-muted">${escapeHtml(label)}: no orders found.</div>`;
+    }
+    function showAllTablesCourseDetails(label) {
+      const host = document.querySelector('[data-all-tables-course-details]');
+      if (!host) return;
+      allTablesSelectedCourseLabel = label;
+      host.innerHTML = renderAllTablesCourseDetails(label);
+      host.classList.remove('hidden');
+    }
+    function refreshAllTablesCourseDetails() {
+      if (!allTablesSelectedCourseLabel) return;
+      const host = document.querySelector('[data-all-tables-course-details]');
+      if (host && !host.classList.contains('hidden')) host.innerHTML = renderAllTablesCourseDetails(allTablesSelectedCourseLabel);
+    }
+    function closeAllTablesCourseDetails() {
+      const host = document.querySelector('[data-all-tables-course-details]');
+      if (host) { host.innerHTML = ''; host.classList.add('hidden'); }
+      allTablesSelectedCourseLabel = '';
+    }
+
     function toggleAllTablesTotals(button) {
       const panel = button?.parentElement?.querySelector('[data-all-tables-panel]');
       if (!panel) return;
@@ -1355,8 +1387,8 @@ function callAndroidBridge(method, ...args) {
         t.seats.forEach(seat => seat.orders.forEach(o => lines.add(`${seat.id}::${o.menuId || o.name}::${o.specialRequest ? 'special' : 'menu'}::${o.note || ''}`)));
         return `<div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/10 last:border-0"><span class="font-bold text-ink">${escapeHtml(t.name || 'Table')}</span><span class="text-xs text-brassSoft font-bold">${lines.size} orders • ${orders.length} qty</span></div>`;
       }).join('');
-      const categoryBadges = renderCourseCountBadgesHtml(allOrders);
-      return `<div class="fixed bottom-4 right-3 z-[9999] flex flex-col items-end gap-2"><section data-all-tables-panel class="hidden w-[min( min(92vw,360px),360px)] max-h-[62vh] overflow-y-auto p-3 rounded-xl bg-slate-900 border border-amber-400/50 shadow-2xl space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase tracking-wide font-extrabold text-amber-200">${escapeHtml(heading)}</div><span class="text-[10px] text-muted">Live</span></div><div class="grid grid-cols-3 gap-2"><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Tables</div><div class="text-lg font-extrabold text-ink">${activeTables.length}</div></div><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Orders</div><div class="text-lg font-extrabold text-ink">${lineKeys.size}</div></div><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Qty</div><div class="text-lg font-extrabold text-ink">${allOrders.length}</div></div></div><div class="flex flex-wrap gap-1.5">${categoryBadges || '<span class="text-xs text-muted">No category orders yet.</span>'}</div>${tableRows ? `<div class="pt-1">${tableRows}</div>` : '<div class="text-xs text-muted">No orders yet.</div>'}</section><button type="button" onclick="toggleAllTablesTotals(this)" aria-expanded="false" class="px-3 py-2 rounded-full bg-amber-300 text-slate-900 border border-amber-100 shadow-lg text-[11px] font-extrabold tracking-wide cursor-pointer active:scale-95">LIVE ORDERS</button></div>`;
+      const categoryBadges = sortCourseEntriesLeftToRight(Object.entries(getCourseCounts(allOrders)).filter(([, qty]) => qty > 0)).map(([label, qty]) => `<button type="button" onclick="showAllTablesCourseDetails('${escapeHtml(label)}')" title="Show ${escapeHtml(label)} orders" class="px-2.5 py-1 rounded-lg bg-card border border-brass/35 text-xs font-extrabold text-brassSoft hover:bg-brass/15 hover:border-brass transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-brass">${escapeHtml(label)}: <strong class="text-ink">${qty}</strong></button>`).join('');
+      return `<div class="fixed bottom-4 right-3 z-[9999] flex flex-col items-end gap-2"><section data-all-tables-panel class="hidden w-[min( min(92vw,360px),360px)] max-h-[62vh] overflow-y-auto p-3 rounded-xl bg-slate-900 border border-amber-400/50 shadow-2xl space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase tracking-wide font-extrabold text-amber-200">${escapeHtml(heading)}</div><span class="text-[10px] text-muted">Live</span></div><div class="grid grid-cols-3 gap-2"><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Tables</div><div class="text-lg font-extrabold text-ink">${activeTables.length}</div></div><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Orders</div><div class="text-lg font-extrabold text-ink">${lineKeys.size}</div></div><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Qty</div><div class="text-lg font-extrabold text-ink">${allOrders.length}</div></div></div><div class="flex flex-wrap gap-1.5">${categoryBadges || '<span class="text-xs text-muted">No category orders yet.</span>'}</div><div data-all-tables-course-details class="hidden mt-2 p-2 rounded-lg bg-slate-800/80 border border-brass/25 max-h-48 overflow-y-auto"></div>${tableRows ? `<div class="pt-1">${tableRows}</div>` : '<div class="text-xs text-muted">No orders yet.</div>'}</section><button type="button" onclick="toggleAllTablesTotals(this)" aria-expanded="false" class="px-3 py-2 rounded-full bg-amber-300 text-slate-900 border border-amber-100 shadow-lg text-[11px] font-extrabold tracking-wide cursor-pointer active:scale-95">LIVE ORDERS</button></div>`;
     }
 
     function renderAllergyOverviewHtml(tables, heading = 'ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES') {
@@ -1379,10 +1411,53 @@ function callAndroidBridge(method, ...args) {
       return `<section class="p-3 rounded-xl bg-amber-500/10 border-2 border-amber-400/60 text-amber-100 space-y-2"><div class="text-xs font-extrabold uppercase tracking-wide text-amber-200">⚠ SAVED ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${entries.map(e => `<div class="p-2 rounded-lg bg-card/70 border border-amber-300/20"><div class="text-xs font-extrabold text-amber-100">${escapeHtml(e.tableName)} • ${escapeHtml(e.seatLabel)} — ${escapeHtml(e.guestName)}</div><div class="text-[10px] text-amber-200/80">${escapeHtml(e.timestamp)}</div><div class="mt-1 text-xs whitespace-pre-wrap break-words">${escapeHtml(e.note)}</div></div>`).join('')}</section>`;
     }
 
+    let guestOrderPickerStage = 'closed';
+
+    function selectGuestOrderTableByIndex(index) {
+      const table = appState.tables[index];
+      if (!table) return;
+      appState.activeTableId = table.id;
+      if (!table.seats.some(s => s.id === table.activeSeatId) && table.seats.length) table.activeSeatId = table.seats[0].id;
+      saveAppState();
+      renderAll();
+      guestOrderPickerStage = 'seat';
+      openCurrentGuestOrdersModal();
+    }
+
+    function selectGuestOrderSeatByIndex(index) {
+      const table = getActiveTable();
+      const seat = table?.seats?.[index];
+      if (!table || !seat) return;
+      table.activeSeatId = seat.id;
+      saveAppState();
+      renderAll();
+      // Keep the seat choices visible after selection; only the TABLE tab closes the picker.
+      guestOrderPickerStage = 'seat';
+      openCurrentGuestOrdersModal();
+    }
+
+    function showGuestOrderTablePicker() {
+      // The compact TABLE tab acts as a toggle: tap once to open, tap again to close.
+      guestOrderPickerStage = guestOrderPickerStage === 'closed' ? 'table' : 'closed';
+      openCurrentGuestOrdersModal();
+    }
+
+    function showGuestOrderSeatPicker() {
+      guestOrderPickerStage = 'seat';
+      openCurrentGuestOrdersModal();
+    }
+
+    function backToGuestOrderTablePicker() {
+      // BACK from seat choices returns to the table-number choices, keeping the picker open.
+      guestOrderPickerStage = 'table';
+      openCurrentGuestOrdersModal();
+    }
+
     function openCurrentGuestOrdersModal() {
       const table = getActiveTable();
       const seat = getActiveSeat(table);
       const orders = seat?.orders || [];
+      const tablePickerHtml = `<div class="space-y-2"><div class="flex items-center"><button type="button" onclick="showGuestOrderTablePicker()" aria-expanded="${guestOrderPickerStage !== 'closed'}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border border-brassSoft/70 bg-brass text-slateNavy font-extrabold text-[11px] leading-tight shadow-sm"><span>TABLE</span><span class="text-black text-xs leading-none">▾</span></button></div>${guestOrderPickerStage === 'table' ? `<div class="space-y-2 p-3 rounded-xl border border-white/10 bg-slate-900/70"><div class="text-[10px] font-extrabold uppercase tracking-wide text-muted">SELECT TABLE</div><div class="flex flex-wrap items-center gap-1.5">${appState.tables.map((t, i) => `<button type="button" onclick="selectGuestOrderTableByIndex(${i})" class="px-2.5 py-1 rounded-md border text-[10px] leading-tight font-bold ${t.id === table.id ? 'bg-brass text-slateNavy border-brassSoft' : 'bg-slate-800 text-ink border-white/15'}">${escapeHtml(t.name || `Table ${i + 1}`)}</button>`).join('')}</div></div>` : ''}${guestOrderPickerStage === 'seat' ? `<div class="space-y-1.5 p-2 rounded-lg border border-white/10 bg-slate-900/70"><div class="flex items-center justify-between gap-2"><div class="text-[10px] font-extrabold uppercase tracking-wide text-muted">SELECT SEAT — ${escapeHtml(table.name || 'TABLE')}</div><button type="button" onclick="backToGuestOrderTablePicker()" class="px-2 py-1 rounded-md bg-slate-700 text-ink text-[10px] leading-tight font-bold border border-white/15">← BACK</button></div><div class="grid grid-cols-6 sm:grid-cols-8 gap-1">${(table.seats || []).map((s, i) => `<button type="button" onclick="selectGuestOrderSeatByIndex(${i})" class="px-1 py-1 rounded-md border text-[10px] leading-tight font-bold ${s.id === seat?.id ? 'bg-brass text-slateNavy border-brassSoft' : 'bg-slate-800 text-ink border-white/15'}">${escapeHtml(s.label || `Seat ${i + 1}`)}</button>`).join('')}</div></div>` : ''}</div>`;
       const notes = (table.seatNotes || []).filter(n => n.seatId === seat?.id).map(n => String(n.note || '').trim()).filter(Boolean);
       const grouped = new Map();
       orders.forEach(o => {
@@ -1398,11 +1473,11 @@ function callAndroidBridge(method, ...args) {
       });
       const orderedGuestCourses = sortCourseEntriesLeftToRight(Array.from(groupedByCourse.entries()));
       const orderHtml = orderedGuestCourses.map(([courseName, courseData]) => {
-        const itemsHtml = courseData.items.sort((a, b) => a.name.localeCompare(b.name)).map(o => `<div class="flex items-start justify-between gap-2 py-2 border-t border-white/10"><div class="min-w-0"><div class="text-xs font-bold text-ink">${o.qty}× ${escapeHtml(o.name)}${isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : ''}</div>${o.note ? `<div class="mt-1 text-xs font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(o.note)}</u></div>` : ''}</div><span class="shrink-0 text-[10px] font-extrabold ${o.servedAtGuest ? 'text-emerald-300' : 'text-amber-200'}">${o.servedAtGuest ? 'SERVED' : 'CURRENT'}</span></div>`).join('');
+        const itemsHtml = courseData.items.sort((a, b) => a.name.localeCompare(b.name)).map(o => `<div class="flex items-start justify-between gap-2 py-2 border-t border-white/10"><div class="min-w-0"><div class="text-xs font-bold ${o.servedAtGuest ? 'line-through decoration-black decoration-2 text-muted' : 'text-ink'}">${o.qty}× ${escapeHtml(o.name)}${isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : ''}</div>${o.note ? `<div class="mt-1 text-xs font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(o.note)}</u></div>` : ''}</div><span class="shrink-0 text-[10px] font-extrabold ${o.servedAtGuest ? 'text-emerald-300' : 'text-amber-200'}">${o.servedAtGuest ? 'SERVED' : 'PREPARING'}</span></div>`).join('');
         return `<section class="space-y-1"><div class="pt-2 text-[10px] font-extrabold uppercase tracking-wide text-amber-200">${escapeHtml(courseName)}</div>${itemsHtml}</section>`;
       }).join('');
       const guestCard = `<section class="p-3 rounded-xl bg-parchment border border-brass/35 space-y-2"><div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2"><div><div class="text-sm font-extrabold text-brassSoft">${escapeHtml(table.name || 'Table')} • ${escapeHtml(seat?.label || 'Seat')}</div><div class="text-xs text-muted">${escapeHtml(seat?.guestName || 'Guest')}</div></div><span class="text-xs font-extrabold text-amber-200">${orders.length} QTY</span></div>${notes.length ? `<div class="p-2 rounded-lg bg-amber-400/10 border border-amber-300/40 text-xs text-amber-100"><div class="text-[9px] font-extrabold tracking-wide text-amber-200">ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${notes.map(n => `<div class="font-bold whitespace-pre-wrap break-words">${escapeHtml(n)}</div>`).join('')}</div>` : ''}${orderHtml || '<div class="py-4 text-center text-xs text-muted">No current orders for this guest yet.</div>'}</section>`;
-      openModal(`Live Guest Order — ${table.name || 'Table'} / ${seat?.label || 'Seat'}`, `<div class="space-y-3"><div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-amber-300/10 border border-amber-300/30"><span class="text-xs font-extrabold text-amber-200">CURRENT INDIVIDUAL GUEST ORDER</span><span class="text-sm font-extrabold text-amber-200">${orders.length} QTY</span></div>${guestCard}</div>`);
+      openModal(`Live Guest Order — ${table.name || 'Table'} / ${seat?.label || 'Seat'}`, `<div class="space-y-3">${tablePickerHtml}<div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-amber-300/10 border border-amber-300/30"><span class="text-xs font-extrabold text-amber-200">CURRENT INDIVIDUAL GUEST ORDER</span><span class="text-sm font-extrabold text-amber-200">${orders.length} QTY</span></div>${guestCard}</div>`);
     }
 
     function openOrderReviewModal() {
@@ -1449,7 +1524,7 @@ function callAndroidBridge(method, ...args) {
 
     function toggleOrderServedForTable(tableId, seatId, uid, served) {
       const order = appState.tables.find(t => t.id === tableId)?.seats.find(s => s.id === seatId)?.orders.find(o => o.uid === uid);
-      if (order) { order.served = Boolean(served); if (!served) order.servedAtGuest = false; saveAppState(); renderSummary(); renderPickupCount(); }
+      if (order) { order.served = Boolean(served); if (!served) order.servedAtGuest = false; saveAppState(); renderSummary(); renderPickupCount(); refreshAllTablesCourseDetails(); }
     }
     function undoPickupFromServeView(seatId, uid) {
       const order = getActiveTable().seats.find(s => s.id === seatId)?.orders.find(o => o.uid === uid);
@@ -1457,7 +1532,7 @@ function callAndroidBridge(method, ...args) {
     }
     function toggleOrderServedAtGuest(seatId, uid, servedAtGuest) {
       const order = getActiveTable().seats.find(s => s.id === seatId)?.orders.find(o => o.uid === uid);
-      if (order) { order.servedAtGuest = Boolean(servedAtGuest); if (servedAtGuest) order.served = true; saveAppState(); renderSummary(); renderPickupCount(); showToast(servedAtGuest ? `Marked ${order.name} as Served` : `Returned ${order.name} to Picked Up`); }
+      if (order) { order.servedAtGuest = Boolean(servedAtGuest); if (servedAtGuest) order.served = true; saveAppState(); renderSummary(); renderPickupCount(); refreshAllTablesCourseDetails(); showToast(servedAtGuest ? `Marked ${order.name} as Served` : `Returned ${order.name} to Picked Up`); }
     }
     function markAllPickedUpAsServed() {
       const table = getActiveTable(); let count = 0;
@@ -1485,7 +1560,7 @@ function callAndroidBridge(method, ...args) {
         const badgeClass = isServed ? 'bg-emerald-400/15 text-emerald-300' : (isPicked ? 'bg-sky-400/15 text-sky-200' : 'bg-amber-400/15 text-amber-200');
         const badgeText = isServed ? 'SERVED' : (isPicked ? 'PICKED UP' : 'NOT PICKED UP');
         const courseName = classifyCourse(o.menuId, o.name, o.requestType).key;
-        return `<div data-course-anchor="serve-${courseAnchorId(courseName)}" class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-card/80 border ${isServed ? 'border-emerald-400/30' : (isPicked ? 'border-sky-400/35' : 'border-amber-400/35')} text-xs sm:text-sm"><div class="min-w-0 flex-1"><div class="font-bold ${isServed ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</div>${getMenuItemTagsHtml(menuItems.find(m => m.id === o.menuId))}${getSeatNotesFor(table, s.id).length ? `<div class="mt-1 p-1.5 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-red-200">⚠ GUEST ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${getSeatNotesFor(table, s.id).map(n => `<div class="text-sm sm:text-base font-extrabold whitespace-pre-wrap break-words"><u>${escapeHtml(n.note)}</u></div>`).join('')}</div>` : ''}${o.note ? `<div class="mt-1 text-sm font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(o.note)}</u></div>` : ''}${isPicked && !isServed ? `<button type="button" onclick="undoPickupFromServeView('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" title="Click to undo pickup" class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass} underline decoration-dotted underline-offset-2 cursor-pointer hover:bg-amber-400/20">PICKED UP</button>` : `<span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass}">${badgeText}</span>`}</div><div class="shrink-0">${!isServed ? `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',true); openServeModal();" title="Mark this item as served (also records pickup if not yet marked)" class="px-3 py-2 rounded-xl bg-emerald-400 text-slateNavy hover:bg-emerald-300 active:scale-95 font-extrabold text-xs cursor-pointer">Mark Served</button>` : `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',false); openServeModal();" class="px-3 py-2 rounded-xl bg-parchment border border-amber-400/40 text-amber-200 font-bold text-xs">Un-Serve</button>`}</div></div>`;
+        return `<div data-course-anchor="serve-${courseAnchorId(courseName)}" class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-card/80 border ${isServed ? 'border-emerald-400/30' : (isPicked ? 'border-sky-400/35' : 'border-amber-400/35')} text-xs sm:text-sm"><div class="min-w-0 flex-1"><div class="font-bold ${isServed ? 'line-through decoration-black decoration-2 text-muted' : 'text-ink'}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</div>${getMenuItemTagsHtml(menuItems.find(m => m.id === o.menuId))}${getSeatNotesFor(table, s.id).length ? `<div class="mt-1 p-1.5 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-red-200">⚠ GUEST ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${getSeatNotesFor(table, s.id).map(n => `<div class="text-sm sm:text-base font-extrabold whitespace-pre-wrap break-words"><u>${escapeHtml(n.note)}</u></div>`).join('')}</div>` : ''}${o.note ? `<div class="mt-1 text-sm font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(o.note)}</u></div>` : ''}${isPicked && !isServed ? `<button type="button" onclick="undoPickupFromServeView('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" title="Click to undo pickup" class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass} underline decoration-dotted underline-offset-2 cursor-pointer hover:bg-amber-400/20">PICKED UP</button>` : `<span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass}">${badgeText}</span>`}</div><div class="shrink-0">${!isServed ? `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',true); openServeModal();" title="Mark this item as served (also records pickup if not yet marked)" class="px-3 py-2 rounded-xl bg-emerald-400 text-slateNavy hover:bg-emerald-300 active:scale-95 font-extrabold text-xs cursor-pointer">Mark Served</button>` : `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',false); openServeModal();" class="px-3 py-2 rounded-xl bg-parchment border border-amber-400/40 text-amber-200 font-bold text-xs">Un-Serve</button>`}</div></div>`;
       };
       let servingContent = '';
       if (serveViewMode === 'seat') {
@@ -1911,7 +1986,7 @@ document.addEventListener('fullscreenchange', () => {
           itemTotalsEl.innerHTML = orderedCourseGroups.map(([courseName, entries]) => `
             <section class="space-y-1.5">
               <div data-course-anchor="summary-${courseAnchorId(courseName)}" class="scroll-mt-4 text-[10px] font-extrabold uppercase tracking-wider text-brassSoft border-b border-white/10 pb-1">${escapeHtml(courseName)}</div>
-              ${entries.sort((a, b) => a.name.localeCompare(b.name) || Number(a.served) - Number(b.served)).map(g => `<div class="flex flex-wrap items-start gap-x-2 gap-y-1 text-ink"><span class="min-w-0 flex-1" style="overflow-wrap:anywhere;word-break:normal;white-space:normal"><strong>${g.qty}×</strong> <span class="${g.served ? 'line-through text-muted' : ''}">${escapeHtml(g.name)}</span>${isPremiumOrder(g.menuId, g.name) ? premiumBadgeHtml() : ''}${g.served ? ' <span class="text-[10px] font-bold text-emerald-300 no-underline">SERVED</span>' : ''}${g.note ? `<span class="block pl-5 mt-1 text-sm font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(g.note)}</u></span>` : ''}</span></div>`).join('')}
+              ${entries.sort((a, b) => a.name.localeCompare(b.name) || Number(a.served) - Number(b.served)).map(g => `<div class="flex flex-wrap items-start gap-x-2 gap-y-1 text-ink"><span class="min-w-0 flex-1" style="overflow-wrap:anywhere;word-break:normal;white-space:normal"><strong>${g.qty}×</strong> <span class="${g.served ? 'line-through decoration-black decoration-2 text-muted' : ''}">${escapeHtml(g.name)}</span>${isPremiumOrder(g.menuId, g.name) ? premiumBadgeHtml() : ''}${g.served ? ' <span class="text-[10px] font-bold text-emerald-300 no-underline">SERVED</span>' : ''}${g.note ? `<span class="block pl-5 mt-1 text-sm font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(g.note)}</u></span>` : ''}</span></div>`).join('')}
             </section>`).join('');
         } else totalsSection.classList.add('hidden');
       }
@@ -1929,7 +2004,7 @@ document.addEventListener('fullscreenchange', () => {
           const orderRows = orderedGroups.map(([courseName, orders]) => `
             <section data-course-anchor="summary-detail-${courseAnchorId(courseName)}-${String(s.id).replace(/[^a-zA-Z0-9_-]/g, '')}" class="pt-2 first:pt-0 scroll-mt-4">
               <div class="flex items-center justify-between gap-2 mb-1.5"><h4 class="text-[11px] font-extrabold uppercase tracking-wider text-brassSoft">${escapeHtml(courseName)}</h4><span class="text-[10px] text-muted">${orders.length} item${orders.length === 1 ? '' : 's'}</span></div>
-              <div class="space-y-1">${orders.map(o => `<div class="flex items-center justify-between gap-2 text-xs text-ink py-1.5 border-t border-white/5"><div class="min-w-0 flex-1"><div><strong class="text-brassSoft">1×</strong> <span class="${o.servedAtGuest ? 'line-through text-muted' : ''}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</span></div>${o.note ? `<div class="mt-1 text-sm font-extrabold text-amber-200 break-words pl-5 whitespace-pre-wrap"><u>${escapeHtml(o.note)}</u></div>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="editOrderItem('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" class="px-2 min-h-8 rounded-lg bg-brass/15 border border-brass/40 text-brassSoft text-[11px] font-bold cursor-pointer">Edit</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',-1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">−</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">+</button></div></div>`).join('')}</div>
+              <div class="space-y-1">${orders.map(o => `<div class="flex items-center justify-between gap-2 text-xs text-ink py-1.5 border-t border-white/5"><div class="min-w-0 flex-1"><div><strong class="text-brassSoft">1×</strong> <span class="${o.servedAtGuest ? 'line-through decoration-black decoration-2 text-muted' : ''}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</span></div>${o.note ? `<div class="mt-1 text-sm font-extrabold text-amber-200 break-words pl-5 whitespace-pre-wrap"><u>${escapeHtml(o.note)}</u></div>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="editOrderItem('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" class="px-2 min-h-8 rounded-lg bg-brass/15 border border-brass/40 text-brassSoft text-[11px] font-bold cursor-pointer">Edit</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',-1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">−</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">+</button></div></div>`).join('')}</div>
             </section>`).join('');
           return `<div class="p-2.5 rounded-xl bg-parchment border border-white/10 space-y-2"><div class="flex items-center justify-between text-xs font-bold text-brassSoft"><span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${s.orders.length}</span></div>${s.orders.length ? orderRows : '<div class="text-[11px] text-muted">No items</div>'}</div>`;
         }).join('');
