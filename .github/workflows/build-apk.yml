@@ -207,6 +207,8 @@ jobs:
           import android.os.Bundle;
           import android.view.View;
           import android.webkit.JavascriptInterface;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
           import com.getcapacitor.BridgeActivity;
 
           public class MainActivity extends BridgeActivity {
@@ -216,6 +218,13 @@ jobs:
                   super.onCreate(savedInstanceState);
 
                   if (getBridge() != null && getBridge().getWebView() != null) {
+                      WebView webView = getBridge().getWebView();
+                      WebSettings webSettings = webView.getSettings();
+                      webSettings.setSupportZoom(true);
+                      webSettings.setBuiltInZoomControls(true);
+                      webSettings.setDisplayZoomControls(false);
+
+
                       getBridge().getWebView().addJavascriptInterface(
                           new AndroidBridge(),
                           "AndroidBridge"
