@@ -3327,6 +3327,10 @@ document.addEventListener('fullscreenchange', () => {
           const top = viewport ? viewport.offsetTop : 0;
           const width = viewport ? viewport.width : window.innerWidth;
           const height = viewport ? viewport.height : window.innerHeight;
+          // Pinch zoom changes CSS-pixel sizing. Counter-scale the two dock
+          // buttons so their visible size stays constant on the screen.
+          const zoomScale = viewport ? Math.max(0.1, viewport.scale || 1) : 1;
+          const buttonCounterScale = 1 / zoomScale;
           const edge = 10;
 
           dock.style.setProperty('position', 'fixed', 'important');
@@ -3351,7 +3355,10 @@ document.addEventListener('fullscreenchange', () => {
             button.style.setProperty('inset', 'auto', 'important');
             button.style.setProperty('pointer-events', 'auto', 'important');
             button.style.setProperty('visibility', 'visible', 'important');
+            button.style.setProperty('transform', 'scale(' + buttonCounterScale + ')', 'important');
           });
+          if (summary) summary.style.setProperty('transform-origin', 'left center', 'important');
+          if (menu) menu.style.setProperty('transform-origin', 'right center', 'important');
           if (summary) summary.style.setProperty('order', '1', 'important');
           if (menu) {
             menu.style.setProperty('order', '2', 'important');
