@@ -3318,20 +3318,19 @@ document.addEventListener('fullscreenchange', () => {
       if (!dock) return;
       let frame = 0;
 
-      // Keep the dock locked to the same two screen edges: Summary left, MENU right.
+      // Keep the entire floating dock locked to the visible screen edges.
+      // Scale the dock as one unit so all four controls retain their size,
+      // while its layout coordinates compensate for pinch-zoom.
       const updateDockForVisualViewport = () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
           const viewport = window.visualViewport;
+          const zoomScale = viewport ? Math.max(0.1, viewport.scale || 1) : 1;
+          const edge = 10 / zoomScale;
           const left = viewport ? viewport.offsetLeft : 0;
           const top = viewport ? viewport.offsetTop : 0;
           const width = viewport ? viewport.width : window.innerWidth;
           const height = viewport ? viewport.height : window.innerHeight;
-          // Pinch zoom changes CSS-pixel sizing. Counter-scale the two dock
-          // buttons so their visible size stays constant on the screen.
-          const zoomScale = viewport ? Math.max(0.1, viewport.scale || 1) : 1;
-          const buttonCounterScale = 1 / zoomScale;
-          const edge = 10;
 
           dock.style.setProperty('position', 'fixed', 'important');
           dock.style.setProperty('display', 'flex', 'important');
@@ -3342,8 +3341,9 @@ document.addEventListener('fullscreenchange', () => {
           dock.style.setProperty('right', 'auto', 'important');
           dock.style.setProperty('width', Math.max(0, width - edge * 2) + 'px', 'important');
           dock.style.setProperty('bottom', 'auto', 'important');
-          dock.style.setProperty('top', (top + height - dock.getBoundingClientRect().height - edge) + 'px', 'important');
-          dock.style.setProperty('transform', 'none', 'important');
+          dock.style.setProperty('top', (top + height - (dock.offsetHeight / zoomScale) - edge) + 'px', 'important');
+          dock.style.setProperty('transform', 'scale(' + (1 / zoomScale) + ')', 'important');
+          dock.style.setProperty('transform-origin', 'bottom left', 'important');
           dock.style.setProperty('z-index', '2147483647', 'important');
           dock.style.setProperty('pointer-events', 'none', 'important');
 
@@ -3351,31 +3351,23 @@ document.addEventListener('fullscreenchange', () => {
           const menu = dock.querySelector('#floatingMenuJumpBtn');
           const summaryAction = dock.querySelector('#floatingOrderSummaryActionBtn');
           const guestAction = dock.querySelector('#floatingLiveGuestOrderBtn');
-          // Counter-scale every floating control, including both expanded
-          // Order Summary submenu buttons, not only the two dock buttons.
+
           [summary, menu, summaryAction, guestAction].forEach(button => {
             if (!button) return;
             button.style.setProperty('pointer-events', 'auto', 'important');
             button.style.setProperty('visibility', 'visible', 'important');
-            button.style.setProperty('transform', 'scale(' + buttonCounterScale + ')', 'important');
+            button.style.setProperty('transform', 'none', 'important');
           });
           if (summary) {
             summary.style.setProperty('position', 'relative', 'important');
             summary.style.setProperty('inset', 'auto', 'important');
-            summary.style.setProperty('transform-origin', 'left center', 'important');
+            summary.style.setProperty('transform-origin', 'initial', 'important');
+            summary.style.setProperty('order', '1', 'important');
           }
           if (menu) {
             menu.style.setProperty('position', 'relative', 'important');
             menu.style.setProperty('inset', 'auto', 'important');
-            menu.style.setProperty('transform-origin', 'right center', 'important');
-          }
-          [summaryAction, guestAction].forEach(button => {
-            if (!button) return;
-            button.style.setProperty('position', 'absolute', 'important');
-            button.style.setProperty('transform-origin', 'left bottom', 'important');
-          });
-          if (summary) summary.style.setProperty('order', '1', 'important');
-          if (menu) {
+            menu.style.setProperty('transform-origin', 'initial', 'important');
             menu.style.setProperty('order', '2', 'important');
             menu.style.setProperty('margin-left', 'auto', 'important');
             menu.style.setProperty('width', '52px', 'important');
@@ -3384,6 +3376,11 @@ document.addEventListener('fullscreenchange', () => {
             menu.style.setProperty('border-radius', '999px', 'important');
             menu.style.setProperty('flex', '0 0 52px', 'important');
           }
+          [summaryAction, guestAction].forEach(button => {
+            if (!button) return;
+            button.style.setProperty('position', 'absolute', 'important');
+            button.style.setProperty('transform-origin', 'initial', 'important');
+          });
         });
       };
 
