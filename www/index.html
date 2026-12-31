@@ -426,6 +426,31 @@
       #appWorkspace > div, #appWorkspace > aside { grid-column: 1 / -1 !important; }
     }
   </style>
+
+  <style id="portrait-floating-zoom-stability">
+    /* Keep the floating dock inside the visible portrait viewport while pinch-zooming. */
+    @media (max-width: 640px) and (orientation: portrait) {
+      #floatingSummaryActions {
+        position: fixed !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: 10px !important;
+        width: calc(100vw - 20px) !important;
+        max-width: none !important;
+        transform-origin: bottom left !important;
+        z-index: 99999 !important;
+      }
+      #floatingSummaryActions > #floatingSummaryBtn:not(.hidden) {
+        flex: 0 1 auto !important;
+        max-width: calc(100% - 64px) !important;
+        white-space: nowrap !important;
+      }
+      #floatingSummaryActions > #floatingMenuJumpBtn {
+        flex: 0 0 52px !important;
+      }
+    }
+  </style>
+
 </head>
 <body class="antialiased selection:bg-brass/30 selection:text-brassSoft">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
@@ -3003,5 +3028,51 @@ document.addEventListener('fullscreenchange', () => {
     applyOrderPadSettings();
     renderAll();
   </script>
+
+  <script id="portrait-floating-zoom-stability-script">
+    (() => {
+      const dock = document.getElementById('floatingSummaryActions');
+      if (!dock) return;
+      const portraitPhone = window.matchMedia('(max-width: 640px) and (orientation: portrait)');
+      let frame = 0;
+      const updateDockForVisualViewport = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          if (!portraitPhone.matches) {
+            dock.style.removeProperty('top');
+            dock.style.removeProperty('left');
+            dock.style.removeProperty('right');
+            dock.style.removeProperty('bottom');
+            dock.style.removeProperty('width');
+            dock.style.removeProperty('transform');
+            return;
+          }
+          const viewport = window.visualViewport;
+          const scale = viewport && viewport.scale ? viewport.scale : 1;
+          const offsetLeft = viewport ? viewport.offsetLeft : 0;
+          const offsetTop = viewport ? viewport.offsetTop : 0;
+          const visibleWidth = viewport ? viewport.width : window.innerWidth;
+          const visibleHeight = viewport ? viewport.height : window.innerHeight;
+          const edge = 10 / scale;
+          dock.style.left = (offsetLeft + edge) + 'px';
+          dock.style.right = 'auto';
+          dock.style.width = Math.max(120, visibleWidth - edge * 2) + 'px';
+          dock.style.bottom = 'auto';
+          dock.style.top = (offsetTop + visibleHeight - dock.offsetHeight - edge) + 'px';
+          dock.style.transform = 'scale(' + (1 / scale) + ')';
+          dock.style.transformOrigin = 'bottom left';
+        });
+      };
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', updateDockForVisualViewport, { passive: true });
+        window.visualViewport.addEventListener('scroll', updateDockForVisualViewport, { passive: true });
+      }
+      window.addEventListener('resize', updateDockForVisualViewport, { passive: true });
+      window.addEventListener('orientationchange', updateDockForVisualViewport, { passive: true });
+      document.addEventListener('visibilitychange', updateDockForVisualViewport);
+      updateDockForVisualViewport();
+    })();
+  </script>
+
 </body>
 </html>
