@@ -394,6 +394,38 @@
 
   </style>
 
+
+  <style id="orderpad-mobile-landscape-fix">
+    /* Mobile touch/zoom support: native Android WebView must also enable built-in zoom. */
+    html, body { touch-action: pan-x pan-y pinch-zoom; }
+    @media (max-width: 900px) and (orientation: landscape) {
+      html, body { width: 100%; min-width: 0; overflow-x: hidden; }
+      body { font-size: 13px; padding-bottom: calc(62px + var(--safe-bottom)); }
+      body > .max-w-7xl { width: 100%; max-width: 100%; margin: 0; padding: 7px 9px calc(10px + var(--safe-bottom)); }
+      header.glass-panel { padding: 8px 10px !important; gap: 7px !important; border-radius: 12px !important; }
+      header h1 { font-size: 1rem !important; line-height: 1.15 !important; }
+      header .header-actions { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; gap: 6px !important; padding: 1px 0 4px !important; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      header .header-actions::-webkit-scrollbar { display: none; }
+      header .header-actions button { flex: 0 0 auto; min-height: 34px !important; padding: 6px 9px !important; font-size: 10px !important; white-space: nowrap; }
+      #tableTabs { flex-wrap: nowrap !important; overflow-x: auto !important; gap: 6px !important; padding-bottom: 4px; scrollbar-width: none; }
+      #appWorkspace { display: grid !important; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr) !important; align-items: start; gap: 8px !important; }
+      #appWorkspace > div, #appWorkspace > aside { min-width: 0 !important; width: auto !important; grid-column: auto !important; }
+      #appWorkspace section.glass-panel { min-width: 0; padding: 9px !important; border-radius: 12px !important; }
+      #seatGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; }
+      #menuGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7px !important; }
+      #categoryTabs { flex-wrap: nowrap !important; overflow-x: auto !important; gap: 6px !important; scrollbar-width: none; }
+      #categoryTabs > * { flex: 0 0 auto; white-space: nowrap; }
+      #diningMenuSearch { min-height: 38px !important; font-size: 14px !important; }
+      #floatingSummaryActions { left: max(8px, var(--safe-left)) !important; right: max(8px, var(--safe-right)) !important; bottom: calc(5px + var(--safe-bottom)) !important; gap: 7px !important; }
+      #floatingSummaryActions button { min-height: 36px !important; padding: 7px 10px !important; font-size: 10px !important; }
+      #modalBackdrop { padding: 6px !important; }
+      #modalBody { max-height: calc(100dvh - 14px - var(--safe-top) - var(--safe-bottom)) !important; overflow-y: auto !important; }
+    }
+    @media (max-width: 640px) and (orientation: portrait) {
+      #appWorkspace { grid-template-columns: minmax(0, 1fr) !important; }
+      #appWorkspace > div, #appWorkspace > aside { grid-column: 1 / -1 !important; }
+    }
+  </style>
 </head>
 <body class="antialiased selection:bg-brass/30 selection:text-brassSoft">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
