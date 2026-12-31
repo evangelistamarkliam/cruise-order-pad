@@ -220,6 +220,15 @@ jobs:
                   if (getBridge() != null && getBridge().getWebView() != null) {
                       WebView webView = getBridge().getWebView();
                       WebSettings webSettings = webView.getSettings();
+
+                      // Respect the page's device-width viewport so responsive
+                      // portrait and landscape layouts start at the correct fit.
+                      webSettings.setUseWideViewPort(true);
+                      webSettings.setLoadWithOverviewMode(false);
+                      webSettings.setTextZoom(100);
+                      webView.setInitialScale(0);
+
+                      // Keep native pinch-to-zoom enabled without showing controls.
                       webSettings.setSupportZoom(true);
                       webSettings.setBuiltInZoomControls(true);
                       webSettings.setDisplayZoomControls(false);
