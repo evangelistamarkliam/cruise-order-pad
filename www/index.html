@@ -3311,12 +3311,16 @@ document.addEventListener('fullscreenchange', () => {
         frame = requestAnimationFrame(() => {
           const vv = window.visualViewport;
           const portraitPhone = window.matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
+          const landscapePhone = window.matchMedia('(max-width: 900px) and (orientation: landscape)').matches;
+          const phoneLayout = portraitPhone || landscapePhone;
 
-          /* Keep the established layout unchanged outside phone portrait mode. */
-          if (!portraitPhone) {
+          /* Keep the desktop layout unchanged; stabilize floating controls on phones
+             in both portrait and landscape orientations. */
+          if (!phoneLayout) {
             dock.style.removeProperty('display');
+            dock.style.removeProperty('pointer-events');
             controls.forEach(button => {
-              ['position','left','right','top','bottom','transform','transform-origin','z-index','max-width','width','height','min-height','flex'].forEach(prop => button.style.removeProperty(prop));
+              ['position','left','right','top','bottom','transform','transform-origin','z-index','max-width','width','height','min-height','flex','pointer-events','border-radius'].forEach(prop => button.style.removeProperty(prop));
             });
             return;
           }
