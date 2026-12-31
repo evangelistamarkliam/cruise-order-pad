@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
   <meta name="theme-color" content="#0d1b2e" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -64,6 +64,78 @@
     .seat-pill {
       transition: transform 0.12s ease, border-color 0.12s ease;
     }
+    body.orderpad-large-text { font-size: 1.06rem; }
+    body.orderpad-large-text button, body.orderpad-large-text input, body.orderpad-large-text select, body.orderpad-large-text textarea { font-size: 1.06em; }
+    body.orderpad-large-text p, body.orderpad-large-text label, body.orderpad-large-text span { line-height: 1.45; }
+    body.orderpad-compact-mode .glass-panel { padding: .65rem !important; }
+    body.orderpad-compact-mode .header-actions button { padding-top: .4rem !important; padding-bottom: .4rem !important; }
+    body.orderpad-text-small { font-size: .94rem; }
+    body.orderpad-text-large { font-size: 1.1rem; }
+    body.orderpad-text-large button, body.orderpad-text-large input, body.orderpad-text-large select, body.orderpad-text-large textarea { font-size: 1.08em; }
+    body.orderpad-buttons-small button { min-height: 30px; padding-top: .35rem !important; padding-bottom: .35rem !important; }
+    body.orderpad-buttons-large button { min-height: 46px; }
+    body.orderpad-high-contrast .glass-panel { border-color: rgba(240,215,127,.75); box-shadow: 0 0 0 1px rgba(240,215,127,.18); }
+    body.orderpad-light { background: #edf2f7 !important; color: #172334 !important; }
+    body.orderpad-light .glass-panel { background: rgba(255,255,255,.97) !important; border-color: #c5a64a !important; color: #172334 !important; }
+    body.orderpad-light .text-ink { color: #172334 !important; }
+    body.orderpad-light .text-muted { color: #536477 !important; }
+    body.orderpad-light .bg-parchment { background: #f2f5f9 !important; }
+    body.orderpad-light .bg-card { background: #e5ebf2 !important; }
+    body.orderpad-light input, body.orderpad-light select, body.orderpad-light textarea { color: #172334 !important; background-color: #fff !important; }
+
+    /* Rich dark palettes for the Order Pad. These recolor the workspace only;
+       semantic warning/success colors remain unchanged for service safety. */
+    body.orderpad-theme-navy {
+      --op-bg:#07111f; --op-glow:#152b49; --op-panel:#0d1b2e; --op-card:#12243c; --op-parchment:#0a1626;
+      --op-accent:#d4af37; --op-accent-soft:#f0d77f; --op-text:#f5f7fa; --op-muted:#9fb0c7; --op-border:rgba(212,175,55,.28);
+    }
+    body.orderpad-theme-ocean {
+      --op-bg:#061923; --op-glow:#123d50; --op-panel:#0a2938; --op-card:#10394b; --op-parchment:#082230;
+      --op-accent:#42c6c8; --op-accent-soft:#a5f0e8; --op-text:#effcfb; --op-muted:#9fc4ca; --op-border:rgba(66,198,200,.32);
+    }
+    body.orderpad-theme-emerald {
+      --op-bg:#081914; --op-glow:#1b4936; --op-panel:#102b23; --op-card:#17392e; --op-parchment:#0c241d;
+      --op-accent:#8bc68b; --op-accent-soft:#c8efb5; --op-text:#f1faf3; --op-muted:#a5c1af; --op-border:rgba(139,198,139,.3);
+    }
+    body.orderpad-theme-burgundy {
+      --op-bg:#1c0b15; --op-glow:#4a1c32; --op-panel:#341525; --op-card:#462032; --op-parchment:#260f1c;
+      --op-accent:#d9a46f; --op-accent-soft:#f0d0a5; --op-text:#fff5f1; --op-muted:#c9aab4; --op-border:rgba(217,164,111,.3);
+    }
+    body.orderpad-theme-purple {
+      --op-bg:#120e24; --op-glow:#30245b; --op-panel:#211a3d; --op-card:#2f2752; --op-parchment:#1b1535;
+      --op-accent:#b9a7f5; --op-accent-soft:#ded3ff; --op-text:#f7f4ff; --op-muted:#bcb4d6; --op-border:rgba(185,167,245,.32);
+    }
+    body.orderpad-theme-graphite {
+      --op-bg:#10151b; --op-glow:#293644; --op-panel:#1b2530; --op-card:#263340; --op-parchment:#151e27;
+      --op-accent:#d9ad68; --op-accent-soft:#f1d3a1; --op-text:#f2f5f7; --op-muted:#adb9c4; --op-border:rgba(217,173,104,.3);
+    }
+    body[class*="orderpad-theme-"] {
+      background: radial-gradient(circle at top, var(--op-glow) 0%, var(--op-bg) 68%) !important;
+      color:var(--op-text) !important;
+    }
+    body[class*="orderpad-theme-"] .glass-panel {
+      background:var(--op-panel) !important; border-color:var(--op-border) !important;
+    }
+    body[class*="orderpad-theme-"] [class~="bg-slateNavy"],
+    body[class*="orderpad-theme-"] [class~="bg-panel"] { background-color:var(--op-panel) !important; }
+    body[class*="orderpad-theme-"] [class~="bg-card"],
+    body[class*="orderpad-theme-"] [class~="bg-card/70"],
+    body[class*="orderpad-theme-"] [class~="bg-card/80"] { background-color:var(--op-card) !important; }
+    body[class*="orderpad-theme-"] [class~="bg-parchment"] { background-color:var(--op-parchment) !important; }
+    body[class*="orderpad-theme-"] [class~="text-ink"] { color:var(--op-text) !important; }
+    body[class*="orderpad-theme-"] [class~="text-muted"] { color:var(--op-muted) !important; }
+    body[class*="orderpad-theme-"] [class~="text-brass"],
+    body[class*="orderpad-theme-"] [class~="text-brassSoft"] { color:var(--op-accent-soft) !important; }
+    body[class*="orderpad-theme-"] [class~="bg-brass"] { background-color:var(--op-accent) !important; }
+    body[class*="orderpad-theme-"] [class~="bg-brassSoft"] { background-color:var(--op-accent-soft) !important; }
+    body[class*="orderpad-theme-"] [class*="border-brass"] { border-color:var(--op-border) !important; }
+    body[class*="orderpad-theme-"] input:not([type="checkbox"]),
+    body[class*="orderpad-theme-"] select,
+    body[class*="orderpad-theme-"] textarea { background-color:var(--op-parchment) !important; color:var(--op-text) !important; border-color:var(--op-border) !important; }
+    body[class*="orderpad-theme-"] .glass-panel { box-shadow:0 18px 40px rgba(0,0,0,.26); }
+    .orderpad-theme-card { display:flex; align-items:center; gap:.65rem; width:100%; min-width:0; padding:.65rem; text-align:left; border:1px solid rgba(255,255,255,.14); border-radius:.8rem; background:rgba(255,255,255,.035); color:inherit; cursor:pointer; }
+    .orderpad-theme-card[aria-pressed="true"] { border:2px solid var(--op-accent, #d4af37); background:rgba(255,255,255,.08); box-shadow:0 0 0 2px rgba(255,255,255,.04); }
+    .orderpad-theme-swatch { width:2.4rem; height:2.4rem; border-radius:.65rem; flex:0 0 auto; border:1px solid rgba(255,255,255,.25); box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
     .seat-pill:active {
       transform: scale(0.98);
     }
@@ -170,87 +242,156 @@
       #appWorkspace section.glass-panel { padding: 10px !important; }
       #modalBody { padding: 10px !important; }
     }
-  </style>
 
+    /* Portrait + landscape: keep both submenu actions inside the visible phone viewport */
+    @media (max-width: 640px) {
+      #floatingSummaryActions {
+        display: flex !important;
+        position: fixed !important;
+        inset-inline: 10px !important;
+        bottom: calc(10px + var(--safe-bottom)) !important;
+        width: auto !important;
+        max-height: calc(100dvh - 24px - var(--safe-top) - var(--safe-bottom)) !important;
+        overflow: visible !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: flex-end !important;
+        gap: 8px !important;
+        z-index: 9999 !important;
+        transform: none !important;
+        pointer-events: none !important;
+      }
+      #floatingSummaryActions > button:not(.hidden) {
+        display: inline-flex !important;
+        position: relative !important;
+        inset: auto !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        max-width: 100% !important;
+        min-height: 44px !important;
+        white-space: normal !important;
+        text-align: left !important;
+        pointer-events: auto !important;
+        visibility: visible !important;
+      }
+      #floatingSummaryActions > #floatingSummaryBtn:not(.hidden) {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: max-content !important;
+        align-self: flex-start !important;
+        justify-content: center !important;
+        gap: 7px !important;
+        padding: 9px 13px !important;
+        min-height: 42px !important;
+        border-radius: 12px !important;
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+      }
+      #floatingSummaryActions > #floatingSummaryBtn #floatingSummaryBadge {
+        padding: 2px 6px !important;
+        font-size: 10px !important;
+      }
+      #floatingSummaryActions > #floatingOrderSummaryActionBtn:not(.hidden),
+      #floatingSummaryActions > #floatingLiveGuestOrderBtn:not(.hidden) {
+        align-self: flex-start !important;
+        padding: 10px 14px !important;
+      }
+    }
+    /* Responsive bottom dock: Order Summary left, circular MENU right. */
+    #floatingSummaryActions {
+      position: fixed !important;
+      left: max(14px, var(--safe-left)) !important;
+      right: max(14px, var(--safe-right)) !important;
+      bottom: calc(14px + var(--safe-bottom)) !important;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
+      width: auto !important;
+      max-width: none !important;
+      z-index: 9999 !important;
+      pointer-events: none !important;
+    }
+    #floatingSummaryActions > button {
+      position: relative !important;
+      inset: auto !important;
+      flex: 0 0 auto !important;
+      pointer-events: auto !important;
+      white-space: nowrap !important;
+    }
+    #floatingSummaryActions > #floatingSummaryBtn:not(.hidden) {
+      order: 1 !important;
+      align-self: center !important;
+      min-height: 48px !important;
+      padding: 10px 15px !important;
+      border-radius: 14px !important;
+      font-size: 12px !important;
+    }
+    #floatingSummaryActions > #floatingMenuJumpBtn {
+      order: 2 !important;
+      width: 58px !important;
+      height: 58px !important;
+      min-height: 58px !important;
+      padding: 0 !important;
+      border-radius: 999px !important;
+      flex-direction: column !important;
+      gap: 1px !important;
+      font-size: 11px !important;
+      line-height: 1.1 !important;
+      background: #d4af37 !important;
+      color: #10243b !important;
+      border: 2px solid rgba(255,255,255,.85) !important;
+    }
+    #floatingSummaryActions > #floatingOrderSummaryActionBtn:not(.hidden),
+    #floatingSummaryActions > #floatingLiveGuestOrderBtn:not(.hidden) {
+      position: absolute !important;
+      left: 0 !important;
+      bottom: calc(100% + 8px) !important;
+      max-width: min(78vw, 300px) !important;
+      white-space: normal !important;
+      padding: 10px 14px !important;
+      border-radius: 12px !important;
+      background: #d4af37 !important;
+      color: #10243b !important;
+      border: 1px solid rgba(255,255,255,.65) !important;
+      font-size: 12px !important;
+      box-shadow: 0 8px 22px rgba(0,0,0,.28) !important;
+    }
+    /* Correct vertical order when the floating summary control expands:
+       ORDER SUMMARY first (higher), LIVE CURRENT GUEST ORDERS below it. */
+    #floatingSummaryActions > #floatingOrderSummaryActionBtn:not(.hidden) { bottom: calc(100% + 58px) !important; }
+    #floatingSummaryActions > #floatingLiveGuestOrderBtn:not(.hidden) { bottom: calc(100% + 8px) !important; }
+    @media (max-width: 640px) {
+      #floatingSummaryActions {
+        left: max(10px, var(--safe-left)) !important;
+        right: max(10px, var(--safe-right)) !important;
+        bottom: calc(10px + var(--safe-bottom)) !important;
+        gap: 8px !important;
+      }
+      #floatingSummaryActions > #floatingSummaryBtn:not(.hidden) {
+        min-height: 44px !important;
+        padding: 8px 11px !important;
+        font-size: 11px !important;
+        border-radius: 12px !important;
+      }
+      #floatingSummaryActions > #floatingMenuJumpBtn {
+        width: 52px !important;
+        height: 52px !important;
+        min-height: 52px !important;
+        font-size: 10px !important;
+      }
+      #floatingSummaryActions > #floatingSummaryBtn #floatingSummaryBadge {
+        padding: 2px 6px !important;
+        font-size: 10px !important;
+      }
+    }
+    @media (max-height: 500px) and (orientation: landscape) {
+      #floatingSummaryActions { bottom: calc(6px + var(--safe-bottom)) !important; }
+      #floatingSummaryActions > #floatingMenuJumpBtn { width: 44px !important; height: 44px !important; min-height: 44px !important; }
+      #floatingSummaryActions > #floatingSummaryBtn:not(.hidden) { min-height: 40px !important; }
+    }
 
-  <style id="orderpad-compact-phone-typography">
-    /* Compact, readable typography and spacing on phones */
-    @media (max-width: 640px) {
-      body { font-size: 13px !important; line-height: 1.4; }
-      body > .max-w-7xl { padding-top: 8px !important; padding-bottom: calc(14px + var(--safe-bottom)) !important; }
-      header.glass-panel { padding: 10px !important; gap: 8px !important; }
-      header h1, #activeTableTitle { font-size: 15px !important; line-height: 1.25 !important; }
-      header .header-actions { gap: 6px !important; }
-      header .header-actions button { min-height: 38px !important; padding: 7px 10px !important; font-size: 11px !important; }
-      #appWorkspace { gap: 9px !important; }
-      #appWorkspace section.glass-panel { padding: 10px !important; border-radius: 13px !important; }
-      #appWorkspace h2 { font-size: 14px !important; line-height: 1.3 !important; }
-      #appWorkspace h3, #appWorkspace h4 { font-size: 13px !important; line-height: 1.3 !important; }
-      #seatGrid, #menuGrid { gap: 8px !important; }
-      #categoryTabs { gap: 6px !important; padding-bottom: 6px !important; }
-      #categoryTabs button { min-height: 36px !important; padding: 7px 9px !important; font-size: 11px !important; }
-      #seatGrid .seat-pill { padding: 9px !important; gap: 7px !important; }
-      #summaryList { font-size: 12px !important; }
-      #modalBody { padding: 10px !important; font-size: 13px !important; }
-      #modalBody > * + * { margin-top: 9px; }
-      #modalTitle { font-size: 15px !important; }
-      #modalBackdrop > .glass-panel > div:first-child { padding: 10px 12px !important; }
-      #modalBody button, #modalBody label { min-height: 38px !important; }
-      #floatingSummaryBtn { min-height: 44px !important; font-size: 12px !important; }
-      /* Keep form fields comfortable to read and prevent mobile browser zoom */
-      input:not([type="checkbox"]):not([type="file"]), select, textarea,
-      #modalBody input:not([type="checkbox"]):not([type="file"]),
-      #modalBody select, #modalBody textarea { font-size: 16px !important; }
-      /* Compact common card and list padding without shrinking touch targets */
-      #appWorkspace .rounded-2xl, #appWorkspace .rounded-xl { scroll-margin-top: 8px; }
-    }
-    @media (max-width: 380px) {
-      body { font-size: 12.5px !important; }
-      body > .max-w-7xl { padding-left: 6px !important; padding-right: 6px !important; }
-      #appWorkspace section.glass-panel { padding: 9px !important; }
-      #modalBody { padding: 9px !important; }
-      header .header-actions button { padding-left: 8px !important; padding-right: 8px !important; }
-    }
-  </style>
-  <style id="phone-font-final-tuning">
-    /* Final phone typography tuning for the complete visible Order Pad screen */
-    @media (max-width: 640px) {
-      body { font-size: 12.5px !important; line-height: 1.38 !important; }
-      body > .max-w-7xl { padding: 8px 7px 90px !important; }
-      body > .max-w-7xl, #appWorkspace { gap: 10px !important; }
-      header { padding: 10px !important; gap: 8px !important; }
-      header h1 { font-size: 14px !important; line-height: 1.25 !important; }
-      header .header-actions { gap: 5px !important; }
-      header .header-actions button,
-      #appWorkspace button { line-height: 1.25 !important; }
-      #appWorkspace h2 { font-size: 13.5px !important; line-height: 1.3 !important; }
-      #appWorkspace h3, #appWorkspace h4 { font-size: 12.5px !important; line-height: 1.3 !important; }
-      #appWorkspace p, #appWorkspace li, #appWorkspace label,
-      #appWorkspace .text-sm { font-size: 12px !important; line-height: 1.4 !important; }
-      #appWorkspace .text-base { font-size: 13px !important; line-height: 1.35 !important; }
-      #appWorkspace .text-lg { font-size: 14px !important; line-height: 1.3 !important; }
-      #appWorkspace .text-xl, #appWorkspace .text-2xl { font-size: 15px !important; line-height: 1.25 !important; }
-      #appWorkspace .text-xs, #appWorkspace .text-\[11px\] { font-size: 10.5px !important; line-height: 1.35 !important; }
-      #appWorkspace .glass-panel, #appWorkspace section { padding: 9px !important; }
-      #appWorkspace .rounded-2xl, #appWorkspace .rounded-xl { scroll-margin-top: 8px; }
-      #categoryTabs { gap: 5px !important; }
-      #categoryTabs button { min-height: 34px !important; padding: 6px 8px !important; font-size: 10.5px !important; }
-      #diningMenuSearch { min-height: 40px !important; }
-      /* Menu cards: compact name, description and allergy details */
-      #appWorkspace [class*="menu-item"], #appWorkspace .menu-card { gap: 6px !important; }
-      #appWorkspace button { font-size: 11.5px; }
-      #appWorkspace .text-\[10px\] { font-size: 9.5px !important; }
-      #modalTitle { font-size: 14px !important; }
-      #modalBody { font-size: 12px !important; line-height: 1.4 !important; padding: 10px !important; }
-      #modalBody h2, #modalBody h3 { font-size: 13px !important; }
-      /* Keep controls easy to tap and prevent mobile browser zoom */
-      input:not([type=checkbox]):not([type=file]), select, textarea { font-size: 16px !important; }
-    }
-    @media (max-width: 380px) {
-      body { font-size: 12px !important; }
-      #appWorkspace h2 { font-size: 13px !important; }
-      #appWorkspace h3, #appWorkspace h4 { font-size: 12px !important; }
-    }
   </style>
 
 </head>
@@ -269,17 +410,18 @@
       </div>
 
       <div class="header-actions flex flex-wrap items-center gap-2">
-        <button type="button" onclick="renameActiveTable()" class="px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs font-semibold text-ink hover:border-brass transition cursor-pointer shrink-0">Rename</button>
         <button type="button" onclick="removeActiveTable()" class="px-3 py-2 rounded-xl bg-parchment border border-rose-400/30 text-xs font-semibold text-rose-200 hover:border-rose-400 transition cursor-pointer shrink-0">- Table</button>
         <button type="button" onclick="addTable()" class="px-3 py-2 rounded-xl bg-parchment border border-brass/35 text-xs font-bold text-brassSoft hover:border-brass transition cursor-pointer shrink-0">+ Table</button>
         <button type="button" onclick="openMenuModal()" class="px-3 py-2 rounded-xl bg-card border border-brass/35 text-xs font-semibold text-brassSoft hover:border-brass transition cursor-pointer shrink-0">Manage Menu</button>
         <button type="button" onclick="openOrderReviewModal()" class="px-3 py-2 rounded-xl bg-card border border-brass/45 text-xs font-bold text-brassSoft hover:border-brass transition cursor-pointer shrink-0">Order Review (<span id="reviewCount">0</span>)</button>
         <button type="button" onclick="openPosModal()" class="px-3 py-2 rounded-xl bg-card border border-white/15 text-xs font-semibold text-ink hover:border-brass/60 transition cursor-pointer shrink-0">POS Summary</button>
+        <button type="button" onclick="openUnservedMonitor()" class="px-3 py-2 rounded-xl bg-amber-400/15 border border-amber-400/50 text-xs font-extrabold text-amber-200 hover:border-amber-300 transition cursor-pointer shrink-0">Unserved Monitor (<span id="unservedMonitorCount">0</span>)</button>
         <button type="button" onclick="openKitchenPickupModal()" class="px-3 py-2 rounded-xl bg-parchment border border-brass/50 text-xs font-extrabold text-brassSoft hover:border-brass transition cursor-pointer shrink-0">Kitchen Pickup (<span id="pickupCount">0</span>)</button>
-        <button type="button" onclick="openServeModal()" class="px-3 py-2 rounded-xl bg-parchment border border-brass/35 text-xs font-semibold text-brassSoft hover:border-brass transition cursor-pointer shrink-0">Serve Seat (<span id="servedCount">0</span>)</button>
+        <button type="button" onclick="openServeModal()" class="px-3 py-2 rounded-xl bg-parchment border border-brass/35 text-xs font-semibold text-brassSoft hover:border-brass transition cursor-pointer shrink-0">Serve View (<span id="servedCount">0</span>)</button>
         <button type="button" onclick="openHistoryModal()" class="px-3 py-2 rounded-xl bg-card border border-white/15 text-xs font-semibold text-ink hover:border-brass/60 transition cursor-pointer shrink-0">History (<span id="historyCount">0</span>)</button>
         <button type="button" onclick="openPolicyModal()" class="px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs font-semibold text-ink hover:border-brass/60 transition cursor-pointer shrink-0">Policy</button>
         <button type="button" onclick="submitOrder()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs font-extrabold hover:bg-brassSoft transition cursor-pointer shrink-0">Send Order</button>
+        <button id="orderPadSettingsBtn" type="button" onclick="openOrderPadSettings()" aria-label="Order Pad Settings" title="Settings" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-card border border-brass/40 text-brassSoft hover:border-brass transition cursor-pointer shrink-0 text-lg"><span aria-hidden="true">⚙</span><span class="sr-only">Settings</span></button>
         <div class="flex items-center gap-1 pl-1 border-l border-white/15 shrink-0">
           <button type="button" onclick="minimizeAppWindow()" title="Minimize workspace" class="px-2.5 py-2 rounded-xl bg-parchment border border-white/15 text-xs font-bold text-ink hover:border-brass transition cursor-pointer">−</button>
           <button type="button" id="maximizeBtn" onclick="toggleMaximizeWindow()" title="Maximize / Fullscreen" class="px-2.5 py-2 rounded-xl bg-parchment border border-white/15 text-xs font-bold text-brassSoft hover:border-brass transition cursor-pointer">⛶</button>
@@ -302,7 +444,7 @@
     <div id="closedScreen" class="hidden glass-panel rounded-2xl p-8 sm:p-12 text-center space-y-4 max-w-xl mx-auto my-8">
       <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-parchment border border-brass/40 text-brassSoft text-xl font-extrabold mx-auto">✕</div>
       <h2 class="text-xl sm:text-2xl font-extrabold text-ink">Order Pad Closed</h2>
-      <p class="text-xs sm:text-sm text-muted">All tables, seats, menu edits, and order history have been saved to this browser.</p>
+      <p class="text-xs sm:text-sm text-muted">Na-save ang lahat ng mesa, upuan, pagbabago sa menu, at kasaysayan ng order sa app na ito sa device na ito.</p>
       <div class="flex items-center justify-center gap-3 pt-2">
         <button type="button" onclick="reopenAppWindow()" class="px-5 py-2.5 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold hover:bg-brassSoft transition cursor-pointer">Reopen App</button>
       </div>
@@ -310,10 +452,9 @@
 
     <main id="appWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="lg:col-span-8 space-y-4">
-        <section class="glass-panel rounded-2xl p-4">
+        <section id="tableDetailsPanel" class="glass-panel rounded-2xl p-4">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
             <div class="flex flex-wrap items-center gap-2">
-              <h2 id="activeTableTitle" class="text-base sm:text-lg font-bold text-ink">Table 1</h2>
               <input id="activeTableNameInput" type="text" oninput="updateActiveTableName(this.value)" placeholder="Table name / #" aria-label="Table name" class="w-36 sm:w-44 px-2.5 py-1 rounded-xl bg-parchment border border-brass/35 text-xs font-bold text-brassSoft placeholder:text-muted focus:outline-none focus:border-brass" />
               <p id="activeSeatSubtitle" class="text-xs text-muted">Active Seat: Seat 1</p>
             </div>
@@ -336,7 +477,7 @@
           </div>
 
           <div class="mb-3 p-2.5 rounded-xl bg-parchment/90 border border-brass/25">
-            <label for="tableNotesInput" class="block text-[11px] font-bold uppercase tracking-wider text-brassSoft mb-1">Table Notes / Allergies (<span id="tableNotesLabel">Table 1</span>)</label>
+            <label for="tableNotesInput" class="block text-[11px] font-bold uppercase tracking-wider text-brassSoft mb-1">Table Notes / Allergies / Dietary Restrictions / Special Notes (<span id="tableNotesLabel">Table 1</span>)</label>
             <textarea id="tableNotesInput" rows="2" oninput="updateTableNotes(this.value)" placeholder="General table notes (optional)..." class="w-full px-2.5 py-1.5 rounded-lg bg-card border border-white/15 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brass resize-y"></textarea>
             <div class="mt-2 grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
               <select id="seatNoteAssignSelect" class="min-w-0 px-2.5 py-2 rounded-lg bg-card border border-white/15 text-xs text-ink focus:outline-none focus:border-brass"></select>
@@ -347,7 +488,12 @@
           <div id="seatGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
         </section>
 
-        <section class="glass-panel rounded-2xl p-4">
+        <section id="diningMenuSection" class="glass-panel rounded-2xl p-4">
+          <div class="flex items-center justify-start gap-2">
+            <button id="diningMenuToggleBtn" type="button" onclick="toggleDiningMenu()" aria-expanded="false" aria-controls="diningMenuContent" class="px-4 py-2 rounded-xl bg-brass text-slateNavy border border-brassSoft text-xs font-extrabold shadow-md hover:brightness-110 transition cursor-pointer">☰ MENU</button>
+            <button id="menuAdjacentTableBtn" type="button" onclick="toggleTableDetails()" aria-expanded="true" aria-controls="tableDetailsPanel" class="px-3 py-2 rounded-xl bg-parchment text-ink border border-brass/40 text-xs font-extrabold hover:border-brass transition cursor-pointer">Table 1 ▾</button>
+          </div>
+          <div id="diningMenuContent" class="hidden mt-3">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
             <div class="flex flex-wrap items-center gap-2">
               <h2 class="text-base sm:text-lg font-bold text-ink">Dining Menu</h2>
@@ -355,15 +501,13 @@
             </div>
             <div id="categoryTabs" class="flex flex-wrap gap-1.5"></div>
           </div>
-          <p class="mb-3 px-3 py-2 rounded-xl bg-parchment/80 border border-brass/25 text-[11px] text-muted leading-snug">
-            <span class="font-bold text-brassSoft">Premium Selections Note:</span> Available for an additional charge. Prices may vary depending on the ship and sailing. Please check the current onboard menu before confirming the price.
-          </p>
           <div class="mb-3 space-y-1.5">
             <div class="relative"><input id="diningMenuSearch" type="search" oninput="filterDiningMenuItems(this.value)" placeholder="Search dishes and drinks by name or description..." class="w-full px-4 py-3 pl-10 rounded-xl bg-parchment border border-brass/35 text-xs text-ink outline-none focus:border-brass" /><span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">⌕</span></div>
             <div class="flex items-center justify-between gap-2"><span id="diningMenuSearchCount" class="text-[11px] text-muted"></span><button type="button" onclick="clearDiningMenuSearch()" class="text-[11px] font-bold text-brassSoft hover:text-brass">Clear Search</button></div>
           </div>
           <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
           <div id="diningMenuNoResults" class="hidden p-5 text-center text-xs text-muted rounded-xl bg-parchment border border-white/10">No matching menu item found. Try another name or select a different category.</div>
+          </div>
         </section>
       </div>
 
@@ -451,13 +595,19 @@
 
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-bold shadow-xl"></div>
 
-  <button id="floatingSummaryBtn" type="button" onclick="scrollToOrderSummary()" class="fixed bottom-5 left-4 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-brass text-slateNavy border border-brassSoft/70 text-xs sm:text-sm font-extrabold shadow-2xl active:scale-95 transition cursor-pointer">
-    <span id="floatingSummaryLabel">Order Summary</span>
-    <span id="floatingSummaryBadge" class="px-2 py-0.5 rounded-lg bg-slateNavy text-brassSoft text-xs font-extrabold">0</span>
-  </button>
+  <div id="floatingSummaryActions" class="fixed bottom-5 inset-x-4 z-40 flex flex-row items-center justify-between gap-3">
+    <button id="floatingMenuJumpBtn" type="button" onclick="jumpToDiningMenu()" aria-label="Go to Dining Menu" title="Go to Dining Menu" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-brass text-slateNavy border border-brassSoft/70 text-xs font-extrabold shadow-xl active:scale-95 transition cursor-pointer">☰ MENU ↑</button>
+    <button id="floatingOrderSummaryActionBtn" type="button" onclick="openOrderSummaryFromFloating()" class="hidden px-3 py-2 rounded-lg bg-brass text-slateNavy text-xs font-extrabold hover:brightness-110 transition cursor-pointer active:scale-95 shadow-xl">ORDER SUMMARY</button>
+    <button id="floatingLiveGuestOrderBtn" type="button" onclick="openCurrentGuestOrdersFromFloating()" class="hidden px-3 py-2 rounded-lg bg-brass text-slateNavy text-xs font-extrabold hover:brightness-110 transition cursor-pointer active:scale-95 shadow-xl">LIVE CURRENT GUEST ORDERS</button>
+    <button id="floatingSummaryBtn" type="button" onclick="toggleFloatingSummaryActions()" aria-expanded="false" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-brass text-slateNavy border border-brassSoft/70 text-xs sm:text-sm font-extrabold shadow-2xl active:scale-95 transition cursor-pointer">
+      <span id="floatingSummaryLabel">Order Summary</span>
+      <span id="floatingSummaryBadge" class="px-2 py-0.5 rounded-lg bg-slateNavy text-brassSoft text-xs font-extrabold">0</span>
+    </button>
+  </div>
 
   <script>
     const STORAGE_STATE_KEY = 'cruise_orderpad_state_v1';
+    const STORAGE_SETTINGS_KEY = 'cruise_orderpad_settings_v1';
     const STORAGE_MENU_KEY = 'cruise_orderpad_menu_v1';
     const STORAGE_MENU_NIGHTS_KEY = 'cruise_orderpad_menu_nights_v1';
     const STORAGE_ACTIVE_NIGHT_KEY = 'cruise_orderpad_active_night_v1';
@@ -512,9 +662,10 @@
     function getMenuItemTagsHtml(item) {
       if (!item) return '';
       const a = Array.isArray(item.allergens) ? item.allergens : [];
-      const d = Array.isArray(item.dietary) ? item.dietary : [];
+      const d = orderPadSettings?.showDietaryTags === false ? [] : (Array.isArray(item.dietary) ? item.dietary : []);
       if (!a.length && !d.length) return '';
-      return `<div class="mt-1.5 space-y-1">${a.length ? `<div class="flex flex-wrap gap-1"><span class="text-[9px] uppercase font-extrabold text-amber-200 mr-1">Allergens:</span>${a.map(v => `<span class="px-1.5 py-0.5 rounded-md border border-amber-400/30 bg-amber-500/10 text-[9px] font-bold text-amber-100">${escapeHtml(v)}</span>`).join('')}</div>` : ''}${d.length ? `<div class="flex flex-wrap gap-1"><span class="text-[9px] uppercase font-extrabold text-emerald-200 mr-1">Dietary:</span>${d.map(v => `<span class="px-1.5 py-0.5 rounded-md border border-emerald-400/30 bg-emerald-500/10 text-[9px] font-bold text-emerald-100">${escapeHtml(v)}</span>`).join('')}</div>` : ''}</div>`;
+      const allergenTagClass = orderPadSettings?.highlightAllergens === false ? 'border-white/15 bg-card text-amber-100' : 'border-amber-400/50 bg-amber-500/20 text-amber-50';
+      return `<div class="mt-1.5 space-y-1">${a.length ? `<div class="flex flex-wrap gap-1"><span class="text-[9px] uppercase font-extrabold text-amber-200 mr-1">Allergens:</span>${a.map(v => `<span class="px-1.5 py-0.5 rounded-md border ${allergenTagClass} text-[9px] font-bold">${escapeHtml(v)}</span>`).join('')}</div>` : ''}${d.length ? `<div class="flex flex-wrap gap-1"><span class="text-[9px] uppercase font-extrabold text-emerald-200 mr-1">Dietary:</span>${d.map(v => `<span class="px-1.5 py-0.5 rounded-md border border-emerald-400/30 bg-emerald-500/10 text-[9px] font-bold text-emerald-100">${escapeHtml(v)}</span>`).join('')}</div>` : ''}</div>`;
     }
     function getMenuAllergenSection(item) {
       const suggested = item.allergenStatus !== 'VERIFIED';
@@ -752,6 +903,272 @@
       ])
     };
 
+    const KIDS_MENU_REFERENCE_ITEMS = [
+      makeComplimentaryItem('kids_chicken_tenders', 'Chicken Tenders', 'Kids Menu', 'Crispy chicken tenders served with a choice of dipping sauce.'),
+      makeComplimentaryItem('kids_cheeseburger', 'Kids Cheeseburger', 'Kids Menu', 'A small beef cheeseburger served with a soft bun.'),
+      makeComplimentaryItem('kids_grilled_cheese', 'Grilled Cheese Sandwich', 'Kids Menu', 'Toasted bread filled with melted cheese.'),
+      makeComplimentaryItem('kids_mac_cheese', 'Macaroni & Cheese', 'Kids Menu', 'Tender macaroni in a creamy cheese sauce.'),
+      makeComplimentaryItem('kids_spaghetti', 'Spaghetti Marinara', 'Kids Menu', 'Spaghetti served with a mild tomato marinara sauce.'),
+      makeComplimentaryItem('kids_hotdog', 'Hot Dog', 'Kids Menu', 'A classic hot dog served in a soft bun.'),
+      makeComplimentaryItem('kids_fish_fingers', 'Fish Fingers', 'Kids Menu', 'Crispy fish pieces served with a mild dipping sauce.'),
+      makeComplimentaryItem('kids_french_fries', 'French Fries', 'Kids Menu', 'Golden potato fries.'),
+      makeComplimentaryItem('kids_fruit_cup', 'Fresh Fruit Cup', 'Kids Menu', 'A selection of fresh seasonal fruit.'),
+      makeComplimentaryItem('kids_ice_cream', 'Kids Ice Cream', 'Kids Menu', 'Ice cream in a child-friendly serving.')
+    ];
+
+    function loadOrderPadSettings() {
+      const defaults = {
+        confirmClear: true, confirmRemove: true, confirmRemoveItems: false, confirmSend: false,
+        confirmServe: false, confirmAllergyReview: true, largeText: false, compactMode: false,
+        autoBackup: true, theme: 'navy', textSize: 'normal', buttonSize: 'normal', highContrast: false,
+        defaultOrderQty: 1, defaultSeats: 2, maxSeats: 12, guestPrefix: 'Guest', defaultGuestType: 'Not set',
+        showGuestNames: true, showGuestTypeBadge: true, showMenuPhotos: true, showMenuDescriptions: true, favoriteMenuIds: [], defaultOccasion: '', kidsFirstReminder: true,
+        showDietaryTags: true, showKidsCategory: true, kidsHighlight: true,
+        courseSequence: true, showOrderStatus: true, showSpecialNotesFirst: true,
+        soundOrderSent: false, soundPickup: false, soundServed: false, browserNotifications: false,
+        currency: 'USD', showTableCounts: true, showOrderTimestamps: true, favoriteItemsFirst: false,
+        rememberSearch: true, defaultGratuity: 18
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_SETTINGS_KEY) || '{}');
+        const merged = { ...defaults, ...(saved && typeof saved === 'object' ? saved : {}) };
+        merged.favoriteMenuIds = Array.isArray(merged.favoriteMenuIds) ? merged.favoriteMenuIds : [];
+        // Keep the original standalone gratuity setting compatible with older saved files.
+        merged.defaultGratuity = saved && saved.defaultGratuity !== undefined && Number.isFinite(Number(saved.defaultGratuity)) ? Number(saved.defaultGratuity) : loadDefaultGratuity();
+        return merged;
+      } catch { return defaults; }
+    }
+    let orderPadSettings = loadOrderPadSettings();
+    function applyOrderPadSettings() {
+      const b = document.body;
+      b.classList.toggle('orderpad-large-text', orderPadSettings.textSize === 'large');
+      b.classList.toggle('orderpad-compact-mode', !!orderPadSettings.compactMode);
+      b.classList.toggle('orderpad-text-small', orderPadSettings.textSize === 'small');
+      b.classList.toggle('orderpad-text-large', orderPadSettings.textSize === 'large');
+      b.classList.toggle('orderpad-buttons-small', orderPadSettings.buttonSize === 'small');
+      b.classList.toggle('orderpad-buttons-large', orderPadSettings.buttonSize === 'large');
+      b.classList.toggle('orderpad-high-contrast', !!orderPadSettings.highContrast);
+      const themeNames = ['navy','ocean','emerald','burgundy','purple','graphite'];
+      themeNames.forEach(name => b.classList.remove('orderpad-theme-' + name));
+      const selectedTheme = ['navy','ocean','emerald','burgundy','purple','graphite','light'].includes(orderPadSettings.theme) ? orderPadSettings.theme : 'navy';
+      b.classList.toggle('orderpad-light', selectedTheme === 'light');
+      if (selectedTheme !== 'light') b.classList.add('orderpad-theme-' + selectedTheme);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const themeMetaColors = { navy:'#07111f', ocean:'#061923', emerald:'#081914', burgundy:'#1c0b15', purple:'#120e24', graphite:'#10151b', light:'#edf2f7' };
+      if (themeMeta) themeMeta.setAttribute('content', themeMetaColors[selectedTheme] || themeMetaColors.navy);
+    }
+    function saveOrderPadSettings() {
+      try { localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(orderPadSettings)); } catch {}
+      applyOrderPadSettings();
+      refreshAutoBackupSnapshot();
+    }
+    function settingToggle(key, label, desc) {
+      return `<label class="flex items-start justify-between gap-3 rounded-lg bg-card/70 p-3 cursor-pointer"><span class="min-w-0"><b class="block text-sm text-ink">${label}</b><small class="block text-xs text-muted mt-0.5">${desc}</small></span><input data-setting="${key}" type="checkbox" ${orderPadSettings[key] ? 'checked' : ''} class="w-5 h-5 accent-yellow-400 shrink-0 mt-0.5" /></label>`;
+    }
+    function settingSelect(key, label, desc, options) {
+      const value = orderPadSettings[key];
+      return `<label class="block rounded-lg bg-card/70 p-3"><span class="block text-sm font-bold text-ink">${label}</span><small class="block text-xs text-muted mt-0.5 mb-2">${desc}</small><select data-setting="${key}" class="w-full px-3 py-2 rounded-lg bg-parchment border border-white/15 text-sm text-ink">${options.map(o => `<option value="${escapeHtml(o[0])}" ${String(value) === String(o[0]) ? 'selected' : ''}>${escapeHtml(o[1])}</option>`).join('')}</select></label>`;
+    }
+    function settingNumber(key, label, desc, min, max, step=1) {
+      return `<label class="block rounded-lg bg-card/70 p-3"><span class="block text-sm font-bold text-ink">${label}</span><small class="block text-xs text-muted mt-0.5 mb-2">${desc}</small><input data-setting="${key}" type="number" min="${min}" max="${max}" step="${step}" value="${Number(orderPadSettings[key])}" class="w-full sm:w-36 px-3 py-2 rounded-lg bg-parchment border border-white/15 text-sm text-ink" /></label>`;
+    }
+    function settingText(key, label, desc, maxLength=24) {
+      return `<label class="block rounded-lg bg-card/70 p-3"><span class="block text-sm font-bold text-ink">${label}</span><small class="block text-xs text-muted mt-0.5 mb-2">${desc}</small><input data-setting="${key}" type="text" maxlength="${maxLength}" value="${escapeHtml(orderPadSettings[key] || '')}" class="w-full px-3 py-2 rounded-lg bg-parchment border border-white/15 text-sm text-ink" /></label>`;
+    }
+    function settingSection(title, icon, content, note='') {
+      return `<section class="rounded-xl border border-brass/25 bg-parchment p-3 space-y-2.5"><div class="flex items-center gap-2 font-extrabold text-brassSoft"><span>${icon}</span><span>${title}</span></div>${content}${note ? `<p class="text-[11px] text-muted">${note}</p>` : ''}</section>`;
+    }
+    const ORDERPAD_THEME_PRESETS = [
+      { id:'navy', name:'Royal Navy', desc:'Classic cruise-inspired navy and gold', swatch:'linear-gradient(135deg,#07111f 0%,#17314f 58%,#d4af37 100%)' },
+      { id:'ocean', name:'Ocean Teal', desc:'Deep blue with a cool teal accent', swatch:'linear-gradient(135deg,#061923 0%,#14536a 58%,#42c6c8 100%)' },
+      { id:'emerald', name:'Emerald Luxe', desc:'Deep green with a soft sage accent', swatch:'linear-gradient(135deg,#081914 0%,#24543e 58%,#8bc68b 100%)' },
+      { id:'burgundy', name:'Burgundy Royale', desc:'Rich wine tones with champagne', swatch:'linear-gradient(135deg,#1c0b15 0%,#55243b 58%,#d9a46f 100%)' },
+      { id:'purple', name:'Midnight Purple', desc:'Dark plum with lavender highlights', swatch:'linear-gradient(135deg,#120e24 0%,#3a2e68 58%,#b9a7f5 100%)' },
+      { id:'graphite', name:'Graphite', desc:'Modern charcoal with warm bronze', swatch:'linear-gradient(135deg,#10151b 0%,#344452 58%,#d9ad68 100%)' },
+      { id:'light', name:'Classic Light', desc:'Traditional light appearance', swatch:'linear-gradient(135deg,#edf2f7 0%,#ffffff 58%,#c5a64a 100%)' }
+    ];
+    function orderPadThemeSettingHtml() {
+      const selected = ORDERPAD_THEME_PRESETS.some(t => t.id === orderPadSettings.theme) ? orderPadSettings.theme : 'navy';
+      return `<div class="rounded-lg bg-card/70 p-3 space-y-2"><div class="text-sm font-bold text-ink">Appearance</div><p class="text-xs text-muted">Choose a color style for the whole Order Pad.</p><select data-setting="theme" id="orderPadThemeSelect" onchange="syncOrderPadThemeCards(this.value)" class="w-full px-3 py-2 rounded-lg bg-parchment border border-white/15 text-sm text-ink">${ORDERPAD_THEME_PRESETS.map(t => `<option value="${t.id}" ${selected === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}</select><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${ORDERPAD_THEME_PRESETS.map(t => `<button type="button" data-theme-card="${t.id}" aria-pressed="${selected === t.id ? 'true' : 'false'}" onclick="chooseOrderPadTheme('${t.id}')" class="orderpad-theme-card"><span class="orderpad-theme-swatch" style="background:${t.swatch}"></span><span class="min-w-0"><b class="block text-xs">${t.name}</b><small class="block text-[10px] opacity-70 leading-snug">${t.desc}</small></span><span data-theme-check="${t.id}" class="ml-auto text-xs font-black ${selected === t.id ? '' : 'hidden'}">✓</span></button>`).join('')}</div><p class="text-[10px] text-muted">Select a theme, then tap Save All Settings to apply it.</p></div>`;
+    }
+    function syncOrderPadThemeCards(theme) {
+      document.querySelectorAll('#modalBody [data-theme-card]').forEach(card => {
+        const active = card.getAttribute('data-theme-card') === theme;
+        card.setAttribute('aria-pressed', active ? 'true' : 'false');
+        const check = card.querySelector('[data-theme-check]');
+        if (check) check.classList.toggle('hidden', !active);
+      });
+    }
+    function chooseOrderPadTheme(theme) {
+      const select = document.getElementById('orderPadThemeSelect');
+      if (!select || !ORDERPAD_THEME_PRESETS.some(t => t.id === theme)) return;
+      select.value = theme;
+      syncOrderPadThemeCards(theme);
+    }
+    function openOrderPadSettings() {
+      const grat = Number.isFinite(Number(orderPadSettings.defaultGratuity)) ? Number(orderPadSettings.defaultGratuity) : loadDefaultGratuity();
+      const content = `
+        <div class="max-w-5xl mx-auto space-y-4">
+          <div class="rounded-xl border border-brass/30 bg-card/70 p-3"><div class="font-extrabold text-brassSoft">Customize your Order Pad</div><p class="text-xs text-muted mt-1">Settings are automatically saved in this app on this device. They are kept separate from your existing orders, guest notes, menu edits, and order history. Back up your data before uninstalling the app or moving to another device.</p></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${settingSection('Display & Accessibility','🖥️',
+              orderPadThemeSettingHtml() +
+              settingSelect('textSize','Text size','Adjust overall reading size.',[['small','Small'],['normal','Normal'],['large','Large']]) +
+              settingSelect('buttonSize','Button size','Choose touch target size for tablet and phone.',[['small','Compact'],['normal','Standard'],['large','Large touch buttons']]) +
+              settingToggle('compactMode','Compact layout','Use tighter spacing to show more content.') +
+              settingToggle('highContrast','High contrast','Strengthen panel borders for easier scanning.'))}
+            ${settingSection('Order Protection','🛡️',
+              settingToggle('confirmClear','Confirm before clearing table orders','Ask before clearing every order on the active table.') +
+              settingToggle('confirmRemove','Confirm before removing a table or seat','Protect against accidental table and seat removal.') +
+              settingToggle('confirmRemoveItems','Confirm before removing an ordered item','Add a confirmation before an item quantity is reduced.') +
+              settingToggle('confirmSend','Confirm before sending an order','Show a final review prompt before adding the order to History.') +
+              settingToggle('confirmServe','Confirm before marking an item served','Prevent accidental served-status changes.') +
+              settingToggle('confirmAllergyReview','Confirm allergy and dietary notes before sending','Prompt to review guest notes when any table has restrictions.'))}
+            ${settingSection('Guest Management','👥',
+              settingText('guestPrefix','Default guest label','Used when new seats are created. Example: Guest, Child, or Name.',24) +
+              settingSelect('defaultGuestType','Default guest type','Applied to newly created guest seats.',[['Not set','Not set'],['Adult','Adult'],['Child','Child']]) +
+              settingToggle('showGuestNames','Show guest names on seat cards','Keep guest names visible while taking orders.') +
+              settingToggle('showGuestTypeBadge','Show adult / child badge','Display the guest type on the seat card when assigned.') +
+              settingNumber('defaultSeats','Default seats for a new table','How many seats are created when adding a table.',1,12) + settingSelect('defaultOccasion','Default special occasion','Applied to newly created tables.',[['','None'],['Birthday','Birthday'],['Anniversary','Anniversary'],['Honeymoon','Honeymoon'],['Celebration','Celebration']]) +
+              settingNumber('maxSeats','Maximum seats per table','Limit the number of seats that can be added to one table.',2,20))}
+            ${settingSection('Allergy & Dietary Controls','⚠️',
+              settingToggle('highlightAllergens','Emphasize allergen tags','Use a stronger visual treatment for allergen labels; allergen details remain visible.') +
+              settingToggle('showDietaryTags','Show dietary tags','Display verified dietary labels where menu tags are shown.') +
+              `<div class="rounded-lg bg-card/70 p-3 text-xs text-amber-100"><b class="block text-sm">Allergy warnings stay visible</b><span class="text-muted">Guest restriction notes remain prominent to support safe service; they cannot be disabled here.</span></div>`,
+              'Menu allergen tags are reference information. Always confirm ingredients, substitutions and cross-contact precautions with the galley.')}
+            ${settingSection('Menu Customization & Display','📋',
+              settingToggle('showMenuPhotos','Show menu photos','Show or hide dish photos in the menu grid.') +
+              settingToggle('showMenuDescriptions','Show menu descriptions','Show or hide dish descriptions in the menu grid.') +
+              settingToggle('showKidsCategory','Show Kids Menu category','Keep the Kids Menu category available in menu navigation.') + settingToggle('rememberSearch','Remember menu search','Keep menu search text while switching tables and seats.') +
+              settingToggle('favoriteItemsFirst','Show favorites first','Move starred menu items to the top of the current menu list.'))}
+            ${settingSection('Table & Order Display','🪑',
+              settingToggle('showTableCounts','Show table order counts','Display pending item counts on table tabs where available.') +
+              settingToggle('showOrderStatus','Show order status labels','Keep Preparing, Picked Up and Served labels visible.') +
+              settingToggle('showOrderTimestamps','Show order time labels','Show timestamps in order review and service summaries where recorded.') +
+              settingToggle('showSpecialNotesFirst','Prioritize special notes','Keep guest instructions and allergy notes prominent in service views.'))}
+            ${settingSection('Dining & Service Workflow','🍽️',
+              settingToggle('kidsHighlight','Highlight Kids Menu orders','Use a distinct visual marker for Kids Menu items.') +
+              settingToggle('courseSequence','Sort items by course within each seat','Use appetizer, main-course and dessert sequence in seat-based Serve View.') + settingToggle('kidsFirstReminder','Show Kids First service reminder','Show a reminder when Kids Menu items are waiting to be served.') +
+              settingNumber('defaultOrderQty','Default add quantity','Quantity added by the menu Add button.',1,10) + settingToggle('autoOpenServeAfterSend','Open Serve View after sending','Jump to Serve View after an order is sent.'))}
+            ${settingSection('Sounds & Notifications','🔔',
+              settingToggle('soundOrderSent','Sound when order is sent','Play a short confirmation tone after sending an order.') +
+              settingToggle('soundPickup','Sound for kitchen pickup','Play a short tone when an item is marked picked up.') +
+              settingToggle('soundServed','Sound when item is served','Play a short tone when an item is marked served.') +
+              settingToggle('browserNotifications','Notifications','Payagan ang mga notification kung suportado ng app at device pagkatapos ibigay ang pahintulot.') + `<button type="button" onclick="requestOrderPadNotificationPermission()" class="px-3 py-2 rounded-lg bg-card border border-brass/30 text-xs font-bold text-ink">Enable Notifications</button>`,
+              'Ang tunog at notification ay depende sa suporta ng APK at sa mga setting ng device.')}
+            ${settingSection('Payment, Currency & Gratuity','💳',
+              settingSelect('currency','Currency display','Changes how prices and totals are displayed.',[['USD','US Dollar ($)'],['PHP','Philippine Peso (₱)'],['EUR','Euro (€)'],['GBP','Pound Sterling (£)'],['CAD','Canadian Dollar (C$)'],['AUD','Australian Dollar (A$)']]) +
+              `<label class="block rounded-lg bg-card/70 p-3"><span class="block text-sm font-bold text-ink">Default gratuity (%)</span><small class="block text-xs text-muted mt-0.5 mb-2">Applied to newly created tables. Existing table rates are not changed.</small><input data-setting="defaultGratuity" type="number" min="0" max="50" step="0.5" value="${grat}" class="w-full sm:w-36 px-3 py-2 rounded-lg bg-parchment border border-white/15 text-sm text-ink" /></label>` +
+              `<div class="rounded-lg bg-card/70 p-3"><b class="block text-sm text-ink">Discount presets</b><p class="text-xs text-muted mt-1">The current preset choices remain 0%, 5%, 10%, 15%, 20% and 30%. Use Manual Discount for other rates.</p></div>`)}
+            ${settingSection('Data, Backup & Recovery','💾',
+              settingToggle('autoBackup','Automatic local backup','Magpanatili ng kopya sa lokal na storage ng app tuwing nase-save ang data.') +
+              `<div class="flex flex-wrap gap-2"><button type="button" onclick="exportOrderPadBackup()" class="px-3 py-2 rounded-lg bg-card border border-brass/30 text-xs font-bold text-ink">⬇ Export Backup</button><button type="button" onclick="document.getElementById('orderPadBackupImport').click()" class="px-3 py-2 rounded-lg bg-card border border-brass/30 text-xs font-bold text-ink">⬆ Restore Backup File</button><button type="button" onclick="restoreLastAutoBackup()" class="px-3 py-2 rounded-lg bg-card border border-emerald-400/30 text-xs font-bold text-emerald-200">↶ Restore Last Auto Backup</button><input id="orderPadBackupImport" type="file" accept="application/json,.json" class="hidden" onchange="importOrderPadBackup(event)" /></div>` +
+              `<p class="text-xs text-muted">Maaaring kasama sa backup ang mga mesa, upuan, order, pagbabago sa menu, history, default policy at settings. Mag-export ng backup bago ilipat sa ibang device o muling i-install ang app.</p>`)}
+          </div>
+          <div class="rounded-xl border border-rose-400/25 bg-rose-950/10 p-3 space-y-2"><div class="font-extrabold text-rose-200">⚠️ Reset Preferences</div><p class="text-xs text-muted">Resets settings only. It does not delete guest orders, tables, menu edits or order history.</p><button type="button" onclick="showResetPreferencesConfirmation()" class="px-3 py-2 rounded-lg border border-rose-400/40 text-xs font-bold text-rose-200 cursor-pointer">Reset Settings to Default</button></div>
+          <div class="flex flex-wrap justify-end gap-2 pt-1"><button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-card border border-white/15 text-sm font-semibold text-ink">Close</button><button type="button" onclick="saveOrderPadSettingsFromModal()" class="px-5 py-2.5 rounded-xl bg-brass text-slateNavy text-sm font-extrabold">Save All Settings</button></div>
+        </div>`;
+      openModal('Order Pad Settings', content);
+    }
+    function saveOrderPadSettingsFromModal() {
+      const next = { ...orderPadSettings };
+      document.querySelectorAll('#modalBody [data-setting]').forEach(el => {
+        const key = el.getAttribute('data-setting');
+        if (!key) return;
+        if (el.type === 'checkbox') next[key] = !!el.checked;
+        else if (el.type === 'number') next[key] = Number(el.value);
+        else next[key] = el.value;
+      });
+      if (!Number.isFinite(next.defaultGratuity) || next.defaultGratuity < 0 || next.defaultGratuity > 50) return showToast('Default gratuity must be between 0% and 50%.');
+      if (!Number.isInteger(next.defaultSeats) || next.defaultSeats < 1 || next.defaultSeats > 12) return showToast('Default seats must be from 1 to 12.');
+      if (!Number.isInteger(next.maxSeats) || next.maxSeats < 2 || next.maxSeats > 20 || next.maxSeats < next.defaultSeats) return showToast('Maximum seats must be 2–20 and not lower than default seats.');
+      if (!String(next.guestPrefix || '').trim()) return showToast('Enter a default guest label.');
+      next.guestPrefix = String(next.guestPrefix).trim();
+      orderPadSettings = next;
+      if (orderPadSettings.showKidsCategory === false && appState.activeCategory === 'Kids Menu') appState.activeCategory = 'All';
+      try { localStorage.setItem(STORAGE_DEFAULT_GRAT_KEY, String(next.defaultGratuity)); } catch {}
+      try { localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(orderPadSettings)); } catch {}
+      saveOrderPadSettings();
+      closeModal();
+      if (typeof renderAll === 'function') renderAll();
+      showToast('All Order Pad settings saved');
+    }
+    function showResetPreferencesConfirmation() {
+      const body = document.getElementById('modalBody');
+      const title = document.getElementById('modalTitle');
+      if (!body || !title) return;
+      title.textContent = 'Confirm Reset';
+      body.innerHTML = `
+        <div class="max-w-xl mx-auto rounded-2xl border border-rose-400/30 bg-rose-950/15 p-4 sm:p-5 space-y-4">
+          <div class="text-base font-extrabold text-rose-200">Reset all preferences to default?</div>
+          <p class="text-sm text-ink">Only Order Pad settings will be reset. Your tables, seats, guest orders, guest notes, menu edits, and order history will remain unchanged.</p>
+          <p class="text-xs text-muted">Your default gratuity preference will return to 18% for new tables. Existing table gratuity settings will not be changed.</p>
+          <div class="flex flex-wrap justify-end gap-2 pt-1">
+            <button type="button" onclick="openOrderPadSettings()" class="px-4 py-2.5 rounded-xl bg-card border border-white/15 text-sm font-semibold text-ink cursor-pointer">Cancel</button>
+            <button type="button" onclick="confirmResetOrderPadPreferences()" class="px-4 py-2.5 rounded-xl bg-rose-600 border border-rose-400/50 text-white text-sm font-extrabold cursor-pointer">Yes, Reset Settings</button>
+          </div>
+        </div>`;
+    }
+    function confirmResetOrderPadPreferences() {
+      try {
+        localStorage.removeItem(STORAGE_SETTINGS_KEY);
+        localStorage.setItem(STORAGE_DEFAULT_GRAT_KEY, '18');
+      } catch (error) {
+        showToast('Could not reset settings. Please check app storage permissions.');
+        return;
+      }
+      orderPadSettings = loadOrderPadSettings();
+      saveOrderPadSettings();
+      if (typeof renderAll === 'function') renderAll();
+      showToast('Settings reset to default. Your orders and history were kept.');
+      openOrderPadSettings();
+    }
+    // Kept as a compatibility alias for any older in-app reset action.
+    function resetOrderPadPreferences() { showResetPreferencesConfirmation(); }
+    function getOrderPadBackupData() {
+      const keys = [STORAGE_STATE_KEY, STORAGE_SETTINGS_KEY, STORAGE_MENU_KEY, STORAGE_MENU_NIGHTS_KEY, STORAGE_ACTIVE_NIGHT_KEY, STORAGE_HISTORY_KEY, STORAGE_DEFAULT_GRAT_KEY, MENU_TAG_OPTIONS_KEY];
+      const data = {};
+      keys.forEach(k => { const v = localStorage.getItem(k); if (v !== null) data[k] = v; });
+      return { app: 'Main Dining Room Order Pad', formatVersion: 1, exportedAt: new Date().toISOString(), data };
+    }
+    function refreshAutoBackupSnapshot() {
+      try {
+        if (!orderPadSettings?.autoBackup) return;
+        const backup = getOrderPadBackupData();
+        localStorage.setItem('cruise_orderpad_autobackup_v1', JSON.stringify({ savedAt: new Date().toISOString(), backup }));
+      } catch {}
+    }
+    function restoreLastAutoBackup() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('cruise_orderpad_autobackup_v1') || 'null');
+        if (!saved?.backup?.data || !window.confirm('Ibalik ang pinakabagong automatic backup? Mapapalitan ang kasalukuyang data ng app sa device na ito ng data mula sa backup.')) return;
+        Object.entries(saved.backup.data).forEach(([key, value]) => localStorage.setItem(key, value));
+        showToast('Auto backup restored. Reloading Order Pad…');
+        setTimeout(() => location.reload(), 250);
+      } catch { showToast('Could not restore the automatic backup.'); }
+    }
+    function exportOrderPadBackup() {
+      const blob = new Blob([JSON.stringify(getOrderPadBackupData(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `OrderPad-Backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url); showToast('Backup file exported');
+    }
+    function importOrderPadBackup(event) {
+      const file = event.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const backup = JSON.parse(String(reader.result || '{}'));
+          if (backup.app !== 'Main Dining Room Order Pad' || !backup.data || typeof backup.data !== 'object' || !backup.data[STORAGE_STATE_KEY]) throw new Error('Invalid backup');
+          const restoredState = JSON.parse(backup.data[STORAGE_STATE_KEY]);
+          if (!Array.isArray(restoredState.tables) || !restoredState.tables.length) throw new Error('Missing table data');
+          if (!window.confirm('Ibalik ang backup na ito? Mapapalitan ang kasalukuyang data ng Order Pad sa device na ito.')) return;
+          Object.entries(backup.data).forEach(([k,v]) => { if (typeof v === 'string' && k.startsWith('cruise_orderpad_')) localStorage.setItem(k, v); });
+          showToast('Backup restored. Reloading Order Pad…'); setTimeout(() => location.reload(), 500);
+        } catch { showToast('Could not restore: invalid or damaged backup file.'); }
+        finally { event.target.value = ''; }
+      };
+      reader.readAsText(file);
+    }
+
     function loadDefaultGratuity() {
       try {
         const v = parseFloat(localStorage.getItem(STORAGE_DEFAULT_GRAT_KEY) || '18');
@@ -775,10 +1192,21 @@
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
-    function formatMoney(num) { return '$' + (Number(num) || 0).toFixed(2); }
+    function formatMoney(num) {
+      const value = (Number(num) || 0).toFixed(2);
+      const currency = orderPadSettings?.currency || 'USD';
+      const symbols = { USD: '$', PHP: '₱', EUR: '€', GBP: '£', CAD: 'C$', AUD: 'A$' };
+      return (symbols[currency] || '$') + value;
+    }
 
     let appState = loadAppState();
     let menuNights = loadMenuNights();
+    Object.keys(menuNights).forEach(night => {
+      const items = menuNights[night];
+      KIDS_MENU_REFERENCE_ITEMS.forEach(kidItem => {
+        if (!items.some(item => item.id === kidItem.id)) items.push({ ...kidItem, allergens: [...(kidItem.allergens || [])], dietary: [...(kidItem.dietary || [])] });
+      });
+    });
     applyPreliminaryAllergenSuggestions(menuNights);
     let activeNight = loadActiveNight();
     let menuSearchQuery = '';
@@ -824,6 +1252,7 @@ function callAndroidBridge(method, ...args) {
           t.seats.forEach((s, sIdx) => {
             s.label = s.label || `Seat ${sIdx + 1}`;
             s.guestName = s.guestName || `Guest ${sIdx + 1}`;
+            s.guestType = s.guestType || 'Not set';
             s.orders = Array.isArray(s.orders) ? s.orders : [];
           });
           if (!t.seats.some(s => s.id === t.activeSeatId)) t.activeSeatId = t.seats[0].id;
@@ -833,7 +1262,12 @@ function callAndroidBridge(method, ...args) {
         return parsed;
       } catch { return createDefaultState(); }
     }
-    function saveAppState() { try { localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(appState)); } catch {} }
+    function saveAppState() {
+      try {
+        const snapshot = JSON.stringify(appState); localStorage.setItem(STORAGE_STATE_KEY, snapshot);
+        refreshAutoBackupSnapshot();
+      } catch {}
+    }
     function loadMenuNights() {
       try {
         const raw = localStorage.getItem(STORAGE_MENU_NIGHTS_KEY);
@@ -857,6 +1291,7 @@ function callAndroidBridge(method, ...args) {
         localStorage.setItem(STORAGE_MENU_NIGHTS_KEY, JSON.stringify(menuNights));
         localStorage.setItem(STORAGE_ACTIVE_NIGHT_KEY, activeNight);
         localStorage.setItem(STORAGE_MENU_KEY, JSON.stringify(menuItems));
+        refreshAutoBackupSnapshot();
       } catch {}
     }
     function switchMenuNight(nightName) {
@@ -877,7 +1312,7 @@ function callAndroidBridge(method, ...args) {
     function loadHistory() {
       try { const raw = localStorage.getItem(STORAGE_HISTORY_KEY); const parsed = raw ? JSON.parse(raw) : []; return Array.isArray(parsed) ? parsed : []; } catch { return []; }
     }
-    function saveHistory() { try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(orderHistory)); } catch {} }
+    function saveHistory() { try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(orderHistory)); refreshAutoBackupSnapshot(); } catch {} }
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg; el.classList.remove('hidden');
@@ -891,6 +1326,7 @@ function callAndroidBridge(method, ...args) {
       document.getElementById('modalBody').innerHTML = html;
       const backdrop = document.getElementById('modalBackdrop');
       backdrop.classList.remove('hidden'); backdrop.classList.add('flex');
+      closeFloatingSummaryActions();
       syncFloatingSummaryButton();
     }
     function closeModal() {
@@ -900,14 +1336,17 @@ function callAndroidBridge(method, ...args) {
     }
     function addTable() {
       const id = 't' + Date.now(); const num = appState.tables.length + 1; const defGrat = loadDefaultGratuity();
-      appState.tables.push({
-        id, name: `Table ${num}`, occasion: '', notes: '', discountPercent: 0, gratuityPercent: defGrat, activeSeatId: 's1',
-        seats: [{ id: 's1', label: 'Seat 1', guestName: 'Guest 1', orders: [] }, { id: 's2', label: 'Seat 2', guestName: 'Guest 2', orders: [] }]
-      });
-      appState.activeTableId = id; saveAppState(); renderAll(); showToast(`Added Table ${num}`);
+      const seatCount = Math.max(1, Math.min(12, Number(orderPadSettings?.defaultSeats) || 2));
+      const prefix = String(orderPadSettings?.guestPrefix || 'Guest').trim() || 'Guest';
+      const guestType = orderPadSettings?.defaultGuestType || 'Not set';
+      const seats = Array.from({ length: seatCount }, (_, i) => ({ id: i === 0 ? 's1' : 's' + Date.now() + '_' + i, label: `Seat ${i + 1}`, guestName: `${prefix} ${i + 1}`, guestType, orders: [] }));
+      appState.tables.push({ id, name: `Table ${num}`, occasion: orderPadSettings?.defaultOccasion || '', notes: '', discountPercent: 0, gratuityPercent: defGrat, activeSeatId: seats[0].id, seats });
+      appState.activeTableId = id; saveAppState(); renderAll(); showToast(`Added Table ${num} • ${seatCount} seats`);
     }
     function removeActiveTable() {
       if (appState.tables.length <= 1) return showToast('At least one table must remain.');
+      const active = getActiveTable();
+      if (orderPadSettings?.confirmRemove && !window.confirm(`Remove ${active.name}? This also removes its current table data.`)) return;
       const idx = appState.tables.findIndex(t => t.id === appState.activeTableId);
       const removed = appState.tables[idx]; appState.tables.splice(idx, 1);
       appState.activeTableId = appState.tables[Math.max(0, idx - 1)].id;
@@ -932,10 +1371,23 @@ function callAndroidBridge(method, ...args) {
       if (labelEl) labelEl.textContent = displayName;
       renderTableTabsOnly(); renderSeatNoteAssignments(); renderSummary();
     }
-    function selectTable(id) { appState.activeTableId = id; saveAppState(); renderAll(); }
+    function selectTable(id) { appState.activeTableId = id; if (orderPadSettings?.rememberSearch === false) { menuSearchQuery = ''; const input = document.getElementById('diningMenuSearch'); if (input) input.value = ''; } saveAppState(); renderAll(); }
+    function selectTableTab(id) {
+      const wasActive = appState.activeTableId === id;
+      if (!wasActive) {
+        selectTable(id);
+        toggleTableDetails(true);
+        return;
+      }
+      toggleTableDetails();
+    }
     function addSeat() {
-      const table = getActiveTable(); const num = table.seats.length + 1; const id = 's' + Date.now();
-      table.seats.push({ id, label: `Seat ${num}`, guestName: `Guest ${num}`, orders: [] });
+      const table = getActiveTable();
+      const maxSeats = Math.max(2, Math.min(20, Number(orderPadSettings?.maxSeats) || 12));
+      if (table.seats.length >= maxSeats) return showToast(`Maximum ${maxSeats} seats allowed per table. Change this in Settings to add more.`);
+      const num = table.seats.length + 1; const id = 's' + Date.now();
+      const prefix = String(orderPadSettings?.guestPrefix || 'Guest').trim() || 'Guest';
+      table.seats.push({ id, label: `Seat ${num}`, guestName: `${prefix} ${num}`, guestType: orderPadSettings?.defaultGuestType || 'Not set', orders: [] });
       table.activeSeatId = id; saveAppState(); renderAll();
     }
     function removeSeat(seatId) {
@@ -944,11 +1396,19 @@ function callAndroidBridge(method, ...args) {
       const targetId = seatId || table.activeSeatId;
       const idx = table.seats.findIndex(s => s.id === targetId);
       if (idx === -1) return;
-      const removed = table.seats[idx]; table.seats.splice(idx, 1);
+      const removed = table.seats[idx];
+      if (orderPadSettings?.confirmRemove && !window.confirm(`Remove ${removed.label} (${removed.guestName}) and its current orders?`)) return;
+      table.seats.splice(idx, 1);
       if (table.activeSeatId === targetId) table.activeSeatId = table.seats[Math.max(0, idx - 1)].id;
       saveAppState(); renderAll(); showToast(`Removed ${removed.label}`);
     }
-    function selectSeat(seatId) { getActiveTable().activeSeatId = seatId; saveAppState(); renderSeats(); renderMenu(); renderSummary(); }
+    function selectSeat(seatId) { getActiveTable().activeSeatId = seatId; if (orderPadSettings?.rememberSearch === false) { menuSearchQuery = ''; const input = document.getElementById('diningMenuSearch'); if (input) input.value = ''; } saveAppState(); renderSeats(); renderMenu(); renderSummary(); }
+    function updateGuestType(seatId, guestType) {
+      const table = getActiveTable(); const seat = table.seats.find(s => s.id === seatId);
+      if (!seat) return;
+      seat.guestType = ['Adult','Child'].includes(guestType) ? guestType : 'Not set';
+      saveAppState(); renderSeats();
+    }
     function updateGuestName(seatId, guestName) {
       const table = getActiveTable();
       const seat = table.seats.find(s => s.id === seatId);
@@ -995,7 +1455,7 @@ function callAndroidBridge(method, ...args) {
       const sourceTable = appState.tables.find(t => t.id === order.tableId);
       const notes = getSeatNotesFor(sourceTable, order.seatId);
       if (!notes.length) return '';
-      return `<div class="mt-2 p-2 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[10px] sm:text-[11px] font-black uppercase tracking-wide text-red-200">🚨 GUEST ALLERGY / DIETARY RESTRICTIONS</div>${notes.map(n => `<div class="mt-1 text-xs sm:text-sm whitespace-pre-wrap break-words font-extrabold text-rose-50">${escapeHtml(n.note)}</div>`).join('')}</div>`;
+      return `<div class="mt-2 p-2 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[10px] sm:text-[11px] font-black uppercase tracking-wide text-red-200">🚨 GUEST ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${notes.map(n => `<div class="mt-1 text-sm sm:text-base whitespace-pre-wrap break-words font-extrabold text-rose-50"><u>${escapeHtml(n.note)}</u></div>`).join('')}</div>`;
     }
     function renderSeatNoteAssignments() {
       const table = getActiveTable();
@@ -1026,10 +1486,10 @@ function callAndroidBridge(method, ...args) {
       if (!entry) return showToast('Assigned note not found. Please refresh the view.');
       const seat = (table.seats || []).find(s => s.id === entry.seatId);
       const seatTitle = `${table.name || 'Table'} • ${seat?.label || 'Seat'} — ${seat?.guestName || 'Guest'}`;
-      openModal('Edit Allergy / Special Instruction', `
+      openModal('Edit Allergy / Dietary Restriction / Special Notes', `
         <div class="space-y-3">
           <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/40 text-amber-100 text-sm font-bold">${escapeHtml(seatTitle)}</div>
-          <label for="editSeatNoteTextarea" class="block text-xs font-bold uppercase tracking-wide text-brassSoft">Allergy / Special Instruction</label>
+          <label for="editSeatNoteTextarea" class="block text-xs font-bold uppercase tracking-wide text-brassSoft">Allergy / Dietary Restriction / Special Notes</label>
           <textarea id="editSeatNoteTextarea" rows="4" class="w-full min-h-28 px-3 py-3 rounded-xl bg-parchment border border-brass/40 text-sm text-ink focus:outline-none focus:border-brass resize-y" placeholder="Enter correct allergy or instruction...">${escapeHtml(entry.note || '')}</textarea>
           <div class="grid grid-cols-3 gap-2">
             <button type="button" onclick="deleteSeatNote('${escapeHtml(tableId)}', ${Number(noteIndex)})" class="px-2 py-2.5 rounded-xl bg-red-500/15 border border-red-400/50 text-xs font-bold text-red-200">Remove</button>
@@ -1100,6 +1560,56 @@ function callAndroidBridge(method, ...args) {
       showToast(`Added ${qty}× ${name} to ${seat.label}`);
     }
 
+    function toggleTableDetails(forceOpen) {
+      const panel = document.getElementById('tableDetailsPanel');
+      const button = document.getElementById('activeTableTitle');
+      if (!panel) return;
+      const shouldShow = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldShow);
+      if (button) button.setAttribute('aria-expanded', String(shouldShow));
+      const adjacentButton = document.getElementById('menuAdjacentTableBtn');
+      if (adjacentButton) adjacentButton.setAttribute('aria-expanded', String(shouldShow));
+    }
+
+    function toggleDiningMenu(forceOpen) {
+      const content = document.getElementById('diningMenuContent');
+      const button = document.getElementById('diningMenuToggleBtn');
+      if (!content || !button) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : content.classList.contains('hidden');
+      content.classList.toggle('hidden', !shouldOpen);
+      button.setAttribute('aria-expanded', String(shouldOpen));
+      button.textContent = '☰ MENU';
+    }
+
+    function jumpToDiningMenu() {
+      toggleDiningMenu(true);
+      const section = document.getElementById('diningMenuSection');
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function getDefaultOrderQty() { return Math.max(1, Math.min(10, Number(orderPadSettings?.defaultOrderQty) || 1)); }
+    function toggleFavoriteMenuItem(menuId) {
+      const ids = new Set(orderPadSettings.favoriteMenuIds || []);
+      if (ids.has(menuId)) ids.delete(menuId); else ids.add(menuId);
+      orderPadSettings.favoriteMenuIds = [...ids];
+      saveOrderPadSettings(); renderMenu();
+      showToast(ids.has(menuId) ? 'Added to Favorites' : 'Removed from Favorites');
+    }
+    function playOrderPadTone(kind='success') {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx(); const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        const freq = kind === 'served' ? 660 : kind === 'pickup' ? 520 : 780;
+        osc.type = 'sine'; osc.frequency.value = freq; gain.gain.setValueAtTime(0.0001, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.02); gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.2); osc.onended = () => ctx.close();
+      } catch {}
+    }
+    async function requestOrderPadNotificationPermission() {
+      if (!('Notification' in window)) return showToast('Hindi suportado ng app o device na ito ang notification.');
+      try { const result = await Notification.requestPermission(); showToast(result === 'granted' ? 'Notifications enabled' : 'Notification permission was not granted'); }
+      catch { showToast('Could not request notification permission.'); }
+    }
     function addOrderItem(menuId, qty = 1) {
       const item = menuItems.find(m => m.id === menuId); if (!item) return;
       const table = getActiveTable(); const seat = getActiveSeat(table);
@@ -1108,7 +1618,7 @@ function callAndroidBridge(method, ...args) {
       const createdUids = [];
       for (let i = 0; i < safeQty; i++) {
         const uid = 'o_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 6);
-        seat.orders.push({ uid, menuId: item.id, name: item.name, price: Number(item.price) || 0, note: '', served: false, servedAtGuest: false });
+        seat.orders.push({ uid, menuId: item.id, name: item.name, price: Number(item.price) || 0, note: '', served: false, servedAtGuest: false, addedAt: new Date().toISOString() });
         createdUids.push(uid);
       }
       saveAppState(); renderSeats(); renderMenu(); renderSummary(); renderPickupCount();
@@ -1201,11 +1711,12 @@ function callAndroidBridge(method, ...args) {
       }
       closeModal();
     }
-    function editOrderItem(seatId, uid) {
+    function editOrderItem(seatId, uid, returnToGuestOrder = false) {
       const table = getActiveTable();
       const seat = table.seats.find(s => s.id === seatId);
       const order = seat?.orders.find(o => o.uid === uid);
       if (!seat || !order) return;
+      const matchingQty = seat.orders.filter(o => o.menuId === order.menuId && o.name === order.name && !!o.servedAtGuest === !!order.servedAtGuest && (o.requestType || '') === (order.requestType || '') && String(o.note || '').trim() === String(order.note || '').trim()).length;
       openModal(`Edit Order — ${order.name}`, `
         <div class="space-y-3">
           <div class="text-xs text-muted">${escapeHtml(table.name)} • ${escapeHtml(seat.label)} — ${escapeHtml(seat.guestName)}</div>
@@ -1213,36 +1724,58 @@ function callAndroidBridge(method, ...args) {
             <div class="text-sm font-extrabold text-ink">${escapeHtml(order.name)}</div>
             <div class="text-[11px] text-muted mt-1">Add cooking instructions, preferences, or special requests below.</div>
           </div>
+          <label for="editOrderQtyInput" class="block text-xs font-bold text-brassSoft">How many ${escapeHtml(order.name)} should receive this note?</label>
+          <input id="editOrderQtyInput" type="number" min="1" max="${matchingQty}" value="1" class="w-24 px-3 py-2 rounded-lg bg-parchment border border-brass/35 text-sm font-bold text-ink" />
+          <div class="text-[11px] text-muted">Available quantity: ${matchingQty}. Choose 2 if the guest wants this customization on two items only.</div>
           <label for="editOrderNoteInput" class="block text-xs font-bold text-brassSoft">Item Notes / Customization</label>
           <textarea id="editOrderNoteInput" rows="4" class="w-full min-h-28 px-3.5 py-3 rounded-xl bg-parchment border border-brass/35 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-brass resize-y whitespace-pre-wrap break-words" placeholder="Allergies, dietary requirements, and guest preferences...">${escapeHtml(order.note || '')}</textarea>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="noteInsertNewLine('editOrderNoteInput')" class="px-3 py-2 rounded-lg bg-card border border-white/15 text-xs font-semibold cursor-pointer">↵ New Line</button>
             <button type="button" onclick="notePreviousLine('editOrderNoteInput')" class="px-3 py-2 rounded-lg bg-card border border-white/15 text-xs font-semibold cursor-pointer">↑ Previous Line</button>
           </div>
-          <div class="flex flex-wrap justify-end gap-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-card border border-white/15 text-xs font-semibold cursor-pointer">Cancel</button>
-            <button type="button" onclick="saveOrderItemNote('${escapeHtml(seatId)}','${escapeHtml(uid)}')" class="px-5 py-2.5 rounded-xl bg-brass text-slateNavy text-xs font-extrabold cursor-pointer">Save Changes</button>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" onclick="backToLiveGuestOrder('${escapeHtml(seatId)}')" class="px-3 py-2.5 rounded-xl bg-slate-700 border border-white/15 text-ink text-xs font-bold cursor-pointer">← BACK TO LIVE ORDER</button>
+            <div class="flex flex-wrap justify-end gap-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-card border border-white/15 text-xs font-semibold cursor-pointer">Cancel</button>
+              <button type="button" onclick="saveOrderItemNote('${escapeHtml(seatId)}','${escapeHtml(uid)}', ${returnToGuestOrder ? 'true' : 'false'})" class="px-5 py-2.5 rounded-xl bg-brass text-slateNavy text-xs font-extrabold cursor-pointer">Save Changes</button>
+            </div>
           </div>
         </div>
       `);
     }
-    function saveOrderItemNote(seatId, uid) {
+    function backToLiveGuestOrder(seatId) {
+      const table = getActiveTable();
+      if (table?.seats?.some(s => s.id === seatId)) {
+        table.activeSeatId = seatId;
+        saveAppState();
+      }
+      closeModal();
+      openCurrentGuestOrdersModal();
+    }
+
+    function saveOrderItemNote(seatId, uid, returnToGuestOrder = false) {
       const table = getActiveTable();
       const seat = table.seats.find(s => s.id === seatId);
       const order = seat?.orders.find(o => o.uid === uid);
       if (!order) return;
-      order.note = (document.getElementById('editOrderNoteInput')?.value || '').trim();
+      const matching = seat.orders.filter(o => o.menuId === order.menuId && o.name === order.name && !!o.servedAtGuest === !!order.servedAtGuest && (o.requestType || '') === (order.requestType || '') && String(o.note || '').trim() === String(order.note || '').trim());
+      const requestedQty = Math.max(1, Math.min(matching.length, parseInt(document.getElementById('editOrderQtyInput')?.value || '1', 10) || 1));
+      const note = (document.getElementById('editOrderNoteInput')?.value || '').trim();
+      const selected = [order, ...matching.filter(o => o.uid !== order.uid)].slice(0, requestedQty);
+      // Keep the selected quantity in this note group; clear the note from its unselected units so they can receive a different customization.
+      matching.forEach(o => { o.note = selected.includes(o) ? note : ''; });
       saveAppState();
       renderSummary();
       closeModal();
-      showToast('Order notes updated');
+      showToast(`Note saved for ${selected.length} ${order.name}${selected.length === 1 ? '' : ' items'}`);
+      if (returnToGuestOrder) openCurrentGuestOrdersModal();
     }
 
     function adjustItemQty(menuId, delta) {
       const seat = getActiveSeat(getActiveTable());
       if (delta > 0) return addOrderItem(menuId, 1);
       const idx = seat.orders.findIndex(o => o.menuId === menuId);
-      if (idx !== -1) { seat.orders.splice(idx, 1); saveAppState(); renderSeats(); renderMenu(); renderSummary(); renderPickupCount(); }
+      if (idx !== -1) { if (orderPadSettings?.confirmRemoveItems && !window.confirm('Remove one ' + seat.orders[idx].name + ' from this guest order?')) return; seat.orders.splice(idx, 1); saveAppState(); renderSeats(); renderMenu(); renderSummary(); renderPickupCount(); }
     }
     function adjustOrderUidQty(menuId, uid, delta) {
       const seat = getActiveSeat(getActiveTable());
@@ -1257,8 +1790,100 @@ function callAndroidBridge(method, ...args) {
       } else { seat.orders = seat.orders.filter(o => o.uid !== uid); }
       saveAppState(); renderSeats(); renderMenu(); renderSummary(); renderPickupCount();
     }
+    function openAddNoteQtyModal(seatId, menuId, uid, returnToGuestOrder = true) {
+      const table = getActiveTable();
+      const seat = table?.seats?.find(s => s.id === seatId);
+      const source = seat?.orders?.find(o => o.uid === uid);
+      if (!seat || !source || source.servedAtGuest) return;
+      const matching = seat.orders.filter(o => o.menuId === menuId && o.name === source.name && !o.servedAtGuest && (o.requestType || '') === (source.requestType || ''));
+      const notes = [...new Set(matching.map(o => String(o.note || '').trim()).filter(Boolean))];
+      const options = notes.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+      openModal(`Add Quantity to Note — ${source.name}`, `
+        <div class="space-y-3">
+          <div class="text-xs text-muted">${escapeHtml(table.name)} • ${escapeHtml(seat.label)} — ${escapeHtml(seat.guestName)}</div>
+          <div class="p-3 rounded-xl bg-parchment border border-brass/25"><div class="text-sm font-extrabold text-ink">${escapeHtml(source.name)}</div><div class="text-[11px] text-muted mt-1">Add more units to an existing customization. Other notes will not be changed.</div></div>
+          <label for="addNoteChoice" class="block text-xs font-bold text-brassSoft">Choose the note to increase</label>
+          <select id="addNoteChoice" class="w-full px-3 py-2.5 rounded-lg bg-parchment border border-brass/35 text-sm text-ink">
+            ${options || ''}<option value="__new__" ${notes.length ? '' : 'selected'}>Create a new note…</option>
+          </select>
+          <div id="addNoteNewWrap" style="display:${notes.length ? 'none' : 'block'}"><label for="addNoteNewText" class="block text-xs font-bold text-brassSoft mb-1">New note</label><textarea id="addNoteNewText" rows="3" class="w-full px-3 py-2 rounded-lg bg-parchment border border-brass/35 text-sm text-ink" placeholder="e.g. xtra cheese"></textarea></div>
+          <label for="addNoteQtyInput" class="block text-xs font-bold text-brassSoft">Quantity to add</label>
+          <input id="addNoteQtyInput" type="number" min="1" step="1" value="1" class="w-24 px-3 py-2 rounded-lg bg-parchment border border-brass/35 text-sm font-extrabold text-ink" />
+          <div class="flex flex-wrap justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-card border border-white/15 text-xs font-semibold">Cancel</button><button type="button" onclick="saveAddNoteQty('${escapeHtml(seatId)}','${escapeHtml(menuId)}','${escapeHtml(uid)}',${returnToGuestOrder ? 'true' : 'false'})" class="px-5 py-2.5 rounded-xl bg-brass text-slateNavy text-xs font-extrabold">Add to Note</button></div>
+        </div>`);
+      const choice = document.getElementById('addNoteChoice');
+      choice?.addEventListener('change', () => { const wrap = document.getElementById('addNoteNewWrap'); if (wrap) wrap.style.display = choice.value === '__new__' ? 'block' : 'none'; });
+    }
+    function saveAddNoteQty(seatId, menuId, uid, returnToGuestOrder = true) {
+      const table = getActiveTable();
+      const seat = table?.seats?.find(s => s.id === seatId);
+      const source = seat?.orders?.find(o => o.uid === uid);
+      if (!seat || !source || source.servedAtGuest) return;
+      const choice = document.getElementById('addNoteChoice')?.value || '__new__';
+      const note = choice === '__new__' ? (document.getElementById('addNoteNewText')?.value || '').trim() : choice;
+      const qty = Math.floor(Number(document.getElementById('addNoteQtyInput')?.value));
+      if (!note) { showToast('Please choose or enter a note'); return; }
+      if (!Number.isFinite(qty) || qty < 1) { showToast('Enter a quantity of at least 1'); return; }
+      for (let i = 0; i < Math.min(qty, 99); i++) {
+        seat.orders.push({ uid: 'o_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 7), menuId: source.menuId, name: source.name, price: Number(source.price) || 0, note, served: false, servedAtGuest: false, ...(source.requestType ? { requestType: source.requestType } : {}) });
+      }
+      saveAppState(); renderSeats(); renderMenu(); renderSummary(); renderPickupCount();
+      closeModal(); showToast(`Added ${Math.min(qty, 99)} ${source.name} with note: ${note}`);
+      if (returnToGuestOrder) openCurrentGuestOrdersModal();
+    }
+
+    function openRemoveNoteQtyModal(seatId, menuId, uid, returnToGuestOrder = true) {
+      const table = getActiveTable();
+      const seat = table?.seats?.find(s => s.id === seatId);
+      const source = seat?.orders?.find(o => o.uid === uid);
+      if (!seat || !source || source.servedAtGuest) return;
+      const candidates = seat.orders.filter(o => o.menuId === menuId && o.name === source.name && !o.servedAtGuest && (o.requestType || '') === (source.requestType || ''));
+      const counts = new Map();
+      candidates.forEach(o => { const note = String(o.note || '').trim(); counts.set(note, (counts.get(note) || 0) + 1); });
+      const options = [...counts.entries()].map(([note, count]) => `<option value="${encodeURIComponent(note)}">${note ? `${escapeHtml(note)} (${count})` : `Regular / No note (${count})`}</option>`).join('');
+      openModal(`Remove Order Quantity — ${source.name}`, `<div class="space-y-3"><div class="text-xs text-muted">${escapeHtml(table.name)} • ${escapeHtml(seat.label)} — ${escapeHtml(seat.guestName)}</div><div class="p-3 rounded-xl bg-parchment border border-brass/25"><div class="text-sm font-extrabold text-ink">${escapeHtml(source.name)}</div><div class="text-[11px] text-muted mt-1">Choose exactly which customization to remove. Other notes will stay unchanged.</div></div><label for="removeNoteChoice" class="block text-xs font-bold text-brassSoft">Which order should be removed?</label><select id="removeNoteChoice" class="w-full px-3 py-2.5 rounded-lg bg-parchment border border-brass/35 text-sm text-ink">${options}</select><label for="removeNoteQtyInput" class="block text-xs font-bold text-brassSoft">Quantity to remove</label><input id="removeNoteQtyInput" type="number" min="1" max="${candidates.length}" step="1" value="1" class="w-24 px-3 py-2 rounded-lg bg-parchment border border-brass/35 text-sm font-extrabold text-ink"/><div class="flex flex-wrap justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-card border border-white/15 text-xs font-semibold">Cancel</button><button type="button" onclick="saveRemoveNoteQty('${escapeHtml(seatId)}','${escapeHtml(menuId)}','${escapeHtml(uid)}',${returnToGuestOrder ? 'true' : 'false'})" class="px-5 py-2.5 rounded-xl bg-red-500 text-white text-xs font-extrabold">Remove Selected</button></div></div>`);
+      const select = document.getElementById('removeNoteChoice');
+      const qty = document.getElementById('removeNoteQtyInput');
+      select?.addEventListener('change', () => { const n = decodeURIComponent(select.value); const max = candidates.filter(o => String(o.note || '').trim() === n).length; if (qty) { qty.max = String(max); qty.value = String(Math.min(Number(qty.value) || 1, max)); } });
+      qty?.setAttribute('max', String(candidates.filter(o => String(o.note || '').trim() === decodeURIComponent(select?.value || '')).length));
+    }
+    function saveRemoveNoteQty(seatId, menuId, uid, returnToGuestOrder = true) {
+      const table = getActiveTable();
+      const seat = table?.seats?.find(s => s.id === seatId);
+      const source = seat?.orders?.find(o => o.uid === uid);
+      if (!seat || !source) return;
+      const note = decodeURIComponent(document.getElementById('removeNoteChoice')?.value || '');
+      const candidates = seat.orders.filter(o => o.menuId === menuId && o.name === source.name && !o.servedAtGuest && (o.requestType || '') === (source.requestType || '') && String(o.note || '').trim() === note);
+      const qty = Math.max(1, Math.min(candidates.length, parseInt(document.getElementById('removeNoteQtyInput')?.value || '1', 10) || 1));
+      const removeIds = new Set(candidates.slice(-qty).map(o => o.uid));
+      seat.orders = seat.orders.filter(o => !removeIds.has(o.uid));
+      saveAppState(); renderSeats(); renderMenu(); renderSummary(); renderPickupCount(); closeModal();
+      showToast(`Removed ${qty} ${source.name}${qty === 1 ? '' : ' items'}${note ? ` (${note})` : ' (regular)'}`);
+      if (returnToGuestOrder) openCurrentGuestOrdersModal();
+    }
+
+    function adjustGuestOrderQty(seatId, menuId, uid, delta) {
+      const table = getActiveTable();
+      const seat = table?.seats?.find(s => s.id === seatId);
+      const source = seat?.orders?.find(o => o.uid === uid);
+      if (!seat || !source || source.servedAtGuest) return;
+      // A decrease must let the server choose which customization to remove.
+      if (delta < 0) {
+        if (orderPadSettings?.confirmRemoveItems && !window.confirm('Remove one item from this guest order?')) return;
+        openRemoveNoteQtyModal(seatId, menuId, uid, true);
+        return;
+      } else if (delta > 0) {
+        const item = menuItems.find(m => m.id === menuId);
+        if (!item) return;
+        seat.orders.push({ uid: 'o_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), menuId: item.id, name: item.name, price: Number(item.price) || 0, note: '', served: false, servedAtGuest: false });
+      }
+      saveAppState(); renderSeats(); renderMenu(); renderSummary(); renderPickupCount();
+      openCurrentGuestOrdersModal();
+    }
     function clearActiveTableOrders() {
-      const table = getActiveTable(); table.seats.forEach(s => { s.orders = []; });
+      const table = getActiveTable();
+      if (orderPadSettings?.confirmClear && !window.confirm(`Clear all orders for ${table.name}? This cannot be undone.`)) return;
+      table.seats.forEach(s => { s.orders = []; });
       saveAppState(); renderSeats(); renderSummary(); renderPickupCount(); showToast(`Cleared orders for ${table.name}`);
     }
 
@@ -1294,7 +1919,8 @@ function callAndroidBridge(method, ...args) {
         const isCold = isKnownColdAppetizer || lowerDesc.includes('chilled') || lowerDesc.includes('served cold');
         return isCold ? { key: 'Cold Appetizers', rank: 1 } : { key: 'Hot Appetizers', rank: 2 };
       }
-      if (category === 'Main Courses' || category === 'Premium' || menuItem?.isPremium) return { key: 'Main Courses', rank: 3 };
+      if (category === 'Main Courses' || category === 'Premium' || menuItem?.isPremium || (category === 'Kids Menu' && !/ice cream|fruit cup/i.test(lowerName))) return { key: 'Main Courses', rank: 3 };
+      if (category === 'Kids Menu' && /ice cream|fruit cup/i.test(lowerName)) return { key: 'Desserts', rank: 4 };
       if (category === 'Desserts') return { key: 'Desserts', rank: 4 };
       if (category === 'Drinks') return { key: 'Drinks', rank: 5 };
       return { key: category, rank: 7 };
@@ -1333,15 +1959,20 @@ function callAndroidBridge(method, ...args) {
       } else if (scope === 'pos') {
         // POS Summary repeats the same course anchor for every matching order; collect all of them.
         targets = Array.from(document.querySelectorAll(`[data-course-anchor="pos-${id}"]`));
+      } else if (/^history-\d+$/.test(scope)) {
+        // Sent Order History has one course heading per seat. Collect every matching heading
+        // inside this history entry so all seats are highlighted together.
+        targets = Array.from(document.querySelectorAll(`[data-course-anchor="${scope}-${id}"]`));
       }
       if (!targets.length) {
         const exact = document.querySelector(`[data-course-anchor="${scopedId}"]`) || document.getElementById(scopedId) || document.getElementById(id) || document.querySelector(`[data-course-anchor="${id}"]`);
         if (exact) targets = [exact];
       }
       if (!targets.length) { showToast(`No visible ${label} orders in this view`); return; }
+      // Highlight every matching course section across all seats, not only the first seat.
+      targets.forEach(target => target.classList.add('ring-2', 'ring-brass', 'ring-offset-2', 'ring-offset-slateNavy', 'bg-brass/10', 'border', 'border-brass/70', 'rounded-lg', 'px-2', '-mx-2'));
       targets[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
-      targets.forEach(target => target.classList.add('ring-2', 'ring-brass', 'ring-offset-2', 'ring-offset-slateNavy'));
-      window.setTimeout(() => targets.forEach(target => target.classList.remove('ring-2', 'ring-brass', 'ring-offset-2', 'ring-offset-slateNavy')), 1600);
+      window.setTimeout(() => targets.forEach(target => target.classList.remove('ring-2', 'ring-brass', 'ring-offset-2', 'ring-offset-slateNavy', 'bg-brass/10', 'border', 'border-brass/70', 'rounded-lg', 'px-2', '-mx-2')), 2400);
     }
     function jumpToServeCourse(label) {
       // Course badges in Serve View always open the cross-seat course list first.
@@ -1354,7 +1985,66 @@ function callAndroidBridge(method, ...args) {
       return entries.map(([label, qty]) => `<button type="button" onclick="${scope === 'serve' ? `jumpToServeCourse('${escapeHtml(label)}')` : `jumpToCourseSection('${escapeHtml(label)}','${escapeHtml(scope)}')`}" title="Jump to ${escapeHtml(label)} orders" class="px-2.5 py-1 rounded-lg bg-card border border-brass/35 text-xs font-extrabold text-brassSoft hover:bg-brass/15 hover:border-brass transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-brass">${escapeHtml(label)}: <strong class="text-ink">${qty}</strong> <span aria-hidden="true">↘</span></button>`).join('');
     }
 
-    function renderAllergyOverviewHtml(tables, heading = 'ALLERGY / SPECIAL INSTRUCTIONS') {
+    let allTablesSelectedCourseLabel = '';
+    function renderAllTablesCourseDetails(label) {
+      const rows = [];
+      appState.tables.forEach(table => (table.seats || []).forEach(seat => (seat.orders || []).forEach(order => {
+        if (classifyCourse(order.menuId, order.name, order.requestType).key === label) rows.push({ table, seat, order });
+      })));
+      return rows.length
+        ? `<div class="sticky top-0 z-20 flex items-center justify-between gap-2 -mx-2 -mt-2 mb-2 px-2 pt-2 pb-2 bg-slate-800/95 backdrop-blur border-b border-white/10"><div class="text-xs font-extrabold text-brassSoft">${escapeHtml(label)} — ${rows.length} order(s)</div><button type="button" onclick="closeAllTablesCourseDetails()" class="shrink-0 px-2.5 py-1 rounded bg-card border border-white/15 text-[10px] font-bold text-ink shadow-lg">Close</button></div>` +
+          rows.map(({table, seat, order}) => {
+            const isServed = Boolean(order.servedAtGuest);
+            return `<div class="py-2 border-t border-white/10"><div class="text-[10px] font-bold text-brassSoft">${escapeHtml(table.name || 'Table')} • ${escapeHtml(seat.label || 'Seat')} — ${escapeHtml(seat.guestName || 'Guest')}</div><div class="flex items-center justify-between gap-2"><div class="min-w-0 text-xs font-extrabold ${isServed ? 'line-through decoration-black decoration-2 text-muted' : 'text-ink'}">${escapeHtml(order.name)} <span class="text-brassSoft">×${Number(order.qty || 1)}</span></div><span class="shrink-0 text-[9px] font-extrabold ${isServed ? 'text-emerald-300' : 'text-amber-200'}">${isServed ? 'SERVED' : 'PREPARING'}</span></div>${order.note ? `<div class="text-[10px] text-amber-200 whitespace-pre-wrap">${escapeHtml(order.note)}</div>` : ''}</div>`;
+          }).join('')
+        : `<div class="text-xs text-muted">${escapeHtml(label)}: no orders found.</div>`;
+    }
+    function showAllTablesCourseDetails(label) {
+      const host = document.querySelector('[data-all-tables-course-details]');
+      if (!host) return;
+      allTablesSelectedCourseLabel = label;
+      host.innerHTML = renderAllTablesCourseDetails(label);
+      host.classList.remove('hidden');
+    }
+    function refreshAllTablesCourseDetails() {
+      if (!allTablesSelectedCourseLabel) return;
+      const host = document.querySelector('[data-all-tables-course-details]');
+      if (host && !host.classList.contains('hidden')) host.innerHTML = renderAllTablesCourseDetails(allTablesSelectedCourseLabel);
+    }
+    function closeAllTablesCourseDetails() {
+      const host = document.querySelector('[data-all-tables-course-details]');
+      if (host) { host.innerHTML = ''; host.classList.add('hidden'); }
+      allTablesSelectedCourseLabel = '';
+    }
+
+    function toggleAllTablesTotals(button) {
+      const panel = button?.parentElement?.querySelector('[data-all-tables-panel]');
+      if (!panel) return;
+      const opening = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !opening);
+      button.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      const mark = button.querySelector('span');
+      if (mark) mark.textContent = opening ? '－' : '＋';
+    }
+
+    function renderAllTablesOrderOverviewHtml(heading = 'ALL TABLES — LIVE ORDER TOTALS') {
+      const activeTables = appState.tables.filter(t => t.seats.some(seat => seat.orders.length));
+      const allOrders = appState.tables.flatMap(t => t.seats.flatMap(seat => seat.orders));
+      const lineKeys = new Set();
+      appState.tables.forEach(t => t.seats.forEach(seat => seat.orders.forEach(o => {
+        lineKeys.add(`${t.id}::${seat.id}::${o.menuId || o.name}::${o.specialRequest ? 'special' : 'menu'}::${o.note || ''}`);
+      })));
+      const tableRows = activeTables.map(t => {
+        const orders = t.seats.flatMap(seat => seat.orders);
+        const lines = new Set();
+        t.seats.forEach(seat => seat.orders.forEach(o => lines.add(`${seat.id}::${o.menuId || o.name}::${o.specialRequest ? 'special' : 'menu'}::${o.note || ''}`)));
+        return `<div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/10 last:border-0"><span class="font-bold text-ink">${escapeHtml(t.name || 'Table')}</span><span class="text-xs text-brassSoft font-bold">${lines.size} orders • ${orders.length} qty</span></div>`;
+      }).join('');
+      const categoryBadges = sortCourseEntriesLeftToRight(Object.entries(getCourseCounts(allOrders)).filter(([, qty]) => qty > 0)).map(([label, qty]) => `<button type="button" onclick="showAllTablesCourseDetails('${escapeHtml(label)}')" title="Show ${escapeHtml(label)} orders" class="px-2.5 py-1 rounded-lg bg-card border border-brass/35 text-xs font-extrabold text-brassSoft hover:bg-brass/15 hover:border-brass transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-brass">${escapeHtml(label)}: <strong class="text-ink">${qty}</strong></button>`).join('');
+      return `<div class="fixed bottom-4 right-3 z-[9999] flex flex-col items-end gap-2"><section data-all-tables-panel class="hidden w-[min( min(92vw,360px),360px)] max-h-[62vh] overflow-y-auto p-3 rounded-xl bg-slate-900 border border-amber-400/50 shadow-2xl space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase tracking-wide font-extrabold text-amber-200">${escapeHtml(heading)}</div><span class="text-[10px] text-muted">Live</span></div><div class="grid grid-cols-3 gap-2"><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Tables</div><div class="text-lg font-extrabold text-ink">${activeTables.length}</div></div><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Orders</div><div class="text-lg font-extrabold text-ink">${lineKeys.size}</div></div><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Qty</div><div class="text-lg font-extrabold text-ink">${allOrders.length}</div></div></div><div class="flex flex-wrap gap-1.5">${categoryBadges || '<span class="text-xs text-muted">No category orders yet.</span>'}</div><div data-all-tables-course-details class="hidden mt-2 p-2 rounded-lg bg-slate-800/80 border border-brass/25 max-h-48 overflow-y-auto"></div>${tableRows ? `<div class="pt-1">${tableRows}</div>` : '<div class="text-xs text-muted">No orders yet.</div>'}</section><button type="button" onclick="toggleAllTablesTotals(this)" aria-expanded="false" class="px-3 py-2 rounded-full bg-amber-300 text-slate-900 border border-amber-100 shadow-lg text-[11px] font-extrabold tracking-wide cursor-pointer active:scale-95">LIVE ORDERS</button></div>`;
+    }
+
+    function renderAllergyOverviewHtml(tables, heading = 'ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES') {
       const entries = [];
       (tables || []).forEach(t => (t.seatNotes || []).forEach((n, noteIndex) => {
         const seat = (t.seats || []).find(s => s.id === n.seatId);
@@ -1371,11 +2061,126 @@ function callAndroidBridge(method, ...args) {
         if (note) entries.push({ tableName: h.tableName || 'Table', seatLabel: n.seatLabel || 'Seat', guestName: n.guestName || 'Guest', note, timestamp: h.timestamp || '' });
       }));
       if (!entries.length) return '';
-      return `<section class="p-3 rounded-xl bg-amber-500/10 border-2 border-amber-400/60 text-amber-100 space-y-2"><div class="text-xs font-extrabold uppercase tracking-wide text-amber-200">⚠ SAVED ALLERGY / SPECIAL INSTRUCTIONS</div>${entries.map(e => `<div class="p-2 rounded-lg bg-card/70 border border-amber-300/20"><div class="text-xs font-extrabold text-amber-100">${escapeHtml(e.tableName)} • ${escapeHtml(e.seatLabel)} — ${escapeHtml(e.guestName)}</div><div class="text-[10px] text-amber-200/80">${escapeHtml(e.timestamp)}</div><div class="mt-1 text-xs whitespace-pre-wrap break-words">${escapeHtml(e.note)}</div></div>`).join('')}</section>`;
+      return `<section class="p-3 rounded-xl bg-amber-500/10 border-2 border-amber-400/60 text-amber-100 space-y-2"><div class="text-xs font-extrabold uppercase tracking-wide text-amber-200">⚠ SAVED ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${entries.map(e => `<div class="p-2 rounded-lg bg-card/70 border border-amber-300/20"><div class="text-xs font-extrabold text-amber-100">${escapeHtml(e.tableName)} • ${escapeHtml(e.seatLabel)} — ${escapeHtml(e.guestName)}</div><div class="text-[10px] text-amber-200/80">${escapeHtml(e.timestamp)}</div><div class="mt-1 text-xs whitespace-pre-wrap break-words">${escapeHtml(e.note)}</div></div>`).join('')}</section>`;
+    }
+
+    let guestOrderPickerStage = 'closed';
+
+    function selectGuestOrderTableByIndex(index) {
+      const table = appState.tables[index];
+      if (!table) return;
+      appState.activeTableId = table.id;
+      if (!table.seats.some(s => s.id === table.activeSeatId) && table.seats.length) table.activeSeatId = table.seats[0].id;
+      saveAppState();
+      renderAll();
+      guestOrderPickerStage = 'seat';
+      openCurrentGuestOrdersModal();
+    }
+
+    function selectGuestOrderSeatByIndex(index) {
+      const table = getActiveTable();
+      const seat = table?.seats?.[index];
+      if (!table || !seat) return;
+      table.activeSeatId = seat.id;
+      saveAppState();
+      renderAll();
+      // Keep the seat choices visible after selection; only the TABLE tab closes the picker.
+      guestOrderPickerStage = 'seat';
+      openCurrentGuestOrdersModal();
+    }
+
+    function showGuestOrderTablePicker() {
+      // The compact TABLE tab acts as a toggle: tap once to open, tap again to close.
+      guestOrderPickerStage = guestOrderPickerStage === 'closed' ? 'table' : 'closed';
+      openCurrentGuestOrdersModal();
+    }
+
+    function showGuestOrderSeatPicker() {
+      guestOrderPickerStage = 'seat';
+      openCurrentGuestOrdersModal();
+    }
+
+    function backToGuestOrderTablePicker() {
+      // BACK from seat choices returns to the table-number choices, keeping the picker open.
+      guestOrderPickerStage = 'table';
+      openCurrentGuestOrdersModal();
+    }
+
+    function goToAdditionalOrderMenu(seatId) {
+      const table = getActiveTable();
+      const seat = table?.seats?.find(s => s.id === seatId);
+      if (!table || !seat) return;
+      table.activeSeatId = seat.id;
+      saveAppState();
+      renderAll();
+      closeModal();
+      guestOrderPickerStage = 'closed';
+      requestAnimationFrame(() => {
+        const menuSection = document.getElementById('menuGrid');
+        menuSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('diningMenuSearch')?.focus({ preventScroll: true });
+      });
+      showToast(`Select an additional item for ${table.name} • ${seat.label}`);
+    }
+
+    function isKidsMenuItem(menuId) {
+      const item = menuItems.find(m => m.id === menuId) || Object.values(menuNights || {}).flat().find(m => m.id === menuId);
+      return item?.category === 'Kids Menu' || String(menuId || '').startsWith('kids_');
+    }
+    function isKidsOrder(menuId) {
+      return orderPadSettings?.kidsHighlight === false ? false : isKidsMenuItem(menuId);
+    }
+
+    function openCurrentGuestOrdersModal() {
+      const table = getActiveTable();
+      const seat = getActiveSeat(table);
+      const orders = seat?.orders || [];
+      const tablePickerHtml = `<div class="space-y-2"><div class="flex items-center"><button type="button" onclick="showGuestOrderTablePicker()" aria-expanded="${guestOrderPickerStage !== 'closed'}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border border-brassSoft/70 bg-brass text-slateNavy font-extrabold text-[11px] leading-tight shadow-sm"><span>TABLE</span><span class="text-black text-xs leading-none">▾</span></button></div>${guestOrderPickerStage === 'table' ? `<div class="space-y-2 p-3 rounded-xl border border-white/10 bg-slate-900/70"><div class="text-[10px] font-extrabold uppercase tracking-wide text-muted">SELECT TABLE</div><div class="flex flex-wrap items-center gap-1.5">${appState.tables.map((t, i) => `<button type="button" onclick="selectGuestOrderTableByIndex(${i})" class="px-2.5 py-1 rounded-md border text-[10px] leading-tight font-bold ${t.id === table.id ? 'bg-brass text-slateNavy border-brassSoft' : 'bg-slate-800 text-ink border-white/15'}">${escapeHtml(t.name || `Table ${i + 1}`)}</button>`).join('')}</div></div>` : ''}${guestOrderPickerStage === 'seat' ? `<div class="space-y-1.5 p-2 rounded-lg border border-white/10 bg-slate-900/70"><div class="flex items-center justify-between gap-2"><div class="text-[10px] font-extrabold uppercase tracking-wide text-muted">SELECT SEAT — ${escapeHtml(table.name || 'TABLE')}</div><button type="button" onclick="backToGuestOrderTablePicker()" class="px-2 py-1 rounded-md bg-slate-700 text-ink text-[10px] leading-tight font-bold border border-white/15">← BACK</button></div><div class="grid grid-cols-6 sm:grid-cols-8 gap-1">${(table.seats || []).map((s, i) => `<button type="button" onclick="selectGuestOrderSeatByIndex(${i})" class="px-1 py-1 rounded-md border text-[10px] leading-tight font-bold ${s.id === seat?.id ? 'bg-brass text-slateNavy border-brassSoft' : 'bg-slate-800 text-ink border-white/15'}">${escapeHtml(s.label || `Seat ${i + 1}`)}</button>`).join('')}</div></div>` : ''}</div>`;
+      const notes = (table.seatNotes || []).filter(n => n.seatId === seat?.id).map(n => String(n.note || '').trim()).filter(Boolean);
+      // Combine identical individual order rows into one visible line with a quantity count.
+      // The underlying rows remain separate so serving/editing each unit still works.
+      const groupedOrders = [];
+      const groupLookup = new Map();
+      orders.forEach((o, index) => {
+        const groupKey = [o.menuId, o.name, !!o.servedAtGuest, o.requestType || ''].join('::');
+        let group = groupLookup.get(groupKey);
+        if (!group) {
+          group = { o, index, qty: 0, rows: [], course: classifyCourse(o.menuId, o.name, o.requestType) };
+          groupLookup.set(groupKey, group);
+          groupedOrders.push(group);
+        }
+        group.qty += 1;
+        group.rows.push(o);
+      });
+      const courseSortedOrders = groupedOrders.sort((a, b) => a.course.rank - b.course.rank || a.index - b.index);
+      let lastDisplayedCourse = null;
+      const orderHtml = courseSortedOrders.map(({ o, course, qty, rows }) => {
+        const courseHeading = course.key !== lastDisplayedCourse
+          ? `<div class="pt-2 text-[10px] font-extrabold uppercase tracking-wide text-amber-200">${escapeHtml(course.key)}</div>`
+          : '';
+        lastDisplayedCourse = course.key;
+        const noteGroups = new Map();
+        rows.forEach(row => { const note = String(row.note || '').trim(); if (note) noteGroups.set(note, (noteGroups.get(note) || 0) + 1); });
+        const notesHtml = [...noteGroups.entries()].map(([note, count]) => `<div class="mt-1 text-[11px] font-bold text-amber-200 whitespace-pre-wrap break-words">${count}× with note: <u>${escapeHtml(note)}</u></div>`).join('');
+        const kidsOrder = isKidsOrder(o.menuId);
+        return `<section class="space-y-1">${courseHeading}<div class="flex items-start justify-between gap-2 py-2 px-2 rounded-lg border-t ${kidsOrder ? 'border-amber-400/60 bg-amber-400/5' : 'border-white/10'}"><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2 text-sm font-bold ${o.servedAtGuest ? 'line-through decoration-black decoration-2 text-muted' : 'text-ink'}"><span class="text-base font-extrabold">${qty}×</span> ${kidsOrder ? '<span class="inline-flex items-center gap-1 rounded-md border-l-4 border-amber-500 bg-amber-100 px-2 py-1 text-amber-950 shadow-sm">' : ''}${escapeHtml(o.name)}${kidsOrder ? '<span class="px-2 py-0.5 rounded-full bg-amber-300 text-amber-950 text-[9px] font-black tracking-wide no-underline">KIDS</span></span>' : ''}${isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : ''}</div>${notesHtml}</div><div class="shrink-0 flex flex-col items-end gap-1"><span class="text-[10px] font-extrabold ${o.servedAtGuest ? 'text-emerald-300' : 'text-amber-200'}">${o.servedAtGuest ? 'SERVED' : 'PREPARING'}</span>${!o.servedAtGuest ? `<div class="flex items-center gap-1"><button type="button" aria-label="Decrease quantity" title="Remove one" onclick="adjustGuestOrderQty('${escapeHtml(seat.id)}','${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',-1)" class="w-7 h-7 rounded-md bg-card border border-white/15 text-ink text-sm font-extrabold cursor-pointer">−</button><button type="button" aria-label="Increase quantity" title="Increase quantity" onclick="adjustGuestOrderQty('${escapeHtml(seat.id)}','${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',1)" class="w-7 h-7 rounded-md bg-card border border-white/15 text-ink text-sm font-extrabold cursor-pointer">+</button></div>` : ''}<div class="flex items-center gap-1"><button type="button" onclick="openAddNoteQtyModal('${escapeHtml(seat.id)}','${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}', true)" class="px-2 py-1 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-[9px] font-extrabold cursor-pointer">+ NOTE QTY</button><button type="button" onclick="editOrderItem('${escapeHtml(seat.id)}','${escapeHtml(o.uid)}', true)" class="px-2.5 py-1 rounded-md bg-brass/15 border border-brass/40 text-brassSoft text-[10px] font-extrabold cursor-pointer">EDIT</button></div></div></div></section>`;
+      }).join('');
+      const guestCard = `<section class="p-3 rounded-xl bg-parchment border border-brass/35 space-y-2"><div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2"><div><div class="text-sm font-extrabold text-brassSoft">${escapeHtml(table.name || 'Table')} • ${escapeHtml(seat?.label || 'Seat')}</div><div class="text-xs text-muted">${escapeHtml(seat?.guestName || 'Guest')}</div></div><span class="text-xs font-extrabold text-amber-200">${orders.length} QTY</span></div><button type="button" onclick="goToAdditionalOrderMenu('${escapeHtml(seat.id)}')" class="w-full px-3 py-2.5 rounded-lg bg-brass text-slateNavy text-xs font-extrabold shadow-sm hover:brightness-110 cursor-pointer">+ ADD ADDITIONAL ORDER</button>${notes.length ? `<div class="p-2 rounded-lg bg-amber-400/10 border border-amber-300/40 text-xs text-amber-100"><div class="text-[9px] font-extrabold tracking-wide text-amber-200">ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${notes.map(n => `<div class="font-bold whitespace-pre-wrap break-words">${escapeHtml(n)}</div>`).join('')}</div>` : ''}${orderHtml || '<div class="py-4 text-center text-xs text-muted">No current orders for this guest yet.</div>'}</section>`;
+      openModal(`Live Guest Order — ${table.name || 'Table'} / ${seat?.label || 'Seat'}`, `<div class="space-y-3">${tablePickerHtml}<div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-amber-300/10 border border-amber-300/30"><span class="text-xs font-extrabold text-amber-200">CURRENT INDIVIDUAL GUEST ORDER</span><span class="text-sm font-extrabold text-amber-200">${orders.length} QTY</span></div>${guestCard}</div>`);
     }
 
     function openOrderReviewModal() {
       const allOrders = appState.tables.flatMap(t => t.seats.flatMap(s => s.orders.map(o => ({ ...o, tableName: (t.name || '').trim() || 'Table', seatLabel: (s.label || '').trim() || 'Seat', guestName: (s.guestName || '').trim() || 'Guest' }))));
+      const activeTables = appState.tables.filter(t => t.seats.some(s => s.orders.length));
+      const orderLineKeys = new Set(allOrders.map(o => `${o.tableName}::${o.seatLabel}::${o.guestName}::${o.menuId || o.name}::${o.specialRequest ? 'special' : 'menu'}::${o.note || ''}`));
+      const totalOrderLines = orderLineKeys.size;
+      const totalQuantity = allOrders.length;
+      const tableTotalsHtml = activeTables.map(t => {
+        const tableOrders = t.seats.flatMap(s => s.orders);
+        const lineKeys = new Set(tableOrders.map(o => `${o.menuId || o.name}::${o.specialRequest ? 'special' : 'menu'}::${o.note || ''}`));
+        return `<div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/10 last:border-0"><span class="font-bold text-ink">${escapeHtml(t.name || 'Table')}</span><span class="text-xs text-brassSoft font-bold">${lineKeys.size} orders • ${tableOrders.length} qty</span></div>`;
+      }).join('');
+      const allTablesSummaryHtml = `<section class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/40 space-y-2"><div class="text-xs uppercase tracking-wide font-extrabold text-amber-200">ALL TABLES — ORDER TOTAL</div><div class="grid grid-cols-3 gap-2"><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Tables</div><div class="text-lg font-extrabold text-ink">${activeTables.length}</div></div><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Total Orders</div><div class="text-lg font-extrabold text-ink">${totalOrderLines}</div></div><div class="rounded-lg bg-card p-2 text-center"><div class="text-[10px] text-muted">Total Quantity</div><div class="text-lg font-extrabold text-ink">${totalQuantity}</div></div></div>${tableTotalsHtml ? `<div class="pt-1">${tableTotalsHtml}</div>` : '<div class="text-xs text-muted">No orders yet.</div>'}</section>`;
       const itemMap = new Map();
       for (const o of allOrders) {
         const key = o.specialRequest ? `special::${o.name}::${o.note || ''}` : (o.menuId || o.name);
@@ -1383,6 +2188,10 @@ function callAndroidBridge(method, ...args) {
         const entry = itemMap.get(key); entry.totalQty += 1;
         const seatKey = `${o.tableName} • ${o.seatLabel} (${o.guestName})`;
         entry.bySeat.set(seatKey, (entry.bySeat.get(seatKey) || 0) + 1);
+        const sourceTable = appState.tables.find(t => (t.name || '').trim() === o.tableName);
+        const sourceSeat = sourceTable?.seats.find(seat => (seat.label || '').trim() === o.seatLabel && (seat.guestName || '').trim() === o.guestName);
+        const guestNotes = sourceTable && sourceSeat ? (sourceTable.seatNotes || []).filter(n => n.seatId === sourceSeat.id).map(n => String(n.note || '').trim()).filter(Boolean) : [];
+        if (guestNotes.length) { if (!entry.seatNotes) entry.seatNotes = new Map(); entry.seatNotes.set(seatKey, guestNotes); }
         const note = (o.note || '').trim(); if (note) entry.notes.set(note, (entry.notes.get(note) || 0) + 1);
       }
       const sorted = Array.from(itemMap.values()).sort((a, b) => a.courseRank !== b.courseRank ? a.courseRank - b.courseRank : a.name.localeCompare(b.name));
@@ -1391,10 +2200,10 @@ function callAndroidBridge(method, ...args) {
       const orderedCourses = sortCourseEntriesLeftToRight(Array.from(groupedCourses.entries()));
       const courseSectionsHtml = orderedCourses.length ? orderedCourses.map(([courseName, entries]) => {
         const courseTotal = entries.reduce((sum, e) => sum + e.totalQty, 0);
-        return `<section id="${courseAnchorId(courseName)}" class="scroll-mt-4 p-4 rounded-2xl bg-parchment border border-brass/30 space-y-3"><div class="flex items-center justify-between border-b border-white/10 pb-2"><h4 class="text-sm sm:text-base font-extrabold text-brassSoft">${escapeHtml(courseName)}</h4><span class="px-3 py-1 rounded-lg bg-card border border-brass/40 text-sm font-extrabold text-ink">Total: ${courseTotal}</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${entries.map(e => `<div class="p-3 rounded-xl bg-card border border-white/10 space-y-1.5"><div class="flex items-center justify-between gap-2"><span class="text-base font-extrabold text-ink">${e.totalQty}× ${escapeHtml(e.name)}${isPremiumOrder(e.menuId, e.name) ? premiumBadgeHtml() : ''}</span><span class="text-xs font-bold text-brassSoft">${escapeHtml(e.courseKey)}</span></div><div class="flex flex-wrap gap-1.5">${Array.from(e.bySeat.entries()).map(([sKey, q]) => `<span class="px-2 py-0.5 rounded bg-parchment border border-white/10 text-xs text-muted">${escapeHtml(sKey)}: <strong class="text-ink">${q}</strong></span>`).join('')}</div>${e.notes.size ? `<div class="inline-flex flex-wrap items-center gap-1 mt-1 px-2.5 py-1 rounded-md bg-orange-400/15 border border-orange-300/70 text-brassSoft text-xs font-extrabold tracking-wide">Notes: ${Array.from(e.notes.entries()).map(([n, q]) => `${q}× ${escapeHtml(n)}`).join(' • ')}</div>` : ''}</div>`).join('')}</div></section>`;
+        return `<section id="${courseAnchorId(courseName)}" class="scroll-mt-4 p-4 rounded-2xl bg-parchment border border-brass/30 space-y-3"><div class="flex items-center justify-between border-b border-white/10 pb-2"><h4 class="text-base sm:text-lg font-extrabold text-brassSoft">${escapeHtml(courseName)}</h4><span class="px-3 py-1 rounded-lg bg-card border border-brass/40 text-sm font-extrabold text-ink">Total: ${courseTotal}</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${entries.map(e => `<div class="p-3 rounded-xl bg-card border border-white/10 space-y-1.5"><div class="flex items-center justify-between gap-2"><span class="text-base font-extrabold text-ink">${e.totalQty}× ${escapeHtml(e.name)}${isPremiumOrder(e.menuId, e.name) ? premiumBadgeHtml() : ''}</span><span class="text-xs font-bold text-brassSoft">${escapeHtml(e.courseKey)}</span></div><div class="flex flex-wrap gap-1.5">${Array.from(e.bySeat.entries()).map(([sKey, q]) => `<div class="px-2 py-1 rounded bg-parchment border border-white/10 text-xs text-muted">${escapeHtml(sKey)}: <strong class="text-ink">${q}</strong>${e.seatNotes?.has(sKey) ? `<div class="mt-1 p-1.5 rounded-md bg-red-400/15 border border-orange-400/70 text-red-100"><div class="text-[9px] font-extrabold text-red-200">⚠ ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${e.seatNotes.get(sKey).map(n => `<div class="font-bold whitespace-pre-wrap break-words">${escapeHtml(n)}</div>`).join('')}</div>` : ''}</div>`).join('')}</div>${e.notes.size ? `<div class="text-xs font-bold text-amber-200">Notes: ${Array.from(e.notes.entries()).map(([n, q]) => `${q}× ${escapeHtml(n)}`).join(' • ')}</div>` : ''}</div>`).join('')}</div></section>`;
       }).join('') : '<div class="p-6 rounded-2xl bg-parchment border border-white/10 text-center text-muted">No orders across tables yet.</div>';
       const reviewText = orderedCourses.map(([courseName, entries]) => `${courseName} (Total: ${entries.reduce((sum, e) => sum + e.totalQty, 0)})\n${entries.map(e => `  - ${e.totalQty}x ${e.name} (${Array.from(e.bySeat.entries()).map(([s, q]) => `${s}: ${q}`).join(', ')})`).join('\n')}`).join('\n\n');
-      openModal(`Order Review — All Tables (${allOrders.length} items)`, `<div class="space-y-4">${renderAllergyOverviewHtml(appState.tables)}<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-card border border-brass/30"><div class="flex flex-wrap gap-2">${renderCourseCountBadgesHtml(allOrders)}</div><button type="button" onclick="copyReviewText()" class="px-3 py-1.5 rounded-lg bg-brass text-slateNavy text-[10px] sm:text-xs font-extrabold cursor-pointer">Copy Review</button></div><textarea id="reviewCopySource" class="hidden">${escapeHtml(reviewText)}</textarea><div class="space-y-3">${courseSectionsHtml}</div></div>`);
+      openModal(`Order Review — All Tables (${allOrders.length} items)`, `<div class="space-y-4">${renderAllTablesOrderOverviewHtml()}<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-card border border-brass/30"><div class="flex flex-wrap gap-2">${renderCourseCountBadgesHtml(allOrders)}</div><button type="button" onclick="copyReviewText()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">Copy Review</button></div><textarea id="reviewCopySource" class="hidden">${escapeHtml(reviewText)}</textarea><div class="space-y-3">${courseSectionsHtml}</div></div>`);
     }
     function copyReviewText() {
       const ta = document.getElementById('reviewCopySource'); if (!ta) return;
@@ -1404,7 +2213,7 @@ function callAndroidBridge(method, ...args) {
 
     function toggleOrderServedForTable(tableId, seatId, uid, served) {
       const order = appState.tables.find(t => t.id === tableId)?.seats.find(s => s.id === seatId)?.orders.find(o => o.uid === uid);
-      if (order) { order.served = Boolean(served); if (!served) order.servedAtGuest = false; saveAppState(); renderSummary(); renderPickupCount(); }
+      if (order) { order.served = Boolean(served); if (!served) order.servedAtGuest = false; saveAppState(); renderSummary(); renderPickupCount(); refreshAllTablesCourseDetails(); if (served && orderPadSettings?.soundPickup) playOrderPadTone('pickup'); }
     }
     function undoPickupFromServeView(seatId, uid) {
       const order = getActiveTable().seats.find(s => s.id === seatId)?.orders.find(o => o.uid === uid);
@@ -1412,7 +2221,12 @@ function callAndroidBridge(method, ...args) {
     }
     function toggleOrderServedAtGuest(seatId, uid, servedAtGuest) {
       const order = getActiveTable().seats.find(s => s.id === seatId)?.orders.find(o => o.uid === uid);
-      if (order) { order.servedAtGuest = Boolean(servedAtGuest); if (servedAtGuest) order.served = true; saveAppState(); renderSummary(); renderPickupCount(); showToast(servedAtGuest ? `Marked ${order.name} as Served` : `Returned ${order.name} to Picked Up`); }
+      if (order) {
+        if (servedAtGuest && orderPadSettings?.confirmServe && !window.confirm(`Mark ${order.name} as served to the guest?`)) return;
+        order.servedAtGuest = Boolean(servedAtGuest); if (servedAtGuest) order.served = true; saveAppState(); renderSummary(); renderPickupCount(); refreshAllTablesCourseDetails();
+        showToast(servedAtGuest ? `Marked ${order.name} as Served` : `Returned ${order.name} to Picked Up`);
+        if (servedAtGuest && orderPadSettings?.soundServed) playOrderPadTone('served');
+      }
     }
     function markAllPickedUpAsServed() {
       const table = getActiveTable(); let count = 0;
@@ -1423,7 +2237,8 @@ function callAndroidBridge(method, ...args) {
     let serveViewMode = 'seat';
     function setServeViewMode(mode) { serveViewMode = mode === 'course' ? 'course' : 'seat'; openServeModal(); }
     function openServeModal() {
-      const table = getActiveTable(); const allOrders = table.seats.flatMap(s => s.orders);
+      const table = getActiveTable(); const tableOrders = table.seats.flatMap(s => s.orders);
+      const allOrders = appState.tables.flatMap(t => t.seats.flatMap(s => s.orders));
       const pendingPickupCount = allOrders.filter(o => !o.served && !o.servedAtGuest).length;
       const pickedUpNotServedCount = allOrders.filter(o => o.served && !o.servedAtGuest).length;
       const servedGuestCount = allOrders.filter(o => Boolean(o.servedAtGuest)).length;
@@ -1436,17 +2251,21 @@ function callAndroidBridge(method, ...args) {
       const modeTabs = `<div class="flex gap-2 p-1 rounded-xl bg-card border border-brass/30"><button type="button" onclick="setServeViewMode('seat')" class="flex-1 px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold ${serveViewMode === 'seat' ? 'bg-brass text-slateNavy' : 'text-muted hover:text-ink'}">BY SEAT</button><button type="button" onclick="setServeViewMode('course')" class="flex-1 px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold ${serveViewMode === 'course' ? 'bg-brass text-slateNavy' : 'text-muted hover:text-ink'}">BY COURSE</button></div>`;
       const renderServeOrder = (s, o) => {
         const isServed = Boolean(o.servedAtGuest); const isPicked = Boolean(o.served);
+        const kidsOrder = isKidsOrder(o.menuId);
         const badgeClass = isServed ? 'bg-emerald-400/15 text-emerald-300' : (isPicked ? 'bg-sky-400/15 text-sky-200' : 'bg-amber-400/15 text-amber-200');
         const badgeText = isServed ? 'SERVED' : (isPicked ? 'PICKED UP' : 'NOT PICKED UP');
+        const statusHtml = isPicked && !isServed
+          ? `<button type="button" onclick="undoPickupFromServeView('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" title="Click to undo pickup" class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass} underline decoration-dotted underline-offset-2 cursor-pointer hover:bg-amber-400/20">PICKED UP</button>`
+          : (orderPadSettings?.showOrderStatus === false ? '' : `<span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass}">${badgeText}</span>`);
         const courseName = classifyCourse(o.menuId, o.name, o.requestType).key;
-        return `<div data-course-anchor="serve-${courseAnchorId(courseName)}" class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-card/80 border ${isServed ? 'border-emerald-400/30' : (isPicked ? 'border-sky-400/35' : 'border-amber-400/35')} text-xs sm:text-sm"><div class="min-w-0 flex-1"><div class="font-bold ${isServed ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</div>${getMenuItemTagsHtml(menuItems.find(m => m.id === o.menuId))}${getSeatNotesFor(table, s.id).length ? `<div class="mt-1 p-1.5 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-red-200">⚠ GUEST ALLERGY / DIETARY RESTRICTIONS</div>${getSeatNotesFor(table, s.id).map(n => `<div class="text-[11px] sm:text-xs whitespace-pre-wrap break-words">${escapeHtml(n.note)}</div>`).join('')}</div>` : ''}${o.note ? `<div class="mt-1 text-sm font-extrabold tracking-wide text-brassSoft whitespace-pre-wrap break-words">${escapeHtml(o.note)}</div>` : ''}${isPicked && !isServed ? `<button type="button" onclick="undoPickupFromServeView('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" title="Click to undo pickup" class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass} underline decoration-dotted underline-offset-2 cursor-pointer hover:bg-amber-400/20">PICKED UP</button>` : `<span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass}">${badgeText}</span>`}</div><div class="shrink-0">${!isServed ? `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',true); openServeModal();" title="Mark this item as served (also records pickup if not yet marked)" class="px-3 py-2 rounded-xl bg-emerald-400 text-slateNavy hover:bg-emerald-300 active:scale-95 font-extrabold text-xs cursor-pointer">Mark Served</button>` : `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',false); openServeModal();" class="px-3 py-2 rounded-xl bg-parchment border border-amber-400/40 text-amber-200 font-bold text-xs">Un-Serve</button>`}</div></div>`;
+        return `<div data-course-anchor="serve-${courseAnchorId(courseName)}" class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-card/80 border ${isServed ? 'border-emerald-400/30' : (isPicked ? 'border-sky-400/35' : kidsOrder ? 'border-amber-400/80 shadow-[inset_3px_0_0_0_#f59e0b]' : 'border-amber-400/35')} text-xs sm:text-sm"><div class="min-w-0 flex-1"><div class="font-bold ${isServed ? 'line-through decoration-black decoration-2 text-muted' : 'text-ink'}">${kidsOrder ? '<span class="inline-flex items-center gap-1 rounded-md border-l-4 border-amber-500 bg-amber-100 px-2 py-1 text-amber-950 shadow-sm">' : ''}${escapeHtml(o.name)}${kidsOrder ? '<span class="ml-2 inline-block px-2 py-0.5 rounded-full bg-amber-300 text-amber-950 text-[9px] font-black tracking-wide">KIDS</span></span>' : ''}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</div>${orderPadSettings?.showOrderTimestamps && o.addedAt ? `<div class="mt-1 text-[10px] text-muted">Added ${new Date(o.addedAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</div>` : ''}${getMenuItemTagsHtml(menuItems.find(m => m.id === o.menuId))}${getSeatNotesFor(table, s.id).length ? `<div class="mt-1 p-1.5 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-red-200">⚠ GUEST ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${getSeatNotesFor(table, s.id).map(n => `<div class="text-sm sm:text-base font-extrabold whitespace-pre-wrap break-words"><u>${escapeHtml(n.note)}</u></div>`).join('')}</div>` : ''}${o.note ? `<div class="mt-1 text-sm font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(o.note)}</u></div>` : ''}${statusHtml}</div><div class="shrink-0">${!isServed ? `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',true); openServeModal();" title="Mark this item as served (also records pickup if not yet marked)" class="px-3 py-2 rounded-xl bg-emerald-400 text-slateNavy hover:bg-emerald-300 active:scale-95 font-extrabold text-xs cursor-pointer">Mark Served</button>` : `<button type="button" onclick="toggleOrderServedAtGuest('${escapeHtml(s.id)}','${escapeHtml(o.uid)}',false); openServeModal();" class="px-3 py-2 rounded-xl bg-parchment border border-amber-400/40 text-amber-200 font-bold text-xs">Un-Serve</button>`}</div></div>`;
       };
       let servingContent = '';
       if (serveViewMode === 'seat') {
-        servingContent = `<div class="grid grid-cols-1 md:grid-cols-2 gap-2">${table.seats.map((s, index) => {
+        servingContent = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${(orderPadSettings?.showSpecialNotesFirst ? [...table.seats].sort((a,b) => getSeatNotesFor(table,b.id).length - getSeatNotesFor(table,a.id).length) : table.seats).map((s, index) => {
           const seatUnserved = s.orders.filter(o => !o.servedAtGuest).length;
           const seatServed = s.orders.length - seatUnserved;
-          const sorted = [...s.orders].sort((a,b) => { const ca=classifyCourse(a.menuId,a.name,a.requestType), cb=classifyCourse(b.menuId,b.name,b.requestType); return ca.rank !== cb.rank ? ca.rank-cb.rank : a.name.localeCompare(b.name); });
+          const sorted = orderPadSettings?.courseSequence === false ? [...s.orders] : [...s.orders].sort((a,b) => { const ca=classifyCourse(a.menuId,a.name,a.requestType), cb=classifyCourse(b.menuId,b.name,b.requestType); return ca.rank !== cb.rank ? ca.rank-cb.rank : a.name.localeCompare(b.name); });
           return `<section class="p-3.5 rounded-2xl bg-parchment border ${seatUnserved ? 'border-amber-400/35' : 'border-emerald-400/35'} space-y-2.5"><div class="flex items-center justify-between gap-2"><div><div class="font-extrabold text-brassSoft text-sm sm:text-base">${escapeHtml(s.label || `Seat ${index+1}`)} — ${escapeHtml(s.guestName || 'Guest')}</div><div class="text-[11px] text-muted">${seatServed}/${s.orders.length} items served</div></div><span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${seatUnserved ? 'bg-amber-400/15 text-amber-200' : 'bg-emerald-400/15 text-emerald-300'}">${seatUnserved ? `${seatUnserved} TO SERVE` : 'ALL SERVED'}</span></div>${sorted.length ? `<div class="space-y-2">${sorted.map(o => renderServeOrder(s,o)).join('')}</div>` : '<div class="text-xs text-muted">No orders for this seat.</div>'}</section>`;
         }).join('')}</div>`;
       } else {
@@ -1460,14 +2279,55 @@ function callAndroidBridge(method, ...args) {
       }
       openModal(`Serve View — ${table.name}`, `
         <div class="space-y-4">
-          ${renderAllergyOverviewHtml([table])}
+          ${renderAllTablesOrderOverviewHtml()}
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10"><div class="flex flex-wrap items-center gap-1.5"><span class="text-xs font-bold uppercase tracking-wider text-muted mr-1">Tables:</span>${tableTabsHtml}</div><button type="button" onclick="openKitchenPickupModal()" class="px-4 py-2 rounded-xl bg-parchment border border-brass text-brassSoft font-extrabold text-xs sm:text-sm shrink-0">Kitchen Pickup (${allPendingPickupCount}) →</button></div>
+          ${orderPadSettings?.kidsFirstReminder && allOrders.some(o => isKidsMenuItem(o.menuId) && !o.servedAtGuest) ? `<div class="p-3 rounded-xl border-2 border-amber-400/70 bg-amber-400/10 text-amber-100 font-extrabold text-sm">👧 KIDS FIRST — Check and serve waiting Kids Menu orders first, following your onboard service procedures.</div>` : ''}
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"><div class="p-2.5 rounded-xl bg-card border border-brass/30"><div class="text-[10px] text-muted font-bold">TOTAL ITEMS</div><div class="text-xl font-extrabold text-ink">${allOrders.length}</div></div><div class="p-2.5 rounded-xl bg-card border border-amber-400/30"><div class="text-[10px] text-amber-200 font-bold">NOT PICKED UP</div><div class="text-xl font-extrabold text-amber-200">${pendingPickupCount}</div></div><div class="p-2.5 rounded-xl bg-card border border-sky-400/30"><div class="text-[10px] text-sky-200 font-bold">PICKED UP</div><div class="text-xl font-extrabold text-sky-200">${pickedUpNotServedCount}</div></div><div class="p-2.5 rounded-xl bg-card border border-emerald-400/30"><div class="text-[10px] text-emerald-300 font-bold">SERVED</div><div class="text-xl font-extrabold text-emerald-300">${servedGuestCount}</div></div></div>
           <div class="flex flex-wrap items-center justify-between gap-2">${modeTabs}<button type="button" onclick="markAllPickedUpAsServed()" class="px-3 py-2 rounded-xl bg-brass text-slateNavy font-extrabold text-xs">Mark Picked Up as Served</button></div>
           ${allOrders.length ? `<div class="flex flex-wrap gap-1.5 p-2.5 rounded-xl bg-parchment/90 border border-brass/25">${renderCourseCountBadgesHtml(allOrders, 'serve')}</div>` : ''}
           ${servingContent}
         </div>
       `);
+    }
+
+    function openUnservedMonitor() {
+      const totalOrders = appState.tables.reduce((total, table) => total + table.seats.reduce((seatTotal, seat) => seatTotal + seat.orders.length, 0), 0);
+      const pendingTables = [];
+      let pendingCount = 0;
+      appState.tables.forEach(table => {
+        const pendingSeats = [];
+        table.seats.forEach((seat, seatIndex) => {
+          const pendingOrders = seat.orders.filter(order => !order.servedAtGuest);
+          if (pendingOrders.length) {
+            pendingCount += pendingOrders.length;
+            pendingSeats.push({ seat, seatIndex, pendingOrders });
+          }
+        });
+        if (pendingSeats.length) pendingTables.push({ table, pendingSeats, itemCount: pendingSeats.reduce((n, x) => n + x.pendingOrders.length, 0) });
+      });
+
+      const content = pendingCount ? pendingTables.map(({ table, pendingSeats, itemCount }) => {
+        const tableNotes = (table.notes || '').trim();
+        const seatsHtml = pendingSeats.map(({ seat, seatIndex, pendingOrders }) => {
+          const seatNotes = getSeatNotesFor(table, seat.id);
+          const notesHtml = seatNotes.length ? `<div class="mt-2 p-2 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-red-200">⚠ GUEST ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${seatNotes.map(n => `<div class="mt-1 text-xs sm:text-sm font-bold whitespace-pre-wrap break-words"><u>${escapeHtml(n.note)}</u></div>`).join('')}</div>` : '';
+          const itemsHtml = pendingOrders.map(order => `<div class="flex flex-wrap items-center justify-between gap-2 py-2 border-t border-white/10 first:border-t-0"><div class="min-w-0 flex-1"><div class="text-sm font-extrabold text-ink">1× ${escapeHtml(order.name)}</div>${order.note ? `<div class="mt-1 text-xs font-bold text-amber-200 whitespace-pre-wrap break-words">${escapeHtml(order.note)}</div>` : ''}<span class="inline-block mt-1 text-[10px] font-extrabold ${order.served ? 'text-sky-200' : 'text-amber-200'}">${order.served ? 'PICKED UP — NOT YET SERVED' : 'PREPARING'}</span></div><button type="button" onclick="markMonitorItemServed('${escapeHtml(table.id)}','${escapeHtml(seat.id)}','${escapeHtml(order.uid)}')" class="shrink-0 px-3 py-2 rounded-lg bg-emerald-400 text-slateNavy text-xs font-extrabold">Mark Served</button></div>`).join('');
+          return `<section class="rounded-lg bg-card/70 border border-white/10 p-2.5"><div class="flex items-center justify-between gap-2"><div class="text-xs font-extrabold text-brassSoft">${escapeHtml(seat.label || `Seat ${seatIndex + 1}`)} — ${escapeHtml(seat.guestName || `Guest ${seatIndex + 1}`)}</div><span class="text-[10px] font-bold text-amber-200">${pendingOrders.length} ITEMS</span></div>${notesHtml}<div class="mt-1">${itemsHtml}</div></section>`;
+        }).join('');
+        return `<section class="rounded-xl bg-parchment border border-brass/35 p-3 space-y-2.5"><div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2"><div class="text-sm font-extrabold text-brassSoft">${escapeHtml(table.name || 'Table')}</div><span class="px-2 py-1 rounded-md bg-amber-400/15 text-amber-200 text-[10px] font-extrabold">${itemCount} ITEMS</span></div>${tableNotes ? `<div class="p-2 rounded-lg bg-red-400/15 border-2 border-orange-400/80 text-red-100"><div class="text-[9px] font-extrabold uppercase tracking-wide text-red-200">⚠ TABLE NOTES / ALLERGIES / DIETARY RESTRICTIONS / SPECIAL NOTES</div><div class="mt-1 text-xs font-bold whitespace-pre-wrap break-words">${escapeHtml(tableNotes)}</div></div>` : ''}<div class="space-y-2">${seatsHtml}</div></section>`;
+      }).join('') : totalOrders === 0
+        ? '<div class="p-6 rounded-xl bg-card border border-white/10 text-center"><div class="text-ink font-extrabold">NO ORDERS YET</div></div>'
+        : '<div class="p-6 rounded-xl bg-card border border-emerald-400/30 text-center"><div class="text-emerald-300 font-extrabold">ALL ORDERS SERVED</div></div>';
+      openModal(`UNSERVED ORDERS MONITOR (${pendingCount} items)`, `<div class="space-y-3">${content}</div>`);
+    }
+    function markMonitorItemServed(tableId, seatId, uid) {
+      const order = appState.tables.find(t => t.id === tableId)?.seats.find(s => s.id === seatId)?.orders.find(o => o.uid === uid);
+      if (!order) return;
+      order.served = true;
+      order.servedAtGuest = true;
+      saveAppState(); renderSummary(); renderPickupCount(); refreshAllTablesCourseDetails();
+      openUnservedMonitor();
+      showToast(`Marked ${order.name} as Served`);
     }
 
     function openKitchenPickupModal() {
@@ -1485,10 +2345,10 @@ function callAndroidBridge(method, ...args) {
       const orderedPickupCourses = sortCourseEntriesLeftToRight(Array.from(groupedCourses.entries()));
       const itemsHtml = orderedPickupCourses.length ? orderedPickupCourses.map(([courseName, entries]) => {
         const courseTotal = entries.reduce((sum, e) => sum + e.totalQty, 0);
-        return `<section id="${courseAnchorId(courseName)}" class="lg:col-span-2 scroll-mt-4 p-3 rounded-xl bg-parchment border border-brass/30 space-y-2"><div class="flex items-center justify-between border-b border-white/10 pb-2"><h4 class="text-sm sm:text-base font-extrabold text-brassSoft">${escapeHtml(courseName)}</h4><span class="px-2.5 py-1 rounded-lg bg-card border border-brass/40 text-[10px] sm:text-xs font-extrabold text-ink">${courseTotal} pending</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-2">${entries.map(entry => `<div class="p-2.5 rounded-lg bg-card border border-white/10 space-y-2"><div class="font-extrabold text-sm sm:text-base text-ink">${entry.totalQty}× ${escapeHtml(entry.name)}${entry.menuId === 'special_request' ? '<span class="ml-2 px-2 py-0.5 rounded bg-amber-400/15 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(entry.menuId, entry.name) ? premiumBadgeHtml() : '')}</div>${getMenuItemTagsHtml(menuItems.find(m => m.id === entry.menuId))}<div class="space-y-1">${entry.seats.map(o => `<label class="flex items-center justify-between gap-2 p-1.5 sm:p-2 rounded-lg bg-parchment border border-white/10 cursor-pointer text-[11px] sm:text-xs"><span class="text-muted block min-w-0 flex-1"><strong class="block text-white text-[11px] sm:text-xs leading-snug">${escapeHtml(o.tableName)} • ${escapeHtml(o.seatLabel)} (${escapeHtml(o.guestName)})</strong>${getSeatNotesHtmlForOrder(o)}${o.note ? `<span class="inline-flex w-fit max-w-full mt-1.5 px-2.5 py-1 rounded-md bg-orange-400/15 border border-orange-300/70 text-brassSoft text-[11px] font-black uppercase tracking-wider whitespace-pre-wrap break-words shadow-sm">${escapeHtml(o.note)}</span>` : ''}</span><span class="inline-flex items-center gap-1 shrink-0 font-bold text-emerald-300 text-[10px] sm:text-xs"><input type="checkbox" onchange="toggleOrderServedForTable('${escapeHtml(o.tableId)}','${escapeHtml(o.seatId)}','${escapeHtml(o.uid)}',this.checked); openKitchenPickupModal();" class="w-3.5 h-3.5 accent-emerald-400 cursor-pointer" />Mark Picked Up</span></label>`).join('')}</div></div>`).join('')}</div></section>`;
+        return `<section id="${courseAnchorId(courseName)}" class="lg:col-span-2 scroll-mt-4 p-4 rounded-2xl bg-parchment border border-brass/30 space-y-3"><div class="flex items-center justify-between border-b border-white/10 pb-2"><h4 class="text-base sm:text-lg font-extrabold text-brassSoft">${escapeHtml(courseName)}</h4><span class="px-3 py-1 rounded-lg bg-card border border-brass/40 text-xs sm:text-sm font-extrabold text-ink">${courseTotal} pending</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${entries.map(entry => `<div class="p-3.5 rounded-xl bg-card border border-white/10 space-y-2.5"><div class="font-extrabold text-base text-ink">${entry.totalQty}× ${escapeHtml(entry.name)}${entry.menuId === 'special_request' ? '<span class="ml-2 px-2 py-0.5 rounded bg-amber-400/15 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(entry.menuId, entry.name) ? premiumBadgeHtml() : '')}</div>${getMenuItemTagsHtml(menuItems.find(m => m.id === entry.menuId))}<div class="space-y-1.5">${entry.seats.map(o => `<label class="flex items-center justify-between gap-2 p-2 rounded-lg bg-parchment border border-white/10 cursor-pointer text-xs sm:text-sm"><span class="text-muted"><strong class="text-brassSoft">${escapeHtml(o.tableName)} • ${escapeHtml(o.seatLabel)} (${escapeHtml(o.guestName)})</strong>${getSeatNotesHtmlForOrder(o)}${o.note ? `<span class="block mt-1 text-sm font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(o.note)}</u></span>` : ''}</span><span class="inline-flex items-center gap-1.5 shrink-0 font-bold text-emerald-300"><input type="checkbox" onchange="toggleOrderServedForTable('${escapeHtml(o.tableId)}','${escapeHtml(o.seatId)}','${escapeHtml(o.uid)}',this.checked); openKitchenPickupModal();" class="w-4 h-4 accent-emerald-400 cursor-pointer" />Mark Picked Up</span></label>`).join('')}</div></div>`).join('')}</div></section>`;
       }).join('') : '<div class="lg:col-span-2 p-6 rounded-2xl bg-parchment border border-white/10 text-center text-muted">No pending kitchen pickups.</div>';
-      const pickedUpHtml = pickedUpOrders.length ? pickedUpOrders.map(o => `<div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-parchment border border-emerald-400/25 text-[11px] sm:text-xs"><div><span class="font-bold text-emerald-300">${escapeHtml(o.name)}</span>${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}<span class="text-muted"> — ${escapeHtml(o.tableName)} • ${escapeHtml(o.seatLabel)} (${escapeHtml(o.guestName)})</span></div><button type="button" onclick="toggleOrderServedForTable('${escapeHtml(o.tableId)}','${escapeHtml(o.seatId)}','${escapeHtml(o.uid)}',false); openKitchenPickupModal();" class="px-2.5 py-1 rounded-lg bg-card border border-amber-400/35 text-xs font-bold text-amber-200 cursor-pointer">Undo Pickup</button></div>`).join('') : '<div class="text-xs text-muted">No items picked up yet.</div>';
-      openModal(`Kitchen Pickup (${pendingOrders.length} pending)`, `<div class="space-y-3"><div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-card border border-brass/30"><div class="flex flex-wrap gap-2">${renderCourseCountBadgesHtml(pendingOrders)}</div><div class="flex items-center gap-1.5"><button type="button" onclick="markAllPendingPickedUp()" class="px-3 py-1.5 rounded-lg bg-emerald-400 text-slateNavy text-[10px] sm:text-xs font-extrabold cursor-pointer">Mark All Picked Up</button><button type="button" onclick="openServeModal()" class="px-3 py-1.5 rounded-lg bg-brass text-slateNavy text-[10px] sm:text-xs font-extrabold cursor-pointer">Serve View →</button></div></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-2">${itemsHtml}</div><div class="p-3 rounded-xl bg-card border border-white/10 space-y-2"><h4 class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">Picked Up (${pickedUpOrders.length})</h4><div class="space-y-1.5">${pickedUpHtml}</div></div></div>`);
+      const pickedUpHtml = pickedUpOrders.length ? pickedUpOrders.map(o => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-parchment border border-emerald-400/25 text-xs sm:text-sm"><div><span class="font-bold text-emerald-300">${escapeHtml(o.name)}</span>${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}<span class="text-muted"> — ${escapeHtml(o.tableName)} • ${escapeHtml(o.seatLabel)} (${escapeHtml(o.guestName)})</span></div><button type="button" onclick="toggleOrderServedForTable('${escapeHtml(o.tableId)}','${escapeHtml(o.seatId)}','${escapeHtml(o.uid)}',false); openKitchenPickupModal();" class="px-2.5 py-1 rounded-lg bg-card border border-amber-400/35 text-xs font-bold text-amber-200 cursor-pointer">Undo Pickup</button></div>`).join('') : '<div class="text-xs text-muted">No items picked up yet.</div>';
+      openModal(`Kitchen Pickup (${pendingOrders.length} pending)`, `<div class="space-y-4">${renderAllTablesOrderOverviewHtml()}<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-card border border-brass/30"><div class="flex flex-wrap gap-2">${renderCourseCountBadgesHtml(pendingOrders)}</div><div class="flex items-center gap-2"><button type="button" onclick="markAllPendingPickedUp()" class="px-4 py-2 rounded-xl bg-emerald-400 text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">Mark All Picked Up</button><button type="button" onclick="openServeModal()" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">Serve View →</button></div></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${itemsHtml}</div><div class="p-4 rounded-2xl bg-card border border-white/10 space-y-2"><h4 class="text-sm font-extrabold text-emerald-300 uppercase tracking-wider">Picked Up (${pickedUpOrders.length})</h4><div class="space-y-1.5">${pickedUpHtml}</div></div></div>`);
     }
     function markAllPendingPickedUp() {
       let count = 0;
@@ -1510,27 +2370,37 @@ function callAndroidBridge(method, ...args) {
       const allOrders = appState.tables.flatMap(t => t.seats.flatMap(s => s.orders));
       const pendingCount = allOrders.filter(o => !o.served && !o.servedAtGuest).length;
       const servedGuestCount = allOrders.filter(o => Boolean(o.servedAtGuest)).length;
-      const pickupEl = document.getElementById('pickupCount'); const servedEl = document.getElementById('servedCount'); const reviewEl = document.getElementById('reviewCount');
+      const pickupEl = document.getElementById('pickupCount'); const servedEl = document.getElementById('servedCount'); const reviewEl = document.getElementById('reviewCount'); const monitorEl = document.getElementById('unservedMonitorCount');
+      if (monitorEl) monitorEl.textContent = String(allOrders.filter(o => !o.servedAtGuest).length);
       if (pickupEl) pickupEl.textContent = String(pendingCount);
       if (servedEl) servedEl.textContent = String(servedGuestCount);
       if (reviewEl) reviewEl.textContent = String(allOrders.length);
+      // Keep each table tab's unserved count in sync whenever order totals/statuses change.
+      // Previously the global counters refreshed but the table-tab badges stayed stale at 0.
+      if (typeof renderTableTabsOnly === 'function') renderTableTabsOnly();
     }
     function submitOrder() {
       const table = getActiveTable(); const totals = computeTableTotals(table);
       const seatsSnapshot = table.seats.map(s => ({ id: s.id, label: s.label, guestName: s.guestName, orders: s.orders.map(o => ({ name: o.name, menuId: o.menuId || '', price: Number(o.price) || 0, note: o.note || '', specialRequest: Boolean(o.specialRequest), requestType: o.requestType || '' })) }));
       const itemCount = seatsSnapshot.reduce((sum, s) => sum + s.orders.length, 0);
       if (!itemCount) return showToast('No items on this table to send.');
+      const hasRestrictions = (table.seatNotes || []).some(n => String(n.note || '').trim());
+      if (hasRestrictions && orderPadSettings?.confirmAllergyReview && !window.confirm('This table has allergy, dietary or special notes. Confirm you reviewed every guest note and verified ingredients / cross-contact with the galley before sending.')) return;
+      if (orderPadSettings?.confirmSend && !window.confirm(`Send ${itemCount} item(s) for ${table.name} to Order History?`)) return;
       orderHistory.unshift({ id: 'h_' + Date.now(), timestamp: new Date().toLocaleString(), night: activeNight, tableName: table.name, occasion: table.occasion || '', notes: table.notes || '', seatNotes: (table.seatNotes || []).map(n => ({ seatLabel: table.seats.find(s => s.id === n.seatId)?.label || 'Seat', guestName: table.seats.find(s => s.id === n.seatId)?.guestName || 'Guest', note: n.note })), itemCount, subtotal: totals.subtotal, discountPercent: totals.discPct, total: totals.discountedTotal, gratuityPercent: totals.gratPct, gratuityAmount: totals.gratuityAmount, grandTotal: totals.grandTotal, seats: seatsSnapshot });
       saveHistory(); renderHistoryCount(); showToast(`Sent ${itemCount} items for ${table.name}`);
+      if (orderPadSettings?.soundOrderSent) playOrderPadTone('success');
+      if (orderPadSettings?.browserNotifications && 'Notification' in window && Notification.permission === 'granted') new Notification('Order sent', { body: `${itemCount} items • ${table.name}` });
+      if (orderPadSettings?.autoOpenServeAfterSend) openServeModal();
     }
     function openPosModal() {
       const table = getActiveTable(); const totals = computeTableTotals(table);
       const rows = table.seats.map(s => {
         const sub = s.orders.reduce((a, o) => a + (Number(o.price) || 0), 0);
         const seatNotes = (table.seatNotes || []).filter(n => n.seatId === s.id);
-        return `<div class="p-3 rounded-xl bg-parchment border border-white/10 space-y-1.5"><div class="flex justify-between font-bold text-brassSoft"><span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${formatMoney(sub)}</span></div>${seatNotes.map(n => `<div class="p-2 rounded-lg bg-amber-500/10 border border-amber-400/25 text-xs text-amber-200"><strong>Allergy / Guest Note:</strong> ${escapeHtml(n.note)}</div>`).join('')}${s.orders.length ? s.orders.map(o => `<div data-course-anchor="pos-${courseAnchorId(classifyCourse(o.menuId, o.name, o.requestType).key)}" class="flex justify-between text-xs text-ink"><span>${o.specialRequest ? '<strong class="text-amber-200">[SPECIAL REQUEST]</strong> ' : ''}${escapeHtml(o.name)}${o.note ? ` <strong class="text-brassSoft font-extrabold">(${escapeHtml(o.note)})</strong>` : ''}</span><span>${formatMoney(o.price)}</span></div>`).join('') : '<div class="text-xs text-muted">No items</div>'}</div>`;
+        return `<div class="p-3 rounded-xl bg-parchment border border-white/10 space-y-1.5"><div class="flex justify-between font-bold text-brassSoft"><span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${formatMoney(sub)}</span></div>${s.orders.length ? s.orders.map(o => `<div data-course-anchor="pos-${courseAnchorId(classifyCourse(o.menuId, o.name, o.requestType).key)}" class="text-xs text-ink border-t border-white/10 pt-2"><div class="flex justify-between gap-2"><span class="min-w-0">${o.specialRequest ? '<strong class="text-amber-200">[SPECIAL REQUEST]</strong> ' : ''}${escapeHtml(o.name)}${o.note ? `<div class="mt-1 text-sm font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(o.note)}</u></div>` : ''}</span><span class="shrink-0">${formatMoney(o.price)}</span></div>${seatNotes.length ? `<div class="mt-1.5 p-2 rounded-lg bg-red-400/15 border border-orange-400/70 text-red-100"><div class="text-[10px] font-extrabold uppercase tracking-wide text-red-200">⚠ ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</div>${seatNotes.map(n => `<div class="mt-0.5 text-sm font-extrabold whitespace-pre-wrap break-words"><u>${escapeHtml(n.note)}</u></div>`).join('')}</div>` : ''}</div>`).join('') : '<div class="text-xs text-muted">No items</div>'}</div>`;
       }).join('');
-      openModal(`POS Summary — ${table.name}`, `<div class="space-y-4">${renderAllergyOverviewHtml([table])}<div class="flex flex-wrap gap-1.5 p-2.5 rounded-xl bg-card border border-brass/25">${renderCourseCountBadgesHtml(table.seats.flatMap(s => s.orders), 'pos')}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-2">${rows}</div><div class="p-4 rounded-2xl bg-card border border-brass/30 space-y-1.5 text-sm"><div class="flex justify-between text-muted"><span>Subtotal</span><span>${formatMoney(totals.subtotal)}</span></div><div class="flex justify-between text-muted"><span>Discount (${totals.discPct}%)</span><span>-${formatMoney(totals.discountAmount)}</span></div><div class="flex justify-between text-base font-extrabold text-brassSoft"><span>Table Total</span><span>${formatMoney(totals.discountedTotal)}</span></div><div class="flex justify-between text-xs text-muted"><span>Est. Gratuity (${totals.gratPct}%)</span><span>${formatMoney(totals.gratuityAmount)}</span></div><div class="flex justify-between items-center pt-2 mt-1 border-t border-brass/30 text-lg font-extrabold text-emerald-300"><span>Grand Total (Including Gratuity)</span><span>${formatMoney(totals.grandTotal)}</span></div></div></div>`);
+      openModal(`POS Summary — ${table.name}`, `<div class="space-y-4">${renderAllTablesOrderOverviewHtml()}<div class="flex flex-wrap gap-1.5 p-2.5 rounded-xl bg-card border border-brass/25">${renderCourseCountBadgesHtml(table.seats.flatMap(s => s.orders), 'pos')}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${rows}</div><div class="p-4 rounded-2xl bg-card border border-brass/30 space-y-1.5 text-sm"><div class="flex justify-between text-muted"><span>Subtotal</span><span>${formatMoney(totals.subtotal)}</span></div><div class="flex justify-between text-muted"><span>Discount (${totals.discPct}%)</span><span>-${formatMoney(totals.discountAmount)}</span></div><div class="flex justify-between text-base font-extrabold text-brassSoft"><span>Table Total</span><span>${formatMoney(totals.discountedTotal)}</span></div><div class="flex justify-between text-xs text-muted"><span>Est. Gratuity (${totals.gratPct}%)</span><span>${formatMoney(totals.gratuityAmount)}</span></div><div class="flex justify-between items-center pt-2 mt-1 border-t border-brass/30 text-lg font-extrabold text-emerald-300"><span>Grand Total (Including Gratuity)</span><span>${formatMoney(totals.grandTotal)}</span></div></div></div>`);
     }
     function openHistoryModal() {
       const listHtml = orderHistory.length ? orderHistory.map((h, idx) => `
@@ -1563,7 +2433,7 @@ function callAndroidBridge(method, ...args) {
                 groupedCourses.get(item.courseKey).push(item);
               });
               const orderedGroups = sortCourseEntriesLeftToRight(Array.from(groupedCourses.entries()));
-              return `<div class="p-2.5 rounded-xl bg-card border border-white/10"><div class="font-bold text-ink mb-2">${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</div>${orderedGroups.map(([courseName, items]) => `<div class="mb-2 last:mb-0"><div data-course-anchor="history-${idx}-${courseAnchorId(courseName)}" class="text-[10px] font-extrabold uppercase tracking-wide text-brassSoft border-b border-white/10 pb-1 mb-1 scroll-mt-4">${escapeHtml(courseName)}</div>${items.map(item => `<div class="text-muted py-0.5">• <strong>${item.qty}×</strong> ${escapeHtml(item.name)}${item.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(item.menuId, item.name) ? premiumBadgeHtml() : '')}${item.note ? `<div class="pl-4 text-amber-200">${escapeHtml(item.note)}</div>` : ''}</div>`).join('')}</div>`).join('') || '<div class="text-muted">No items</div>'}</div>`;
+              return `<div class="p-2.5 rounded-xl bg-card border border-white/10"><div class="font-bold text-ink mb-2">${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</div>${orderedGroups.map(([courseName, items]) => `<div class="mb-2 last:mb-0"><div class="text-[10px] font-extrabold uppercase tracking-wide text-brassSoft border-b border-white/10 pb-1 mb-1">${escapeHtml(courseName)}</div>${items.map(item => `<div data-course-anchor="history-${idx}-${courseAnchorId(courseName)}" class="text-muted py-1 px-1 rounded-md scroll-mt-4">• <strong>${item.qty}×</strong> ${escapeHtml(item.name)}${item.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(item.menuId, item.name) ? premiumBadgeHtml() : '')}${item.note ? `<div class="pl-4 text-amber-200">${escapeHtml(item.note)}</div>` : ''}</div>`).join('')}</div>`).join('') || '<div class="text-muted">No items</div>'}</div>`;
             }).join('')}</div>
           </div>
         </div>`).join('') : '<div class="p-6 rounded-2xl bg-parchment border border-white/10 text-center text-muted">No sent orders yet.</div>';
@@ -1578,7 +2448,7 @@ function callAndroidBridge(method, ...args) {
 
     function openPolicyModal() {
       const defGrat = loadDefaultGratuity();
-      openModal('Dining Policy & Default Gratuity', `<div class="space-y-4"><div class="p-4 rounded-2xl bg-parchment border border-white/10 space-y-2"><label for="defaultGratuityInput" class="block text-sm font-bold text-brassSoft">Gratuity Rate (%)</label><input id="defaultGratuityInput" type="number" min="0" max="50" step="1" value="${defGrat}" class="w-32 px-3 py-2 rounded-xl bg-card border border-brass/35 text-ink font-bold" /><p class="text-xs text-muted">Saving this rate updates the menu price breakdown and all existing tables. You can still adjust a table's rate separately from the Order Pad.</p></div><div class="flex flex-wrap justify-end gap-2"><button type="button" onclick="savePolicySettings(true)" class="px-3 py-1.5 rounded-lg bg-brass text-slateNavy text-[10px] sm:text-xs font-extrabold cursor-pointer">Save Gratuity Rate</button></div></div>`);
+      openModal('Dining Policy & Default Gratuity', `<div class="space-y-4"><div class="p-4 rounded-2xl bg-parchment border border-white/10 space-y-2"><label for="defaultGratuityInput" class="block text-sm font-bold text-brassSoft">Gratuity Rate (%)</label><input id="defaultGratuityInput" type="number" min="0" max="50" step="1" value="${defGrat}" class="w-32 px-3 py-2 rounded-xl bg-card border border-brass/35 text-ink font-bold" /><p class="text-xs text-muted">Saving this rate updates the menu price breakdown and all existing tables. You can still adjust a table's rate separately from the Order Pad.</p></div><div class="flex flex-wrap justify-end gap-2"><button type="button" onclick="savePolicySettings(true)" class="px-4 py-2 rounded-xl bg-brass text-slateNavy text-xs sm:text-sm font-extrabold cursor-pointer">Save Gratuity Rate</button></div></div>`);
     }
     function savePolicySettings(applyToAll) {
       const val = Math.max(0, Math.min(50, Number(document.getElementById('defaultGratuityInput')?.value) || 0));
@@ -1698,11 +2568,12 @@ document.addEventListener('fullscreenchange', () => {
 });
 
     function renderTableTabsOnly() {
-      const container = document.getElementById('tableTabs'); if (!container) return;
-      container.innerHTML = appState.tables.map(t => {
+      const container = document.getElementById('tableTabs');
+      if (container) container.innerHTML = appState.tables.map(t => {
         const active = t.id === appState.activeTableId; const label = (t.name || '').trim() || 'Untitled Table';
         const occBadge = t.occasion ? ` • ${escapeHtml(t.occasion)}` : '';
-        return `<button type="button" onclick="selectTable('${escapeHtml(t.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${active ? 'bg-brass text-slateNavy border-brass' : 'bg-parchment text-ink border-white/15 hover:border-brass/50'}">${escapeHtml(label)}${occBadge}</button>`;
+        const count = t.seats.reduce((sum, seat) => sum + seat.orders.filter(o => !o.servedAtGuest).length, 0);
+        return `<button type="button" onclick="selectTableTab('${escapeHtml(t.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${active ? 'bg-brass text-slateNavy border-brass' : 'bg-parchment text-ink border-white/15 hover:border-brass/50'}">${escapeHtml(label)}${orderPadSettings?.showTableCounts === false ? '' : ` (${count} pending)`}${occBadge}</button>`;
       }).join('');
     }
     function renderSeats() {
@@ -1712,6 +2583,8 @@ document.addEventListener('fullscreenchange', () => {
       const notesInput = document.getElementById('tableNotesInput'); const occSelect = document.getElementById('tableOccasionSelect');
       const occCustom = document.getElementById('tableOccasionCustomInput');
       if (titleEl) titleEl.textContent = displayName;
+      const menuTableBtn = document.getElementById('menuAdjacentTableBtn');
+      if (menuTableBtn) menuTableBtn.textContent = `${displayName} ▾`;
       if (nameInput && document.activeElement !== nameInput) nameInput.value = table.name || '';
       if (subEl) subEl.textContent = `Active Seat: ${seat.label} (${seat.guestName})`;
       if (notesLabel) notesLabel.textContent = displayName;
@@ -1725,7 +2598,7 @@ document.addEventListener('fullscreenchange', () => {
       const grid = document.getElementById('seatGrid'); if (!grid) return;
       grid.innerHTML = table.seats.map(s => {
         const isActive = s.id === table.activeSeatId;
-        return `<div onclick="selectSeat('${escapeHtml(s.id)}')" class="seat-pill p-3 rounded-xl border cursor-pointer space-y-2 ${isActive ? 'bg-parchment border-brass ring-1 ring-brass/60' : 'bg-card border-white/10 hover:border-brass/40'}"><div class="flex items-center justify-between gap-2"><input type="text" value="${escapeHtml(s.label)}" onclick="event.stopPropagation()" oninput="updateSeatLabel('${escapeHtml(s.id)}', this.value)" class="w-24 px-2 py-0.5 rounded-lg bg-slateNavy/80 border border-white/10 text-xs font-extrabold text-brassSoft focus:outline-none focus:border-brass" /><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-md bg-slateNavy/80 text-[11px] font-bold text-ink">${s.orders.length} items</span>${table.seats.length > 1 ? `<button type="button" onclick="event.stopPropagation(); removeSeat('${escapeHtml(s.id)}')" title="Remove seat" class="px-1.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/30 text-[11px] font-bold text-rose-200 hover:bg-rose-500/30 cursor-pointer">✕</button>` : ''}</div></div><input type="text" value="${escapeHtml(s.guestName)}" onclick="event.stopPropagation()" oninput="updateGuestName('${escapeHtml(s.id)}', this.value)" placeholder="Guest name" class="w-full px-2.5 py-1 rounded-lg bg-slateNavy/80 border border-white/10 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brass" />${getSeatNotesFor(table, s.id).length ? `<div class="p-2 rounded-lg bg-rose-500/10 border border-rose-400/40 text-[11px] text-rose-200"><strong>⚠ ALLERGY / SPECIAL NOTE</strong>${getSeatNotesFor(table, s.id).map(n => { const noteIndex = table.seatNotes.indexOf(n); return `<div class="mt-1 whitespace-pre-wrap break-words">${escapeHtml(n.note)}</div><button type="button" onclick="event.stopPropagation(); editSeatNote('${escapeHtml(table.id)}', ${noteIndex})" class="mt-1 px-2 py-1 rounded-md bg-brass text-slateNavy text-[10px] font-extrabold">Edit Note</button>`; }).join('')}</div>` : ''}</div>`;
+        return `<div onclick="selectSeat('${escapeHtml(s.id)}')" class="seat-pill p-3 rounded-xl border cursor-pointer space-y-2 ${isActive ? 'bg-parchment border-brass ring-1 ring-brass/60' : 'bg-card border-white/10 hover:border-brass/40'}"><div class="flex items-center justify-between gap-2"><input type="text" value="${escapeHtml(s.label)}" onclick="event.stopPropagation()" oninput="updateSeatLabel('${escapeHtml(s.id)}', this.value)" class="w-24 px-2 py-0.5 rounded-lg bg-slateNavy/80 border border-white/10 text-xs font-extrabold text-brassSoft focus:outline-none focus:border-brass" /><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-md bg-slateNavy/80 text-[11px] font-bold text-ink">${s.orders.length} items</span>${table.seats.length > 1 ? `<button type="button" onclick="event.stopPropagation(); removeSeat('${escapeHtml(s.id)}')" title="Remove seat" class="px-1.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/30 text-[11px] font-bold text-rose-200 hover:bg-rose-500/30 cursor-pointer">✕</button>` : ''}</div></div>${orderPadSettings?.showGuestNames === false ? `<div class="text-xs text-muted">${escapeHtml(s.label)}</div>` : `<input type="text" value="${escapeHtml(s.guestName)}" onclick="event.stopPropagation()" oninput="updateGuestName('${escapeHtml(s.id)}', this.value)" placeholder="Guest name" class="w-full px-2.5 py-1 rounded-lg bg-slateNavy/80 border border-white/10 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brass" />`}<select onclick="event.stopPropagation()" onchange="updateGuestType('${escapeHtml(s.id)}',this.value)" class="w-full px-2 py-1 rounded-lg bg-slateNavy/80 border border-white/10 text-[11px] text-ink"><option value="Not set" ${(!s.guestType || s.guestType === 'Not set') ? 'selected' : ''}>Guest type: Not set</option><option value="Adult" ${s.guestType === 'Adult' ? 'selected' : ''}>Adult</option><option value="Child" ${s.guestType === 'Child' ? 'selected' : ''}>Child</option></select>${orderPadSettings?.showGuestTypeBadge && s.guestType && s.guestType !== 'Not set' ? `<span class="inline-flex px-2 py-0.5 rounded-md text-[9px] font-extrabold ${s.guestType === 'Child' ? 'bg-sky-400/15 text-sky-200' : 'bg-slate-400/15 text-slate-200'}">${escapeHtml(s.guestType.toUpperCase())}</span>` : ''}${getSeatNotesFor(table, s.id).length ? `<div class="p-2 rounded-lg bg-rose-500/10 border border-rose-400/40 text-[11px] text-rose-200"><strong>⚠ ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES</strong>${getSeatNotesFor(table, s.id).map(n => { const noteIndex = table.seatNotes.indexOf(n); return `<div class="mt-1 text-sm font-extrabold whitespace-pre-wrap break-words"><u>${escapeHtml(n.note)}</u></div><button type="button" onclick="event.stopPropagation(); editSeatNote('${escapeHtml(table.id)}', ${noteIndex})" class="mt-1 px-2 py-1 rounded-md bg-brass text-slateNavy text-[10px] font-extrabold">Edit Note</button>`; }).join('')}</div>` : ''}</div>`;
       }).join('');
     }
     function getMenuPriceWithGratuity(price) {
@@ -1784,18 +2657,22 @@ document.addEventListener('fullscreenchange', () => {
     function renderMenu() {
       const nightSelect = document.getElementById('activeNightSelect');
       if (nightSelect) nightSelect.innerHTML = Object.keys(menuNights).map(n => `<option value="${escapeHtml(n)}" ${n === activeNight ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('');
-      const categories = ['All', 'Appetizers', 'Main Courses', 'Desserts', 'Drinks', 'Premium'];
+      const categories = ['All', 'Appetizers', 'Main Courses', 'Desserts', 'Drinks', 'Premium', ...(orderPadSettings?.showKidsCategory === false ? [] : ['Kids Menu']), 'Favorites', 'Recently Ordered'];
       const catTabs = document.getElementById('categoryTabs');
       if (catTabs) catTabs.innerHTML = categories.map(cat => `<button type="button" onclick="appState.activeCategory='${escapeHtml(cat)}'; saveAppState(); renderMenu();" class="px-2.5 py-1 rounded-xl text-xs font-bold border transition cursor-pointer ${appState.activeCategory === cat ? 'bg-brass text-slateNavy border-brass' : 'bg-parchment text-ink border-white/15 hover:border-brass/50'}">${escapeHtml(cat)}</button>`).join('') + `<button type="button" onclick="openSpecialRequestModal()" class="px-2.5 py-1 rounded-xl text-xs font-extrabold border border-amber-300/50 bg-amber-400/15 text-amber-100 hover:bg-amber-400/25 transition cursor-pointer">+ Special Request</button>`;
       const table = getActiveTable(); const seat = getActiveSeat(table);
       const activeSeatNotes = getSeatNotesFor(table, seat.id);
-      const filtered = appState.activeCategory === 'All' ? menuItems : menuItems.filter(m => m.category === appState.activeCategory);
+      let filtered = appState.activeCategory === 'All' ? [...menuItems]
+        : appState.activeCategory === 'Favorites' ? menuItems.filter(m => (orderPadSettings.favoriteMenuIds || []).includes(m.id))
+        : appState.activeCategory === 'Recently Ordered' ? (() => { const ids = [...seat.orders].reverse().map(o => o.menuId).filter((id, i, arr) => id && arr.indexOf(id) === i); return ids.map(id => menuItems.find(m => m.id === id)).filter(Boolean); })()
+        : menuItems.filter(m => m.category === appState.activeCategory);
+      if (orderPadSettings?.favoriteItemsFirst && appState.activeCategory !== 'Favorites') filtered = [...filtered].sort((a,b) => Number((orderPadSettings.favoriteMenuIds || []).includes(b.id)) - Number((orderPadSettings.favoriteMenuIds || []).includes(a.id)));
       const grid = document.getElementById('menuGrid'); if (!grid) return;
-      grid.innerHTML = `${activeSeatNotes.length ? `<div class="col-span-full p-3 rounded-xl bg-rose-500/10 border-2 border-rose-400/60 text-rose-100"><div class="font-extrabold text-sm">⚠ CHECK ALLERGY / SPECIAL INSTRUCTIONS — ${escapeHtml(seat.label)} (${escapeHtml(seat.guestName)})</div>${activeSeatNotes.map(n => `<div class="mt-1 text-xs whitespace-pre-wrap break-words">${escapeHtml(n.note)}</div>`).join('')}<div class="mt-1 text-[10px] font-bold uppercase tracking-wide">Review before adding any menu item</div></div>` : ''}${filtered.map(item => {
+      grid.innerHTML = `${appState.activeCategory === 'Kids Menu' ? `<div class="col-span-full p-2.5 rounded-xl bg-sky-500/10 border border-sky-400/30 text-sky-100 text-[11px]">Kids Menu reference items for practice. Actual selections may vary by ship and sailing; confirm the current onboard menu and ingredients with the galley.</div>` : ''}${activeSeatNotes.length ? `<div class="col-span-full p-3 rounded-xl bg-rose-500/10 border-2 border-rose-400/60 text-rose-100"><div class="font-extrabold text-sm">⚠ CHECK ALLERGY / DIETARY RESTRICTIONS / SPECIAL NOTES — ${escapeHtml(seat.label)} (${escapeHtml(seat.guestName)})</div>${activeSeatNotes.map(n => `<div class="mt-1 text-sm font-extrabold whitespace-pre-wrap break-words"><u>${escapeHtml(n.note)}</u></div>`).join('')}<div class="mt-1 text-[10px] font-bold uppercase tracking-wide">Review before adding any menu item</div></div>` : ''}${filtered.map(item => {
         const qty = seat.orders.filter(o => o.menuId === item.id).length;
         const fallbackImg = `https://placehold.co/600x320/12243c/f0d77f?text=${encodeURIComponent(item.name)}`;
         const searchText = `${item.name} ${item.category} ${item.description || ''}`.toLowerCase();
-        return `<div data-dining-menu-item data-search-text="${escapeHtml(searchText)}" class="p-3 rounded-xl bg-parchment border border-white/10 flex flex-col justify-between gap-2.5 overflow-hidden"><div role="button" tabindex="0" aria-label="View details for ${escapeHtml(item.name)}" onclick="showMenuItemDetails('${escapeHtml(item.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showMenuItemDetails('${escapeHtml(item.id)}')}" class="space-y-1.5 cursor-pointer rounded-lg focus:outline-none focus:ring-2 focus:ring-brass/70">${item.photo ? `<div class="w-full h-28 rounded-xl overflow-hidden bg-card border border-white/10"><img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-full h-full object-cover" /></div>` : `<div class="w-full h-28 rounded-xl overflow-hidden bg-card border border-white/10 flex items-center justify-center text-xs text-muted">Tap to view item details</div>`}<div class="flex items-start justify-between gap-2"><h3 class="text-sm font-bold text-ink leading-snug">${escapeHtml(item.name)}</h3><span class="text-xs font-extrabold shrink-0 ${item.isPremium ? 'text-brassSoft' : 'text-emerald-300'}">${item.isPremium ? menuPriceBreakdownHtml(item.price, true) : 'Incl.'}</span></div><div class="text-[11px] font-semibold text-brassSoft/80">${escapeHtml(item.category)}</div><p class="text-xs text-muted leading-snug">${escapeHtml(item.description || '')}</p>${getMenuItemTagsHtml(item)}</div><div class="flex items-center justify-between gap-2 pt-1"><button type="button" onclick="addOrderItem('${escapeHtml(item.id)}', 1)" class="flex-1 px-3 py-2.5 rounded-xl bg-brass text-slateNavy border-2 border-brassSoft shadow-md shadow-black/15 text-xs font-extrabold hover:brightness-110 active:scale-[0.98] transition cursor-pointer text-left"><span class="block">+ Add to ${escapeHtml(seat.label)} — ${escapeHtml(seat.guestName || 'Guest')}</span>${activeSeatNotes.length ? `<span class="block mt-1 text-[10px] font-extrabold whitespace-pre-wrap break-words text-slateNavy">${activeSeatNotes.map(n => escapeHtml(n.note)).join(' • ')}</span>` : ''}</button>${qty > 0 ? `<div class="inline-flex items-center gap-1 bg-card border border-brass/35 rounded-xl px-1.5 py-1"><button type="button" onclick="adjustItemQty('${escapeHtml(item.id)}', -1)" class="w-5 h-5 rounded bg-parchment text-xs font-bold cursor-pointer">-</button><span class="text-xs font-extrabold text-brassSoft px-1">${qty}</span><button type="button" onclick="adjustItemQty('${escapeHtml(item.id)}', 1)" class="w-5 h-5 rounded bg-parchment text-xs font-bold cursor-pointer">+</button></div>` : ''}</div></div>`;
+        return `<div data-dining-menu-item data-search-text="${escapeHtml(searchText)}" class="p-3 rounded-xl bg-parchment border border-white/10 flex flex-col justify-between gap-2.5 overflow-hidden"><div role="button" tabindex="0" aria-label="View details for ${escapeHtml(item.name)}" onclick="showMenuItemDetails('${escapeHtml(item.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showMenuItemDetails('${escapeHtml(item.id)}')}" class="space-y-1.5 cursor-pointer rounded-lg focus:outline-none focus:ring-2 focus:ring-brass/70">${orderPadSettings?.showMenuPhotos === false ? '' : (item.photo ? `<div class="w-full h-28 rounded-xl overflow-hidden bg-card border border-white/10"><img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-full h-full object-cover" /></div>` : `<div class="w-full h-28 rounded-xl overflow-hidden bg-card border border-white/10 flex items-center justify-center text-xs text-muted">Tap to view item details</div>`) }<div class="flex items-start justify-between gap-2"><h3 class="text-sm font-bold text-ink leading-snug flex-1">${escapeHtml(item.name)}</h3><button type="button" onclick="event.stopPropagation();toggleFavoriteMenuItem('${escapeHtml(item.id)}')" title="${(orderPadSettings.favoriteMenuIds || []).includes(item.id) ? 'Remove from favorites' : 'Add to favorites'}" class="shrink-0 px-1 text-base ${(orderPadSettings.favoriteMenuIds || []).includes(item.id) ? 'text-amber-300' : 'text-muted'}">${(orderPadSettings.favoriteMenuIds || []).includes(item.id) ? '★' : '☆'}</button><span class="text-xs font-extrabold shrink-0 ${item.isPremium ? 'text-brassSoft' : 'text-emerald-300'}">${item.isPremium ? menuPriceBreakdownHtml(item.price, true) : 'Incl.'}</span></div><div class="text-[11px] font-semibold text-brassSoft/80">${escapeHtml(item.category)}</div>${orderPadSettings?.showMenuDescriptions === false ? '' : `<p class="text-xs text-muted leading-snug">${escapeHtml(item.description || '')}</p>`}${getMenuItemTagsHtml(item)}</div><div class="flex items-center justify-between gap-2 pt-1"><button type="button" onclick="addOrderItem('${escapeHtml(item.id)}', getDefaultOrderQty())" class="flex-1 px-3 py-2.5 rounded-xl bg-brass text-slateNavy border-2 border-brassSoft shadow-md shadow-black/15 text-xs font-extrabold hover:brightness-110 active:scale-[0.98] transition cursor-pointer text-left"><span class="block">+ Add to ${escapeHtml(seat.label)} — ${escapeHtml(seat.guestName || 'Guest')}</span>${activeSeatNotes.length ? `<span class="block mt-1 text-[10px] font-extrabold whitespace-pre-wrap break-words text-slateNavy">${activeSeatNotes.map(n => escapeHtml(n.note)).join(' • ')}</span>` : ''}</button>${qty > 0 ? `<div class="inline-flex items-center gap-1 bg-card border border-brass/35 rounded-xl px-1.5 py-1"><button type="button" onclick="adjustItemQty('${escapeHtml(item.id)}', -1)" class="w-5 h-5 rounded bg-parchment text-xs font-bold cursor-pointer">-</button><span class="text-xs font-extrabold text-brassSoft px-1">${qty}</span><button type="button" onclick="adjustItemQty('${escapeHtml(item.id)}', 1)" class="w-5 h-5 rounded bg-parchment text-xs font-bold cursor-pointer">+</button></div>` : ''}</div></div>`;
       }).join('')}`;
       filterDiningMenuItems(menuSearchQuery);
     }
@@ -1828,7 +2705,7 @@ document.addEventListener('fullscreenchange', () => {
       const allTablesTotalQty = appState.tables.reduce((tSum, t) => tSum + t.seats.reduce((sSum, s) => sSum + s.orders.length, 0), 0);
       const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
       setText('summaryMeta', `${table.name} • ${allTableOrders.length} items`);
-      const allergyOverview = document.getElementById('summaryAllergyOverview'); if (allergyOverview) allergyOverview.innerHTML = renderAllergyOverviewHtml([table]);
+      const allergyOverview = document.getElementById('summaryAllergyOverview'); if (allergyOverview) allergyOverview.innerHTML = '';
       setText('summaryHeaderQty', allTableOrders.length);
       setText('summaryAllTablesQty', allTablesTotalQty);
       setText('summaryTotalItems', allTableOrders.length);
@@ -1839,7 +2716,7 @@ document.addEventListener('fullscreenchange', () => {
       const occBanner = document.getElementById('summaryOccasionBanner');
       if (occBanner) { if (table.occasion) { occBanner.textContent = `Special Occasion: ${table.occasion}`; occBanner.classList.remove('hidden'); } else occBanner.classList.add('hidden'); }
       const notesBanner = document.getElementById('summaryNotesBanner');
-      if (notesBanner) { if ((table.notes || '').trim()) { notesBanner.innerHTML = `<strong class="text-orange-200">Table Notes:</strong> ${escapeHtml(table.notes)}`; notesBanner.classList.remove('hidden'); } else notesBanner.classList.add('hidden'); }
+      if (notesBanner) { if ((table.notes || '').trim()) { notesBanner.innerHTML = `<strong class="text-amber-300">Table Notes:</strong> ${escapeHtml(table.notes)}`; notesBanner.classList.remove('hidden'); } else notesBanner.classList.add('hidden'); }
 
       const totalsSection = document.getElementById('summaryItemTotalsSection');
       const catTotalsEl = document.getElementById('summaryCategoryTotals');
@@ -1865,7 +2742,7 @@ document.addEventListener('fullscreenchange', () => {
           itemTotalsEl.innerHTML = orderedCourseGroups.map(([courseName, entries]) => `
             <section class="space-y-1.5">
               <div data-course-anchor="summary-${courseAnchorId(courseName)}" class="scroll-mt-4 text-[10px] font-extrabold uppercase tracking-wider text-brassSoft border-b border-white/10 pb-1">${escapeHtml(courseName)}</div>
-              ${entries.sort((a, b) => a.name.localeCompare(b.name) || Number(a.served) - Number(b.served)).map(g => `<div class="flex flex-wrap items-start gap-x-2 gap-y-1 text-ink"><span class="min-w-0 flex-1" style="overflow-wrap:anywhere;word-break:normal;white-space:normal"><strong>${g.qty}×</strong> <span class="${g.served ? 'line-through text-muted' : ''}">${escapeHtml(g.name)}</span>${isPremiumOrder(g.menuId, g.name) ? premiumBadgeHtml() : ''}${g.served ? ' <span class="text-[10px] font-bold text-emerald-300 no-underline">SERVED</span>' : ''}${g.note ? `<span class="inline-flex w-fit max-w-full mt-1 ml-5 px-2.5 py-1 rounded-md bg-orange-400/15 border border-orange-300/70 text-brassSoft text-xs font-extrabold tracking-wide whitespace-pre-wrap break-words">${escapeHtml(g.note)}</span>` : ''}</span></div>`).join('')}
+              ${entries.sort((a, b) => a.name.localeCompare(b.name) || Number(a.served) - Number(b.served)).map(g => `<div class="flex flex-wrap items-start gap-x-2 gap-y-1 text-ink"><span class="min-w-0 flex-1" style="overflow-wrap:anywhere;word-break:normal;white-space:normal"><strong>${g.qty}×</strong> <span class="${g.served ? 'line-through decoration-black decoration-2 text-muted' : ''}">${escapeHtml(g.name)}</span>${isPremiumOrder(g.menuId, g.name) ? premiumBadgeHtml() : ''}${g.served ? ' <span class="text-[10px] font-bold text-emerald-300 no-underline">SERVED</span>' : ''}${g.note ? `<span class="block pl-5 mt-1 text-sm font-extrabold text-amber-200 whitespace-pre-wrap break-words"><u>${escapeHtml(g.note)}</u></span>` : ''}</span></div>`).join('')}
             </section>`).join('');
         } else totalsSection.classList.add('hidden');
       }
@@ -1883,9 +2760,9 @@ document.addEventListener('fullscreenchange', () => {
           const orderRows = orderedGroups.map(([courseName, orders]) => `
             <section data-course-anchor="summary-detail-${courseAnchorId(courseName)}-${String(s.id).replace(/[^a-zA-Z0-9_-]/g, '')}" class="pt-2 first:pt-0 scroll-mt-4">
               <div class="flex items-center justify-between gap-2 mb-1.5"><h4 class="text-[11px] font-extrabold uppercase tracking-wider text-brassSoft">${escapeHtml(courseName)}</h4><span class="text-[10px] text-muted">${orders.length} item${orders.length === 1 ? '' : 's'}</span></div>
-              <div class="space-y-1">${orders.map(o => `<div class="flex items-center justify-between gap-2 text-xs text-ink py-1.5 border-t border-white/5"><div class="min-w-0 flex-1"><div><strong class="text-brassSoft">1×</strong> <span class="${o.servedAtGuest ? 'line-through text-muted' : ''}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</span></div>${o.note ? `<div class="inline-flex w-fit max-w-full mt-1 ml-5 px-2.5 py-1 rounded-md bg-orange-400/15 border border-orange-300/70 text-brassSoft text-xs font-extrabold tracking-wide break-words">${escapeHtml(o.note)}</div>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="editOrderItem('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" class="px-2 min-h-8 rounded-lg bg-brass/15 border border-brass/40 text-brassSoft text-[11px] font-bold cursor-pointer">Edit</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',-1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">−</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">+</button></div></div>`).join('')}</div>
+              <div class="space-y-1">${orders.map(o => `<div class="flex items-center justify-between gap-2 text-xs text-ink py-1.5 border-t border-white/5"><div class="min-w-0 flex-1"><div><strong class="text-brassSoft">1×</strong> <span class="${o.servedAtGuest ? 'line-through decoration-black decoration-2 text-muted' : ''}">${escapeHtml(o.name)}${o.menuId === 'special_request' ? '<span class="ml-2 text-amber-200 text-[10px] font-extrabold">SPECIAL REQUEST</span>' : (isPremiumOrder(o.menuId, o.name) ? premiumBadgeHtml() : '')}</span></div>${o.note ? `<div class="mt-1 text-sm font-extrabold text-amber-200 break-words pl-5 whitespace-pre-wrap"><u>${escapeHtml(o.note)}</u></div>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="editOrderItem('${escapeHtml(s.id)}','${escapeHtml(o.uid)}')" class="px-2 min-h-8 rounded-lg bg-brass/15 border border-brass/40 text-brassSoft text-[11px] font-bold cursor-pointer">Edit</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',-1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">−</button><button type="button" onclick="adjustOrderUidQty('${escapeHtml(o.menuId)}','${escapeHtml(o.uid)}',1)" class="w-7 h-8 rounded-lg bg-card border border-white/10 font-bold cursor-pointer">+</button></div></div>`).join('')}</div>
             </section>`).join('');
-          return `<div class="p-2.5 rounded-xl bg-parchment border border-white/10 space-y-2"><div class="flex items-center justify-between text-xs font-bold text-white"><span class="text-white">${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${s.orders.length}</span></div>${s.orders.length ? orderRows : '<div class="text-[11px] text-muted">No items</div>'}</div>`;
+          return `<div class="p-2.5 rounded-xl bg-parchment border border-white/10 space-y-2"><div class="flex items-center justify-between text-xs font-bold text-brassSoft"><span>${escapeHtml(s.label)} — ${escapeHtml(s.guestName)}</span><span>${s.orders.length}</span></div>${s.orders.length ? orderRows : '<div class="text-[11px] text-muted">No items</div>'}</div>`;
         }).join('');
       }
       const totals = computeTableTotals(table);
@@ -1905,11 +2782,42 @@ document.addEventListener('fullscreenchange', () => {
     function renderAll() { renderTableTabsOnly(); renderSeats(); renderSeatNoteAssignments(); renderMenu(); renderSummary(); renderHistoryCount(); renderPickupCount(); syncFloatingSummaryButton(); }
     function getSummaryAsideElement() { return document.getElementById('summaryList')?.closest('aside') || null; }
     function syncFloatingSummaryButton() {
-      const btn = document.getElementById('floatingSummaryBtn'); const labelEl = document.getElementById('floatingSummaryLabel');
-      const workspace = document.getElementById('appWorkspace'); const aside = getSummaryAsideElement();
+      const btn = document.getElementById('floatingSummaryBtn');
+      const labelEl = document.getElementById('floatingSummaryLabel');
+      const menuBtn = document.getElementById('floatingMenuJumpBtn');
+      const workspace = document.getElementById('appWorkspace');
+      const aside = getSummaryAsideElement();
       if (!btn || !labelEl || !aside) return;
-      if (workspace?.classList.contains('hidden') || !document.getElementById('modalBackdrop')?.classList.contains('hidden')) { btn.classList.add('hidden'); return; }
-      btn.classList.remove('hidden'); labelEl.textContent = 'Order Summary';
+      const modalOpen = !document.getElementById('modalBackdrop')?.classList.contains('hidden');
+      const workspaceHidden = Boolean(workspace?.classList.contains('hidden'));
+      const showDock = !workspaceHidden && !modalOpen;
+      btn.classList.toggle('hidden', !showDock);
+      if (menuBtn) menuBtn.classList.toggle('hidden', !showDock);
+      if (showDock) labelEl.textContent = 'Order Summary';
+      if (!showDock) closeFloatingSummaryActions();
+    }
+    function toggleFloatingSummaryActions() {
+      const summaryAction = document.getElementById('floatingOrderSummaryActionBtn');
+      const guestAction = document.getElementById('floatingLiveGuestOrderBtn');
+      const main = document.getElementById('floatingSummaryBtn');
+      if (!summaryAction || !guestAction || !main) return;
+      const willOpen = summaryAction.classList.contains('hidden');
+      summaryAction.classList.toggle('hidden', !willOpen);
+      guestAction.classList.toggle('hidden', !willOpen);
+      main.setAttribute('aria-expanded', String(willOpen));
+    }
+    function closeFloatingSummaryActions() {
+      document.getElementById('floatingOrderSummaryActionBtn')?.classList.add('hidden');
+      document.getElementById('floatingLiveGuestOrderBtn')?.classList.add('hidden');
+      document.getElementById('floatingSummaryBtn')?.setAttribute('aria-expanded', 'false');
+    }
+    function openOrderSummaryFromFloating() {
+      closeFloatingSummaryActions();
+      getSummaryAsideElement()?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function openCurrentGuestOrdersFromFloating() {
+      closeFloatingSummaryActions();
+      openCurrentGuestOrdersModal();
     }
     function scrollToOrderSummary() { getSummaryAsideElement()?.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(syncFloatingSummaryButton, 350); }
     window.addEventListener('scroll', syncFloatingSummaryButton, { passive: true });
@@ -2011,7 +2919,7 @@ document.addEventListener('fullscreenchange', () => {
           <div class="flex flex-wrap items-center gap-2"><input id="newNightName" type="text" placeholder="New theme night..." class="flex-1 min-w-44 px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs" /><button type="button" onclick="addMenuNight()" class="px-3.5 py-2 rounded-xl bg-brass text-slateNavy font-bold text-xs cursor-pointer">+ Night</button><button type="button" onclick="resetDefaultMenuNights()" class="px-3.5 py-2 rounded-xl bg-card border border-amber-400/35 text-amber-200 font-bold text-xs cursor-pointer">Reset Defaults</button></div>
           <div class="p-4 rounded-2xl bg-card border border-brass/30 space-y-3">
             <div class="flex items-center justify-between"><h4 class="text-sm font-extrabold text-brassSoft">${editingItem ? `Edit Item: ${escapeHtml(editingItem.name)}` : 'Add New Menu Item'}</h4>${editingItem ? `<button type="button" onclick="cancelEditMenuItem()" class="text-xs text-muted hover:text-ink cursor-pointer">Cancel Edit</button>` : ''}</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"><input id="menuNameInput" type="text" value="${escapeHtml(currentName)}" placeholder="Dish name" class="sm:col-span-2 px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink" /><select id="menuCategoryInput" class="px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink">${['Appetizers', 'Main Courses', 'Desserts', 'Drinks', 'Premium'].map(c => `<option value="${c}" ${currentCategory === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"><input id="menuNameInput" type="text" value="${escapeHtml(currentName)}" placeholder="Dish name" class="sm:col-span-2 px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink" /><select id="menuCategoryInput" class="px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink">${['Appetizers', 'Main Courses', 'Desserts', 'Drinks', 'Premium', 'Kids Menu'].map(c => `<option value="${c}" ${currentCategory === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center"><label class="inline-flex items-center gap-2 text-xs text-ink cursor-pointer"><input id="menuPremiumInput" type="checkbox" ${currentPremium ? 'checked' : ''} class="w-4 h-4 accent-brass" /><span>Premium / Paid Item</span></label><input id="menuPriceInput" type="number" min="0" step="0.01" value="${currentPrice}" placeholder="Price ($)" class="px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink" /><input id="menuPhotoUrlInput" type="text" value="${currentPhoto.startsWith('data:') ? '' : escapeHtml(currentPhoto)}" placeholder="Photo URL (optional)" class="px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink" /></div>
             <textarea id="menuDescInput" rows="2" placeholder="Description..." class="w-full px-3 py-2 rounded-xl bg-parchment border border-white/15 text-xs text-ink resize-none">${escapeHtml(currentDesc)}</textarea>
             <div class="flex justify-end"><button type="button" onclick="restoreDefaultMenuTagOptions()" class="px-3 py-1.5 rounded-lg bg-card border border-brass/35 text-[10px] font-bold text-brassSoft">Restore Default Choices</button></div>
@@ -2060,6 +2968,7 @@ document.addEventListener('fullscreenchange', () => {
       saveMenu(); renderMenu(); renderMenuModalContent();
     }
     document.getElementById('modalBackdrop')?.addEventListener('click', (e) => { if (e.target.id === 'modalBackdrop') closeModal(); });
+    applyOrderPadSettings();
     renderAll();
   </script>
 </body>
