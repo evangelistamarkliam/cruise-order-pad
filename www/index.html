@@ -3056,9 +3056,12 @@ document.addEventListener('fullscreenchange', () => {
           const edge = 10 / scale;
           dock.style.left = (offsetLeft + edge) + 'px';
           dock.style.right = 'auto';
-          dock.style.width = Math.max(120, visibleWidth - edge * 2) + 'px';
+          // Keep the dock the same physical size while the page is pinch-zoomed.
+          // visualViewport dimensions are in layout CSS pixels; compensate for
+          // the page scale when sizing and positioning the fixed dock.
+          dock.style.width = Math.max(120, (visibleWidth * scale) - 20) + 'px';
           dock.style.bottom = 'auto';
-          dock.style.top = (offsetTop + visibleHeight - dock.offsetHeight - edge) + 'px';
+          dock.style.top = (offsetTop + visibleHeight - (dock.offsetHeight / scale) - edge) + 'px';
           dock.style.transform = 'scale(' + (1 / scale) + ')';
           dock.style.transformOrigin = 'bottom left';
         });
