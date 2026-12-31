@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
   <meta name="theme-color" content="#0d1b2e" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -3059,9 +3059,9 @@ document.addEventListener('fullscreenchange', () => {
           // Keep the dock the same physical size while the page is pinch-zoomed.
           // visualViewport dimensions are in layout CSS pixels; compensate for
           // the page scale when sizing and positioning the fixed dock.
-          dock.style.width = Math.max(120, (visibleWidth * scale) - 20) + 'px';
+          dock.style.width = Math.max(120, visibleWidth - (edge * 2)) + 'px';
           dock.style.bottom = 'auto';
-          dock.style.top = (offsetTop + visibleHeight - (dock.offsetHeight / scale) - edge) + 'px';
+          dock.style.top = (offsetTop + visibleHeight - dock.offsetHeight - edge) + 'px';
           dock.style.transform = 'scale(' + (1 / scale) + ')';
           dock.style.transformOrigin = 'bottom left';
         });
