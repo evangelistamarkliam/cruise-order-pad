@@ -3349,16 +3349,31 @@ document.addEventListener('fullscreenchange', () => {
 
           const summary = dock.querySelector('#floatingSummaryBtn');
           const menu = dock.querySelector('#floatingMenuJumpBtn');
-          [summary, menu].forEach(button => {
+          const summaryAction = dock.querySelector('#floatingOrderSummaryActionBtn');
+          const guestAction = dock.querySelector('#floatingLiveGuestOrderBtn');
+          // Counter-scale every floating control, including both expanded
+          // Order Summary submenu buttons, not only the two dock buttons.
+          [summary, menu, summaryAction, guestAction].forEach(button => {
             if (!button) return;
-            button.style.setProperty('position', 'relative', 'important');
-            button.style.setProperty('inset', 'auto', 'important');
             button.style.setProperty('pointer-events', 'auto', 'important');
             button.style.setProperty('visibility', 'visible', 'important');
             button.style.setProperty('transform', 'scale(' + buttonCounterScale + ')', 'important');
           });
-          if (summary) summary.style.setProperty('transform-origin', 'left center', 'important');
-          if (menu) menu.style.setProperty('transform-origin', 'right center', 'important');
+          if (summary) {
+            summary.style.setProperty('position', 'relative', 'important');
+            summary.style.setProperty('inset', 'auto', 'important');
+            summary.style.setProperty('transform-origin', 'left center', 'important');
+          }
+          if (menu) {
+            menu.style.setProperty('position', 'relative', 'important');
+            menu.style.setProperty('inset', 'auto', 'important');
+            menu.style.setProperty('transform-origin', 'right center', 'important');
+          }
+          [summaryAction, guestAction].forEach(button => {
+            if (!button) return;
+            button.style.setProperty('position', 'absolute', 'important');
+            button.style.setProperty('transform-origin', 'left bottom', 'important');
+          });
           if (summary) summary.style.setProperty('order', '1', 'important');
           if (menu) {
             menu.style.setProperty('order', '2', 'important');
