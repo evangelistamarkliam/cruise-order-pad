@@ -3318,33 +3318,50 @@ document.addEventListener('fullscreenchange', () => {
       if (!dock) return;
       let frame = 0;
 
-      // Keep the existing floating controls inside the visible viewport while zooming.
+      // Keep the dock locked to the same two screen edges: Summary left, MENU right.
       const updateDockForVisualViewport = () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
           const viewport = window.visualViewport;
-          const offsetLeft = viewport ? viewport.offsetLeft : 0;
-          const offsetTop = viewport ? viewport.offsetTop : 0;
-          const visibleWidth = viewport ? viewport.width : window.innerWidth;
-          const visibleHeight = viewport ? viewport.height : window.innerHeight;
+          const left = viewport ? viewport.offsetLeft : 0;
+          const top = viewport ? viewport.offsetTop : 0;
+          const width = viewport ? viewport.width : window.innerWidth;
+          const height = viewport ? viewport.height : window.innerHeight;
           const edge = 10;
-          const dockHeight = dock.getBoundingClientRect().height;
 
           dock.style.setProperty('position', 'fixed', 'important');
-          dock.style.setProperty('left', (offsetLeft + edge) + 'px', 'important');
+          dock.style.setProperty('display', 'flex', 'important');
+          dock.style.setProperty('flex-direction', 'row', 'important');
+          dock.style.setProperty('align-items', 'center', 'important');
+          dock.style.setProperty('justify-content', 'space-between', 'important');
+          dock.style.setProperty('left', (left + edge) + 'px', 'important');
           dock.style.setProperty('right', 'auto', 'important');
-          dock.style.setProperty('width', Math.max(0, visibleWidth - edge * 2) + 'px', 'important');
+          dock.style.setProperty('width', Math.max(0, width - edge * 2) + 'px', 'important');
           dock.style.setProperty('bottom', 'auto', 'important');
-          dock.style.setProperty('top', Math.max(offsetTop + edge, offsetTop + visibleHeight - dockHeight - edge) + 'px', 'important');
+          dock.style.setProperty('top', (top + height - dock.getBoundingClientRect().height - edge) + 'px', 'important');
           dock.style.setProperty('transform', 'none', 'important');
-          dock.style.setProperty('transform-origin', 'bottom left', 'important');
           dock.style.setProperty('z-index', '2147483647', 'important');
           dock.style.setProperty('pointer-events', 'none', 'important');
 
-          dock.querySelectorAll('button').forEach(button => {
+          const summary = dock.querySelector('#floatingSummaryBtn');
+          const menu = dock.querySelector('#floatingMenuJumpBtn');
+          [summary, menu].forEach(button => {
+            if (!button) return;
+            button.style.setProperty('position', 'relative', 'important');
+            button.style.setProperty('inset', 'auto', 'important');
             button.style.setProperty('pointer-events', 'auto', 'important');
             button.style.setProperty('visibility', 'visible', 'important');
           });
+          if (summary) summary.style.setProperty('order', '1', 'important');
+          if (menu) {
+            menu.style.setProperty('order', '2', 'important');
+            menu.style.setProperty('margin-left', 'auto', 'important');
+            menu.style.setProperty('width', '52px', 'important');
+            menu.style.setProperty('height', '52px', 'important');
+            menu.style.setProperty('min-height', '52px', 'important');
+            menu.style.setProperty('border-radius', '999px', 'important');
+            menu.style.setProperty('flex', '0 0 52px', 'important');
+          }
         });
       };
 
