@@ -209,6 +209,7 @@ jobs:
           import android.webkit.JavascriptInterface;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
+          import com.getcapacitor.BridgeWebViewClient;
           import com.getcapacitor.BridgeActivity;
 
           public class MainActivity extends BridgeActivity {
@@ -238,6 +239,35 @@ jobs:
                           new AndroidBridge(),
                           "AndroidBridge"
                       );
+
+                      // Forward the native WebView pinch scale to the page.
+                      // This is more reliable than visualViewport.scale on Android WebView.
+                      getBridge().setWebViewClient(new BridgeWebViewClient(getBridge()) {
+                          private float baseScale = Float.NaN;
+
+                          private void publishScale(WebView view, float scale) {
+                              view.evaluateJavascript(
+                                  "window.__setNativeWebViewZoomScale && window.__setNativeWebViewZoomScale(" + scale + ");",
+                                  null
+                              );
+                          }
+
+                          @Override
+                          public void onPageFinished(WebView view, String url) {
+                              super.onPageFinished(view, url);
+                              baseScale = view.getScale();
+                              publishScale(view, 1.0f);
+                          }
+
+                          @Override
+                          public void onScaleChanged(WebView view, float oldScale, float newScale) {
+                              super.onScaleChanged(view, oldScale, newScale);
+                              if (Float.isNaN(baseScale) || baseScale <= 0f) {
+                                  baseScale = oldScale > 0f ? oldScale : 1.0f;
+                              }
+                              publishScale(view, newScale / baseScale);
+                          }
+                      });
                   }
               }
 
