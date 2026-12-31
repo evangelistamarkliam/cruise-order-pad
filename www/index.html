@@ -489,28 +489,8 @@
   </style>
 
   <style id="portrait-floating-zoom-stability">
-    /* Keep the floating dock inside the visible portrait viewport while pinch-zooming. */
-    @media (max-width: 640px) and (orientation: portrait) {
-      #floatingSummaryActions {
-        position: fixed !important;
-        right: auto !important;
-        bottom: auto !important;
-        left: 10px !important;
-        width: calc(100vw - 20px) !important;
-        max-width: none !important;
-        transform-origin: bottom left !important;
-        z-index: 99999 !important;
-      }
-      #floatingSummaryActions > #floatingSummaryBtn:not(.hidden) {
-        flex: 0 1 auto !important;
-        max-width: calc(100% - 64px) !important;
-        white-space: nowrap !important;
-      }
-      #floatingSummaryActions > #floatingMenuJumpBtn {
-        flex: 0 0 52px !important;
-      }
-    }
-  </style>
+    /* The zoom handler positions each floating control independently. */
+  </style>e>
 
 </head>
 <body class="antialiased selection:bg-brass/30 selection:text-brassSoft">
@@ -3316,94 +3296,102 @@ document.addEventListener('fullscreenchange', () => {
     (() => {
       const dock = document.getElementById('floatingSummaryActions');
       if (!dock) return;
+
+      const summary = document.getElementById('floatingSummaryBtn');
+      const menu = document.getElementById('floatingMenuJumpBtn');
+      const summaryAction = document.getElementById('floatingOrderSummaryActionBtn');
+      const guestAction = document.getElementById('floatingLiveGuestOrderBtn');
+      const controls = [summary, menu, summaryAction, guestAction].filter(Boolean);
       let frame = 0;
 
-      // Keep the dock locked to the same two screen edges: Summary left, MENU right.
-      const updateDockForVisualViewport = () => {
+      const updateFloatingControls = () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
-          const viewport = window.visualViewport;
-          const left = viewport ? viewport.offsetLeft : 0;
-          const top = viewport ? viewport.offsetTop : 0;
-          const width = viewport ? viewport.width : window.innerWidth;
-          const height = viewport ? viewport.height : window.innerHeight;
-          // Pinch zoom changes CSS-pixel sizing. Counter-scale the two dock
-          // buttons so their visible size stays constant on the screen.
-          const zoomScale = viewport ? Math.max(0.1, viewport.scale || 1) : 1;
-          const buttonCounterScale = 1 / zoomScale;
-          const edge = 10;
+          const vv = window.visualViewport;
+          const portraitPhone = window.matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
 
-          dock.style.setProperty('position', 'fixed', 'important');
-          dock.style.setProperty('display', 'flex', 'important');
-          dock.style.setProperty('flex-direction', 'row', 'important');
-          dock.style.setProperty('align-items', 'center', 'important');
-          dock.style.setProperty('justify-content', 'space-between', 'important');
-          dock.style.setProperty('left', (left + edge) + 'px', 'important');
-          dock.style.setProperty('right', 'auto', 'important');
-          dock.style.setProperty('width', Math.max(0, width - edge * 2) + 'px', 'important');
-          dock.style.setProperty('bottom', 'auto', 'important');
-          dock.style.setProperty('top', (top + height - dock.getBoundingClientRect().height - edge) + 'px', 'important');
-          dock.style.setProperty('transform', 'none', 'important');
-          dock.style.setProperty('z-index', '2147483647', 'important');
+          /* Keep the established layout unchanged outside phone portrait mode. */
+          if (!portraitPhone) {
+            dock.style.removeProperty('display');
+            controls.forEach(button => {
+              ['position','left','right','top','bottom','transform','transform-origin','z-index','max-width','width','height','min-height','flex'].forEach(prop => button.style.removeProperty(prop));
+            });
+            return;
+          }
+
+          const scale = vv ? Math.max(1, vv.scale || 1) : 1;
+          const offsetLeft = vv ? vv.offsetLeft : 0;
+          const offsetTop = vv ? vv.offsetTop : 0;
+          const viewportWidth = vv ? vv.width : window.innerWidth;
+          const viewportHeight = vv ? vv.height : window.innerHeight;
+          const edge = 10 / scale;
+          const gap = 8 / scale;
+
+          /* The wrapper no longer participates in layout: each control is
+             independently anchored to the visible viewport. */
+          dock.style.setProperty('display', 'contents', 'important');
           dock.style.setProperty('pointer-events', 'none', 'important');
 
-          const summary = dock.querySelector('#floatingSummaryBtn');
-          const menu = dock.querySelector('#floatingMenuJumpBtn');
-          const summaryAction = dock.querySelector('#floatingOrderSummaryActionBtn');
-          const guestAction = dock.querySelector('#floatingLiveGuestOrderBtn');
-          // Counter-scale every floating control, including both expanded
-          // Order Summary submenu buttons, not only the two dock buttons.
-          [summary, menu, summaryAction, guestAction].forEach(button => {
-            if (!button) return;
+          const place = (button, left, top, origin = 'left top') => {
+            if (!button || button.classList.contains('hidden')) return;
+            button.style.setProperty('position', 'fixed', 'important');
+            button.style.setProperty('left', left + 'px', 'important');
+            button.style.setProperty('right', 'auto', 'important');
+            button.style.setProperty('top', top + 'px', 'important');
+            button.style.setProperty('bottom', 'auto', 'important');
+            button.style.setProperty('transform', 'scale(' + (1 / scale) + ')', 'important');
+            button.style.setProperty('transform-origin', origin, 'important');
+            button.style.setProperty('z-index', '2147483647', 'important');
             button.style.setProperty('pointer-events', 'auto', 'important');
-            button.style.setProperty('visibility', 'visible', 'important');
-            button.style.setProperty('transform', 'scale(' + buttonCounterScale + ')', 'important');
-          });
-          if (summary) {
-            summary.style.setProperty('position', 'relative', 'important');
-            summary.style.setProperty('inset', 'auto', 'important');
-            summary.style.setProperty('transform-origin', 'left center', 'important');
-          }
+          };
+
+          const menuSize = 52;
           if (menu) {
-            menu.style.setProperty('position', 'relative', 'important');
-            menu.style.setProperty('inset', 'auto', 'important');
-            menu.style.setProperty('transform-origin', 'right center', 'important');
-          }
-          [summaryAction, guestAction].forEach(button => {
-            if (!button) return;
-            button.style.setProperty('position', 'absolute', 'important');
-            button.style.setProperty('transform-origin', 'left bottom', 'important');
-          });
-          if (summary) summary.style.setProperty('order', '1', 'important');
-          if (menu) {
-            menu.style.setProperty('order', '2', 'important');
-            menu.style.setProperty('margin-left', 'auto', 'important');
-            menu.style.setProperty('width', '52px', 'important');
-            menu.style.setProperty('height', '52px', 'important');
-            menu.style.setProperty('min-height', '52px', 'important');
+            menu.style.setProperty('width', menuSize + 'px', 'important');
+            menu.style.setProperty('height', menuSize + 'px', 'important');
+            menu.style.setProperty('min-height', menuSize + 'px', 'important');
+            menu.style.setProperty('flex', '0 0 ' + menuSize + 'px', 'important');
             menu.style.setProperty('border-radius', '999px', 'important');
-            menu.style.setProperty('flex', '0 0 52px', 'important');
           }
+
+          if (summary) {
+            const maxSummaryWidth = Math.max(110, viewportWidth - menuSize - edge * 3);
+            summary.style.setProperty('max-width', maxSummaryWidth + 'px', 'important');
+          }
+
+          const mainHeight = summary ? summary.offsetHeight : 44;
+          const mainTop = offsetTop + viewportHeight - edge - (mainHeight / scale);
+          place(summary, offsetLeft + edge, mainTop, 'left top');
+
+          const menuLeft = offsetLeft + viewportWidth - edge - (menuSize / scale);
+          place(menu, menuLeft, mainTop, 'left top');
+
+          /* Submenu order remains: ORDER SUMMARY above LIVE CURRENT GUEST ORDERS. */
+          let nextTop = mainTop;
+          [guestAction, summaryAction].forEach(button => {
+            if (!button || button.classList.contains('hidden')) return;
+            const top = nextTop - gap - (button.offsetHeight / scale);
+            place(button, offsetLeft + edge, top, 'left top');
+            nextTop = top;
+          });
         });
       };
 
       if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', updateDockForVisualViewport, { passive: true });
-        window.visualViewport.addEventListener('scroll', updateDockForVisualViewport, { passive: true });
+        window.visualViewport.addEventListener('resize', updateFloatingControls, { passive: true });
+        window.visualViewport.addEventListener('scroll', updateFloatingControls, { passive: true });
       }
-      window.addEventListener('resize', updateDockForVisualViewport, { passive: true });
-      window.addEventListener('orientationchange', updateDockForVisualViewport, { passive: true });
-      document.addEventListener('visibilitychange', updateDockForVisualViewport);
-      if (window.ResizeObserver) new ResizeObserver(updateDockForVisualViewport).observe(dock);
+      window.addEventListener('resize', updateFloatingControls, { passive: true });
+      window.addEventListener('orientationchange', updateFloatingControls, { passive: true });
+      document.addEventListener('visibilitychange', updateFloatingControls);
       if (window.MutationObserver) {
-        new MutationObserver(updateDockForVisualViewport).observe(dock, {
-          childList: true, subtree: true, attributes: true,
-          attributeFilter: ['class', 'hidden', 'style']
+        new MutationObserver(updateFloatingControls).observe(dock, {
+          childList: true, subtree: true, attributes: true, attributeFilter: ['class']
         });
       }
-      updateDockForVisualViewport();
+      updateFloatingControls();
     })();
-  </script>
+  </script>t>
 
   <style id="portrait-auto-fit-width">
     /* Keep the complete app canvas within the phone width in portrait.
