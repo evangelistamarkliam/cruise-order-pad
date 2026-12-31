@@ -3316,20 +3316,13 @@ document.addEventListener('fullscreenchange', () => {
     (() => {
       const dock = document.getElementById('floatingSummaryActions');
       if (!dock) return;
-      const portraitPhone = window.matchMedia('(max-width: 640px) and (orientation: portrait)');
       let frame = 0;
+
+      // Anchor both floating controls to the *visible* viewport, not the
+      // page's layout viewport, so they stay on-screen while pinch-zooming.
       const updateDockForVisualViewport = () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
-          if (!portraitPhone.matches) {
-            dock.style.removeProperty('top');
-            dock.style.removeProperty('left');
-            dock.style.removeProperty('right');
-            dock.style.removeProperty('bottom');
-            dock.style.removeProperty('width');
-            dock.style.removeProperty('transform');
-            return;
-          }
           const viewport = window.visualViewport;
           const scale = viewport && viewport.scale ? viewport.scale : 1;
           const offsetLeft = viewport ? viewport.offsetLeft : 0;
@@ -3337,18 +3330,26 @@ document.addEventListener('fullscreenchange', () => {
           const visibleWidth = viewport ? viewport.width : window.innerWidth;
           const visibleHeight = viewport ? viewport.height : window.innerHeight;
           const edge = 10 / scale;
-          dock.style.left = (offsetLeft + edge) + 'px';
-          dock.style.right = 'auto';
-          // Keep the dock the same physical size while the page is pinch-zoomed.
-          // visualViewport dimensions are in layout CSS pixels; compensate for
-          // the page scale when sizing and positioning the fixed dock.
-          dock.style.width = Math.max(120, visibleWidth - (edge * 2)) + 'px';
-          dock.style.bottom = 'auto';
-          dock.style.top = (offsetTop + visibleHeight - dock.offsetHeight - edge) + 'px';
-          dock.style.transform = 'scale(' + (1 / scale) + ')';
-          dock.style.transformOrigin = 'bottom left';
+
+          dock.style.setProperty('position', 'fixed', 'important');
+          dock.style.setProperty('left', (offsetLeft + edge) + 'px', 'important');
+          dock.style.setProperty('right', 'auto', 'important');
+          dock.style.setProperty('width', Math.max(120, visibleWidth - edge * 2) + 'px', 'important');
+          dock.style.setProperty('bottom', 'auto', 'important');
+          dock.style.setProperty('top', (offsetTop + visibleHeight - dock.offsetHeight - edge) + 'px', 'important');
+          dock.style.setProperty('transform', 'scale(' + (1 / scale) + ')', 'important');
+          dock.style.setProperty('transform-origin', 'bottom left', 'important');
+          dock.style.setProperty('z-index', '2147483647', 'important');
+          dock.style.setProperty('pointer-events', 'none', 'important');
+
+          // Keep both controls tappable and above app panels/modals.
+          dock.querySelectorAll('button').forEach(button => {
+            button.style.setProperty('pointer-events', 'auto', 'important');
+            button.style.setProperty('z-index', '1', 'important');
+          });
         });
       };
+
       if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', updateDockForVisualViewport, { passive: true });
         window.visualViewport.addEventListener('scroll', updateDockForVisualViewport, { passive: true });
