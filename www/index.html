@@ -3304,6 +3304,8 @@ document.addEventListener('fullscreenchange', () => {
       const controls = [summary, menu, summaryAction, guestAction].filter(Boolean);
       let frame = 0;
 
+      let nativeZoomScale = 1;
+
       const updateFloatingControls = () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
@@ -3319,7 +3321,7 @@ document.addEventListener('fullscreenchange', () => {
             return;
           }
 
-          const scale = vv ? Math.max(1, vv.scale || 1) : 1;
+          const scale = Math.max(0.5, Math.min(5, nativeZoomScale || (vv ? vv.scale : 1) || 1));
           const offsetLeft = vv ? vv.offsetLeft : 0;
           const offsetTop = vv ? vv.offsetTop : 0;
           const viewportWidth = vv ? vv.width : window.innerWidth;
@@ -3375,6 +3377,15 @@ document.addEventListener('fullscreenchange', () => {
             nextTop = top;
           });
         });
+      };
+
+      /* Android reports the actual WebView pinch scale through MainActivity. */
+      window.__setNativeWebViewZoomScale = (scale) => {
+        const next = Number(scale);
+        if (Number.isFinite(next) && next > 0) {
+          nativeZoomScale = next;
+          updateFloatingControls();
+        }
       };
 
       if (window.visualViewport) {
